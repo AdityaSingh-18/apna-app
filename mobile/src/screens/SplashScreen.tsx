@@ -20,6 +20,7 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 import { Image } from 'expo-image';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 
@@ -172,7 +173,7 @@ export const SplashScreen = () => {
     }));
 
     return (
-        <View style={styles.root}>
+        <SafeAreaView style={styles.root}>
             <StatusBar barStyle="light-content" />
 
             <LinearGradient
@@ -298,7 +299,7 @@ export const SplashScreen = () => {
                     Preparing your war room...
                 </Text>
             </View>
-        </View>
+        </SafeAreaView>
     );
 }
 

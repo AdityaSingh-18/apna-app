@@ -21,10 +21,10 @@ export default function App() {
 
     if(showSplash) {
         return (
-            <>
-                <StatusBar style="dark" backgroundColor="white" />
+            <SafeAreaProvider>
+                <StatusBar style="dark" />
                 <SplashScreen />
-            </>
+            </SafeAreaProvider>
         );
     }
 

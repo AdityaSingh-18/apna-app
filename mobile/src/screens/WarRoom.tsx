@@ -1,11 +1,12 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AppHeader } from '../components/shared/AppHeader';
-import { BottomNav } from '../components/shared/BottomNav';
-import { ProfileCard } from '../components/war-room/ProfileCard';
-import { SocialLinks } from '../components/war-room/SocialLinks';
+import { AppHeader } from '@/components/shared/AppHeader';
+import { BottomNav } from '@/components/shared/BottomNav';
+import { ProfileCard } from '@/components/war-room/ProfileCard';
+import { SocialLinks } from '@/components/war-room/SocialLinks';
 import { SocialAnalytics } from '@/components/war-room/SocialAnalytics';
+import { VoteDistribution } from '@/components/war-room/VoterDistribution';
 
 const COLORS = {
     background: '#FFF8F2',
@@ -23,6 +24,7 @@ export function WarRoom() {
                 <ProfileCard />
                 <SocialLinks />
                 <SocialAnalytics />
+                <VoteDistribution />
             </ScrollView>
 
             <BottomNav activeTab="warRoom" />

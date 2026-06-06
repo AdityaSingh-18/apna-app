@@ -5,7 +5,6 @@ import { Bell, MoreVertical } from 'lucide-react-native';
 const COLORS = {
     navy: '#0D1B2A',
     border: '#E2E8F0',
-    white: '#FFFFFF',
 };
 
 type AppHeaderProps = {
@@ -61,6 +60,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        backgroundColor: 'transparent',
     },
     logo: {
         width: 46,
