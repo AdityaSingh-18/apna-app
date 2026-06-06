@@ -4,6 +4,8 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { SplashScreen } from "@/screens/SplashScreen";
+import { WarRoom } from "@/screens/WarRoom";
+
 import "./global.css";
 
 export default function App() {
@@ -17,10 +19,19 @@ export default function App() {
         return () => clearTimeout(timer);
     }, []);
 
+    if(showSplash) {
+        return (
+            <>
+                <StatusBar style="auto" />
+                <SplashScreen />
+            </>
+        );
+    }
+
     return (
         <SafeAreaProvider>
             <StatusBar style="auto" />
-            {showSplash && <SplashScreen />}
+            <WarRoom />
         </SafeAreaProvider>
     );
 }
