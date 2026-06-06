@@ -1,0 +1,44 @@
+<svg width="512" height="512" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Apna App Icon Logo</title>
+  <desc id="desc">A stylized A mark with a location pin, analytics bars, and growth arrow.</desc>
+  <defs>
+    <linearGradient id="apnaSaffron" x1="68" y1="18" x2="154" y2="177" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB347"/>
+      <stop offset="0.45" stop-color="#F28C18"/>
+      <stop offset="1" stop-color="#D96B00"/>
+    </linearGradient>
+    <linearGradient id="apnaNavy" x1="48" y1="150" x2="173" y2="211" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06172A"/>
+      <stop offset="1" stop-color="#0D1B2A"/>
+    </linearGradient>
+    <linearGradient id="apnaEmerald" x1="74" y1="146" x2="182" y2="119" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="softShadow" x="18" y="14" width="184" height="211" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#0D1B2A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <!-- Main A body -->
+    <path d="M96.7 25.8C102.1 15.5 117.9 15.5 123.3 25.8L190.5 154.7C195.5 164.3 188.6 175.8 177.8 175.8H149.8L127.7 130.8C124.3 123.9 117.4 119.5 110 119.5C102.6 119.5 95.7 123.9 92.3 130.8L70.2 175.8H42.2C31.4 175.8 24.5 164.3 29.5 154.7L96.7 25.8Z" fill="url(#apnaSaffron)"/>
+
+    <!-- Navy local pin base -->
+    <path d="M35.5 153.4C55.9 167.1 82.7 174.3 110 174.3C137.3 174.3 164.1 167.1 184.5 153.4L156.8 199.5C152.2 207.2 141.3 208.2 135.3 201.5L110 216L84.7 201.5C78.7 208.2 67.8 207.2 63.2 199.5L35.5 153.4Z" fill="url(#apnaNavy)"/>
+
+    <!-- White location intelligence pin -->
+    <path d="M110 68.5C85.6 68.5 67.8 86.3 67.8 109.3C67.8 139.6 110 164.7 110 164.7C110 164.7 152.2 139.6 152.2 109.3C152.2 86.3 134.4 68.5 110 68.5Z" fill="white"/>
+    <circle cx="110" cy="106" r="20" fill="#0D1B2A"/>
+
+    <!-- Analytics bars -->
+    <rect x="75" y="137" width="15" height="28" rx="3" fill="#34D399"/>
+    <rect x="96" y="126" width="15" height="39" rx="3" fill="#10B981"/>
+    <rect x="117" y="114" width="15" height="51" rx="3" fill="#0FA36E"/>
+
+    <!-- Growth arrow curve -->
+    <path d="M70 166C99 164.5 135 150.8 169.3 123.7" stroke="url(#apnaEmerald)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M159.7 118.7L190.4 106.8L181.3 138.2L159.7 118.7Z" fill="#10B981"/>
+    <path d="M70 166C99 164.5 135 150.8 169.3 123.7" stroke="white" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
