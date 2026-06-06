@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppHeader } from '../components/shared/AppHeader';
 import { BottomNav } from '../components/shared/BottomNav';
 import { ProfileCard } from '../components/war-room/ProfileCard';
+import { SocialLinks } from '../components/war-room/SocialLinks';
 
 const COLORS = {
     background: '#FFF8F2',
@@ -19,9 +20,10 @@ export function WarRoom() {
                 contentContainerStyle={styles.scrollContent}
             >
                 <ProfileCard />
+                <SocialLinks />
             </ScrollView>
 
-            <BottomNav activeTab="warroom" />
+            <BottomNav activeTab="warRoom" />
         </SafeAreaView>
     );
 }
@@ -34,6 +36,6 @@ const styles = StyleSheet.create({
     scrollContent: {
         paddingHorizontal: 12,
         paddingTop: 10,
-        paddingBottom: 30,
+        paddingBottom: 40,
     },
 });

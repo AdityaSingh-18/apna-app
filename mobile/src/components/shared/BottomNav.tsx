@@ -14,7 +14,7 @@ const COLORS = {
     white: '#FFFFFF',
 };
 
-export type BottomTabKey = 'warroom' | 'voters' | 'booths' | 'sentiment';
+export type BottomTabKey = 'warRoom' | 'voters' | 'booths' | 'sentiment';
 
 type BottomNavProps = {
     activeTab: BottomTabKey;
@@ -23,8 +23,8 @@ type BottomNavProps = {
 
 const NAV_ITEMS = [
     {
-        key: 'warroom',
-        label: 'Warroom',
+        key: 'warRoom',
+        label: 'WarRoom',
         icon: Home,
     },
     {

@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     notificationDot: {
         position: 'absolute',
         top: 9,
-        right: 2,
+        right: 4,
         width: 7,
         height: 7,
         borderRadius: 4,

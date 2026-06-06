@@ -22,7 +22,7 @@ export default function App() {
     if(showSplash) {
         return (
             <>
-                <StatusBar style="auto" />
+                <StatusBar style="dark" backgroundColor="white" />
                 <SplashScreen />
             </>
         );
@@ -30,7 +30,7 @@ export default function App() {
 
     return (
         <SafeAreaProvider>
-            <StatusBar style="auto" />
+            <StatusBar style="dark" backgroundColor="white"/>
             <WarRoom />
         </SafeAreaProvider>
     );
