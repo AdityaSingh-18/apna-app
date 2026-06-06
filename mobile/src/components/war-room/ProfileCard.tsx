@@ -27,7 +27,7 @@ const PROFILE = {
     type: 'Independent',
 };
 
-export function ProfileCard() {
+export const ProfileCard = () => {
     return (
         <View style={styles.profileCard}>
             <View style={styles.profileInfo}>

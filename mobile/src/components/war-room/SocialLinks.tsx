@@ -36,7 +36,7 @@ const SOCIAL_LINKS = [
     },
 ];
 
-export function SocialLinks() {
+export const SocialLinks = () => {
     return (
         <View style={styles.card}>
             <View style={styles.socialRow}>
