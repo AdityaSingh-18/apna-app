@@ -55,7 +55,7 @@ export function AppHeader({
 
 const styles = StyleSheet.create({
     header: {
-        height: 60,
+        height: 70,
         paddingHorizontal: 20,
         flexDirection: 'row',
         alignItems: 'center',
@@ -63,8 +63,8 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
     },
     logo: {
-        width: 46,
-        height: 46,
+        width: 50,
+        height: 50,
     },
     headerActions: {
         flexDirection: 'row',

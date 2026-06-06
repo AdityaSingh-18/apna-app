@@ -80,7 +80,7 @@ export const SocialLinks = () => {
 
 const styles = StyleSheet.create({
     card: {
-        marginTop: 20,
+        marginTop: 24,
         paddingVertical: 16,
         paddingHorizontal: 10,
         borderRadius: 30,

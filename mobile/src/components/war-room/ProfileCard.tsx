@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
         width: '58%',
         minHeight: 350,
         paddingLeft: 20,
-        paddingRight: 8,
+        paddingRight: 12,
         paddingTop: 10,
         paddingBottom: 10,
         justifyContent: 'center',
@@ -145,11 +145,12 @@ const styles = StyleSheet.create({
     verifiedRow: {
         flexDirection: 'row',
         alignItems: 'center',
+        gap: 4,
     },
     name: {
         flexShrink: 1,
         color: COLORS.navy,
-        fontSize: 24,
+        fontSize: 28,
         fontWeight: '900',
         letterSpacing: -0.8,
         lineHeight: 28,
@@ -165,13 +166,13 @@ const styles = StyleSheet.create({
     role: {
         marginTop: 8,
         color: COLORS.brown,
-        fontSize: 15,
+        fontSize: 16,
         fontWeight: '800',
     },
     pillsWrap: {
         marginTop: 20,
-        flexDirection: 'row',
-        flexWrap: 'wrap',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
         gap: 9,
     },
     infoPill: {
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
     },
     candidateImage: {
         position: 'absolute',
-        right: -8,
+        right: -6,
         bottom: -6,
         width: '55%',
         height: '100%',

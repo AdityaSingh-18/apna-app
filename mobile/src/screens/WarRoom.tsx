@@ -7,6 +7,7 @@ import { ProfileCard } from '@/components/war-room/ProfileCard';
 import { SocialLinks } from '@/components/war-room/SocialLinks';
 import { SocialAnalytics } from '@/components/war-room/SocialAnalytics';
 import { VoteDistribution } from '@/components/war-room/VoterDistribution';
+import { MajorIssues } from '@/components/war-room/MajorIssues';
 
 const COLORS = {
     background: '#FFF8F2',
@@ -25,6 +26,7 @@ export function WarRoom() {
                 <SocialLinks />
                 <SocialAnalytics />
                 <VoteDistribution />
+                <MajorIssues />
             </ScrollView>
 
             <BottomNav activeTab="warRoom" />
@@ -39,7 +41,7 @@ const styles = StyleSheet.create({
     },
     scrollContent: {
         paddingHorizontal: 12,
-        paddingTop: 10,
+        paddingTop: 16,
         paddingBottom: 100,
     },
 });

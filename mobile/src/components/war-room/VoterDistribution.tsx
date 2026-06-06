@@ -412,7 +412,7 @@ function VoteInfoRow({
 
 const styles = StyleSheet.create({
     card: {
-        marginTop: 18,
+        marginTop: 24,
         padding: 18,
         borderRadius: 28,
         backgroundColor: COLORS.white,
