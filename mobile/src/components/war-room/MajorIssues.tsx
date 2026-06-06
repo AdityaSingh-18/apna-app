@@ -52,16 +52,16 @@ const ISSUES: Issue[] = [
         id: 'employment',
         title: 'Youth Unemployment',
         percentage: 82,
-        mentions: '9.8K mentions',
-        description: 'Young voters are raising concerns about local jobs and skill opportunities.',
+        mentions: '8.9K mentions',
+        description: 'Lack of local industries driving youth migration to other districts.',
         icon: BriefcaseBusiness,
     },
     {
         id: 'healthcare',
         title: 'Healthcare Infrastructure',
         percentage: 78,
-        mentions: '7.6K mentions',
-        description: 'People are demanding better primary health centers and emergency support.',
+        mentions: '5.2K mentions',
+        description: 'Insufficient medical facilities and shortage of doctors in primary healthcare centers.',
         icon: HeartPulse,
     },
 ];
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
         letterSpacing: -0.4,
     },
     list: {
-        marginTop: 20,
+        marginTop: 18,
         gap: 12,
     },
     issueCard: {
