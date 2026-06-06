@@ -15,7 +15,14 @@ const COLORS = {
     background: '#FFF8F2',
 };
 
-export function WarRoom() {
+export type BottomTabKey = 'warRoom' | 'voters' | 'booths' | 'sentiment';
+
+type WarRoomProps = {
+    activeTab: BottomTabKey;
+    onTabPress: (tab: BottomTabKey) => void;
+};
+
+export function WarRoom({activeTab, onTabPress}: WarRoomProps) {
     return (
         <SafeAreaView style={styles.root}>
             <AppHeader />
@@ -33,7 +40,7 @@ export function WarRoom() {
                 <VotersTable />
             </ScrollView>
 
-            <BottomNav activeTab="warRoom" />
+            <BottomNav activeTab={activeTab} onTabPress={onTabPress}/>
         </SafeAreaView>
     );
 }

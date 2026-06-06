@@ -52,10 +52,10 @@ const NAV_ITEMS = [
     }>;
 }[];
 
-export function BottomNav({
+export const BottomNav = ({
     activeTab,
     onTabPress,
-}: BottomNavProps) {
+}: BottomNavProps) => {
     return (
         <View style={styles.bottomNav}>
             {NAV_ITEMS.map(item => {

@@ -5,11 +5,15 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { SplashScreen } from "@/screens/SplashScreen";
 import { WarRoom } from "@/screens/WarRoom";
+import { Voters } from "@/screens/Voters";
+
+import type { BottomTabKey } from '@/components/shared/BottomNav';
 
 import "./global.css";
 
 export default function App() {
     const [showSplash, setShowSplash] = useState(true);
+    const [activeTab, setActiveTab] = useState<BottomTabKey>('warRoom');
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -31,7 +35,8 @@ export default function App() {
     return (
         <SafeAreaProvider>
             <StatusBar style="dark" backgroundColor="white"/>
-            <WarRoom />
+            {activeTab === 'warRoom' && <WarRoom activeTab={activeTab} onTabPress={setActiveTab} />}
+            {activeTab === 'voters' && <Voters activeTab={activeTab} onTabPress={setActiveTab} />}
         </SafeAreaProvider>
     );
 }

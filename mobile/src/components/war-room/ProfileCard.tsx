@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     name: {
         flexShrink: 1,
         color: COLORS.navy,
-        fontSize: 28,
+        fontSize: 24,
         fontWeight: '900',
         letterSpacing: -0.8,
         lineHeight: 28,
