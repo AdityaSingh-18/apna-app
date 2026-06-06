@@ -9,6 +9,7 @@ import { SocialAnalytics } from '@/components/war-room/SocialAnalytics';
 import { VoteDistribution } from '@/components/war-room/VoterDistribution';
 import { MajorIssues } from '@/components/war-room/MajorIssues';
 import { KeyStrategies } from '@/components/war-room/KeyStrategies';
+import { VotersTable } from '@/components/war-room/VotersTable';
 
 const COLORS = {
     background: '#FFF8F2',
@@ -29,6 +30,7 @@ export function WarRoom() {
                 <VoteDistribution />
                 <MajorIssues />
                 <KeyStrategies />
+                <VotersTable />
             </ScrollView>
 
             <BottomNav activeTab="warRoom" />
