@@ -332,59 +332,61 @@ export const Booths = ({ activeTab, onTabPress }: BoothsProps) => {
                 <BoothStats stats={BOOTH_STATS} />
                 <BadgeGuide />
 
-                <View style={styles.searchCard}>
-                    <View style={styles.searchBox}>
-                        <Search size={18} color={COLORS.slate} strokeWidth={2.5} />
-                        <TextInput
-                            value={searchQuery}
-                            onChangeText={handleSearch}
-                            placeholder="Search booth number or location"
-                            placeholderTextColor={COLORS.slate}
-                            style={styles.searchInput}
-                        />
+                <View>
+                    <View style={styles.listHeader}>
+                        <Text style={styles.listTitle}>Booth Records</Text>
                     </View>
-                    <View style={styles.actionRow}>
+                    <View style={styles.searchCard}>
+                        <View style={styles.searchBox}>
+                            <Search size={18} color={COLORS.slate} strokeWidth={2.5} />
+                            <TextInput
+                                value={searchQuery}
+                                onChangeText={handleSearch}
+                                placeholder="Search booth number or location"
+                                placeholderTextColor={COLORS.slate}
+                                style={styles.searchInput}
+                            />
+                        </View>
+                    </View>
+                    <View style={styles.listHeader}>
                         <Pressable
                             style={styles.filterButton}
                             onPress={() => setShowFilterModal(true)}
                         >
-                            <Filter size={16} color={COLORS.brown} strokeWidth={2.6} />
+                            <Filter size={14} color={COLORS.brown} strokeWidth={2.6} />
                             <Text style={styles.filterButtonText}>Filter</Text>
                         </Pressable>
                         <View style={styles.countBadge}>
                             <Text style={styles.countText}>{filteredBooths.length} Booths</Text>
                         </View>
                     </View>
-                    {hasAppliedFilters ? (
-                        <View style={styles.appliedFilters}>
-                            {hasPerformanceFilter ? (
-                                <AppliedFilterChip
-                                    label={`Performance: ${performanceFilter}`}
-                                    onRemove={() => handlePerformanceFilter('All')}
-                                />
-                            ) : null}
-                            {hasStatusFilter ? (
-                                <AppliedFilterChip
-                                    label={`Status: ${statusFilter}`}
-                                    onRemove={() => handleStatusFilter('All')}
-                                />
-                            ) : null}
-                            {hasTurnoutFilter ? (
-                                <AppliedFilterChip
-                                    label={`Turnout: ${minTurnout || MIN_TURNOUT}% - ${maxTurnout || MAX_TURNOUT}%`}
-                                    onRemove={clearTurnoutFilter}
-                                />
-                            ) : null}
-                        </View>
-                    ) : null}
                 </View>
+                {hasAppliedFilters ? (
+                    <View style={styles.appliedFilters}>
+                        {hasPerformanceFilter ? (
+                            <AppliedFilterChip
+                                label={`Performance: ${performanceFilter}`}
+                                onRemove={() => handlePerformanceFilter('All')}
+                            />
+                        ) : null}
+                        {hasStatusFilter ? (
+                            <AppliedFilterChip
+                                label={`Status: ${statusFilter}`}
+                                onRemove={() => handleStatusFilter('All')}
+                            />
+                        ) : null}
+                        {hasTurnoutFilter ? (
+                            <AppliedFilterChip
+                                label={`Turnout: ${minTurnout || MIN_TURNOUT}% - ${maxTurnout || MAX_TURNOUT}%`}
+                                onRemove={clearTurnoutFilter}
+                            />
+                        ) : null}
+                    </View>
+                ) : null}
 
-                <View style={styles.listHeader}>
-                    <Text style={styles.listTitle}>Booth Records</Text>
-                    <Text style={styles.pageText}>
-                        Page {currentPage} of {totalPages}
-                    </Text>
-                </View>
+                <Text style={styles.pageText}>
+                    Page {currentPage} of {totalPages}
+                </Text>
 
                 <BoothCards booths={paginatedBooths} />
 
@@ -686,8 +688,7 @@ const styles = StyleSheet.create({
         lineHeight: 19,
     },
     searchCard: {
-        marginTop: 18,
-        padding: 18,
+        padding: 12,
         borderRadius: 28,
         backgroundColor: COLORS.white,
         borderWidth: 1,
@@ -695,7 +696,7 @@ const styles = StyleSheet.create({
     },
     searchBox: {
         height: 48,
-        paddingHorizontal: 14,
+        paddingHorizontal: 12,
         borderRadius: 16,
         backgroundColor: COLORS.bg,
         borderWidth: 1,
@@ -711,33 +712,26 @@ const styles = StyleSheet.create({
         fontWeight: '700',
         paddingVertical: 0,
     },
-    actionRow: {
-        marginTop: 14,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 10,
-    },
     filterButton: {
-        height: 38,
-        paddingHorizontal: 14,
-        borderRadius: 999,
+        height: 36,
+        paddingHorizontal: 12,
+        borderRadius: 16,
         backgroundColor: COLORS.brownSoft,
         borderWidth: 1,
         borderColor: 'rgba(153,71,0,0.16)',
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 6,
+        gap: 4,
     },
     filterButtonText: {
         color: COLORS.brown,
-        fontSize: 12,
+        fontSize: 14,
         fontWeight: '900',
     },
     countBadge: {
-        height: 38,
-        paddingHorizontal: 13,
-        borderRadius: 999,
+        height: 36,
+        paddingHorizontal: 12,
+        borderRadius: 16,
         backgroundColor: COLORS.bg,
         borderWidth: 1,
         borderColor: 'rgba(153,71,0,0.12)',
@@ -746,11 +740,11 @@ const styles = StyleSheet.create({
     },
     countText: {
         color: COLORS.brown,
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: '900',
     },
     appliedFilters: {
-        marginTop: 12,
+        marginTop: 8,
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: 8,
@@ -783,19 +777,20 @@ const styles = StyleSheet.create({
     listHeader: {
         marginTop: 18,
         marginBottom: 12,
+        paddingHorizontal: 8,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
     },
     listTitle: {
         color: COLORS.navy,
-        fontSize: 20,
+        fontSize: 24,
         fontWeight: '900',
         letterSpacing: -0.4,
     },
     pageText: {
         color: COLORS.slate,
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: '900',
     },
     pagination: {

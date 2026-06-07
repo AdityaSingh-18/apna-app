@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
         bottom: 12,
         height: 70,
         padding: 8,
-        borderRadius: 32,
+        borderRadius: 24,
         backgroundColor: COLORS.white,
         borderWidth: 1,
         borderColor: 'rgba(226,232,240,0.95)',
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     navItem: {
         flex: 1,
         height: 56,
-        borderRadius: 28,
+        borderRadius: 20,
         alignItems: 'center',
         justifyContent: 'center',
         gap: 3,

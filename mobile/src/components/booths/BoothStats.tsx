@@ -26,7 +26,7 @@ const COLORS = {
     white: '#FFFFFF',
 };
 
-type BoothStats = {
+type BoothStatsType = {
     totalBooths: number;
     coveredBooths: number;
     criticalBooths: number;
@@ -34,13 +34,14 @@ type BoothStats = {
 };
 
 type BoothStatsProps = {
-    stats: BoothStats;
+    stats: BoothStatsType;
 };
 
 type StatItem = {
     label: string;
     value: string;
     color: string;
+    backgroundColor: string;
     icon: ComponentType<{
         size?: number;
         color?: string;
@@ -48,89 +49,111 @@ type StatItem = {
     }>;
 };
 
-export const BoothStats = ({ stats }: BoothStatsProps) => {
+export const BoothStats = ({
+    stats,
+}: BoothStatsProps) => {
+    const progress = useSharedValue(0);
+
+    useEffect(() => {
+        progress.value = withDelay(
+            200,
+            withTiming(1, {
+                duration: 750,
+                easing: Easing.out(Easing.cubic),
+            })
+        );
+    }, [progress]);
+
+    const contentAnimatedStyle = useAnimatedStyle(() => ({
+        opacity: progress.value,
+        transform: [
+            {
+                translateY: interpolate(progress.value, [0, 1], [12, 0]),
+            },
+        ],
+    }));
+
     const statItems: StatItem[] = [
         {
             label: 'Total Booths',
             value: String(stats.totalBooths),
             color: COLORS.brown,
+            backgroundColor: 'rgba(153,71,0,0.10)',
             icon: Landmark,
         },
         {
             label: 'Covered',
             value: String(stats.coveredBooths),
             color: COLORS.emerald,
+            backgroundColor: 'rgba(16,185,129,0.12)',
             icon: CheckCircle2,
         },
         {
             label: 'Critical',
             value: String(stats.criticalBooths),
             color: COLORS.red,
+            backgroundColor: 'rgba(220,38,38,0.10)',
             icon: AlertTriangle,
         },
         {
             label: 'Avg. Turnout',
             value: `${stats.averageTurnout}%`,
             color: COLORS.amber,
+            backgroundColor: 'rgba(245,158,11,0.12)',
             icon: TrendingUp,
         },
     ];
 
     return (
         <View style={styles.grid}>
-            {statItems.map((item, index) => (
-                <AnimatedStatCard key={item.label} item={item} index={index} />
+            {statItems.map(item => (
+                <View
+                    key={item.label}
+                    style={styles.card}
+                >
+                    <Animated.View style={contentAnimatedStyle}>
+                        <StatCard item={item} />
+                    </Animated.View>
+                </View>
             ))}
         </View>
     );
-}
-
-type AnimatedStatCardProps = {
-    item: StatItem;
-    index: number;
 };
 
-function AnimatedStatCard({ item, index }: AnimatedStatCardProps) {
+type StatCardProps = {
+    item: StatItem;
+};
+
+function StatCard({
+    item,
+}: StatCardProps) {
     const Icon = item.icon;
-    const progress = useSharedValue(0);
-
-    useEffect(() => {
-        progress.value = withDelay(
-            index * 120,
-            withTiming(1, {
-                duration: 520,
-                easing: Easing.out(Easing.cubic),
-            })
-        );
-    }, [index, progress]);
-
-    const animatedStyle = useAnimatedStyle(() => ({
-        opacity: progress.value,
-        transform: [
-            {
-                translateY: interpolate(progress.value, [0, 1], [18, 0]),
-            },
-            {
-                scale: interpolate(progress.value, [0, 1], [0.96, 1]),
-            },
-        ],
-    }));
 
     return (
-        <Animated.View style={[styles.card, animatedStyle]}>
+        <>
             <View
                 style={[
                     styles.iconWrap,
                     {
-                        backgroundColor: `${item.color}14`,
+                        backgroundColor: item.backgroundColor,
                     },
                 ]}
             >
-                <Icon size={18} color={item.color} strokeWidth={2.6} />
+                <Icon
+                    size={18}
+                    color={item.color}
+                    strokeWidth={2.6}
+                />
             </View>
-            <Text style={styles.label}>{item.label}</Text>
-            <Text style={styles.value}>{item.value}</Text>
-        </Animated.View>
+
+            <Text style={styles.label}>
+                {item.label}
+            </Text>
+
+            <Text style={styles.value}>
+                {item.value}
+            </Text>
+        </>
     );
 }
 
@@ -150,13 +173,13 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(226,232,240,0.95)',
         shadowColor: COLORS.navy,
-        shadowOpacity: 0.08,
-        shadowRadius: 18,
+        shadowOpacity: 0.06,
+        shadowRadius: 14,
         shadowOffset: {
             width: 0,
-            height: 10,
+            height: 8,
         },
-        elevation: 4,
+        elevation: 2,
     },
     iconWrap: {
         width: 34,
