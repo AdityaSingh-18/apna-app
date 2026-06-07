@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: 'rgba(240,240,240,0.9)',
+        backgroundColor: 'rgb(240,240,240)',
     },
     logo: {
         width: 50,

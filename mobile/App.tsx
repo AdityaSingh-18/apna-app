@@ -7,6 +7,7 @@ import { SplashScreen } from "@/screens/SplashScreen";
 import { WarRoom } from "@/screens/WarRoom";
 import { Voters } from "@/screens/Voters";
 import { Booths } from "@/screens/Booths";
+import { Sentiment } from "@/screens/Sentiment";
 
 import type { BottomTabKey } from '@/components/shared/BottomNav';
 
@@ -36,9 +37,10 @@ export default function App() {
     return (
         <SafeAreaProvider>
             <StatusBar style="auto" />
+            {activeTab === 'booths' && <Booths activeTab={activeTab} onTabPress={setActiveTab} />}
             {activeTab === 'warRoom' && <WarRoom activeTab={activeTab} onTabPress={setActiveTab} />}
             {activeTab === 'voters' && <Voters activeTab={activeTab} onTabPress={setActiveTab} />}
-            {activeTab === 'booths' && <Booths activeTab={activeTab} onTabPress={setActiveTab} />}
+            {activeTab === 'sentiment' && <Sentiment activeTab={activeTab} onTabPress={setActiveTab} />}
         </SafeAreaProvider>
     );
 }

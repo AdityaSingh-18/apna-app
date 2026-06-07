@@ -73,7 +73,7 @@ export const BottomNav = ({
                     >
                         <Icon
                             size={21}
-                            color={isActive ? COLORS.brown : COLORS.slate}
+                            color={isActive ? 'white' : COLORS.slate}
                             strokeWidth={2.5}
                         />
 
@@ -125,9 +125,7 @@ const styles = StyleSheet.create({
         gap: 3,
     },
     navItemActive: {
-        backgroundColor: COLORS.brownSoft,
-        borderWidth: 1,
-        borderColor: 'rgba(153,71,0,0.16)',
+        backgroundColor: COLORS.brown,
     },
     navText: {
         color: COLORS.slate,
@@ -135,6 +133,6 @@ const styles = StyleSheet.create({
         fontWeight: '900',
     },
     navTextActive: {
-        color: COLORS.brown,
+        color: 'white',
     },
 });
