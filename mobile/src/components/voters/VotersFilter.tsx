@@ -55,6 +55,7 @@ export const VotersFilter = ({
             visible={visible}
             transparent
             animationType="slide"
+            navigationBarTranslucent
             onRequestClose={onClose}
         >
             <View style={styles.modalRoot}>

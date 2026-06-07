@@ -110,14 +110,12 @@ function BoothCard({ booth, index }: BoothCardProps) {
     return (
         <Animated.View style={[styles.card, cardStyle]}>
             <View style={styles.cardTop}>
-                <View>
-                    <Text style={styles.boothNumber}>#{booth.boothNumber}</Text>
-                    <Text style={styles.location} numberOfLines={2}>
-                        {booth.location}
-                    </Text>
-                </View>
+                <Text style={styles.boothNumber}>#{booth.boothNumber}</Text>
                 <StatusBadge status={booth.status} />
             </View>
+            <Text style={styles.location} numberOfLines={2}>
+                {booth.location}
+            </Text>
             <View style={styles.turnoutBlock}>
                 <View style={styles.turnoutTop}>
                     <Text style={styles.turnoutLabel}>Turnout</Text>
@@ -130,10 +128,8 @@ function BoothCard({ booth, index }: BoothCardProps) {
                     <Animated.View style={[styles.progressFill, progressStyle]} />
                 </View>
             </View>
-            <View style={styles.bottomRow}>
-                <PerformanceBadge performance={booth.performance} />
-                <Text style={styles.updatedText}>Live booth data</Text>
-            </View>
+
+            <PerformanceBadge performance={booth.performance} />
         </Animated.View>
     );
 }
@@ -250,7 +246,7 @@ function getStatusConfig(status: BoothStatus) {
 
 const styles = StyleSheet.create({
     list: {
-        gap: 14,
+        gap: 12,
     },
     card: {
         padding: 16,
@@ -269,6 +265,7 @@ const styles = StyleSheet.create({
     },
     cardTop: {
         flexDirection: 'row',
+        alignItems: 'center',
         justifyContent: 'space-between',
         gap: 12,
     },
@@ -279,15 +276,14 @@ const styles = StyleSheet.create({
         letterSpacing: -0.4,
     },
     location: {
-        maxWidth: 220,
-        marginTop: 5,
+        marginTop: 8,
         color: '#574237',
-        fontSize: 13,
+        fontSize: 14,
         fontWeight: '700',
         lineHeight: 18,
     },
     turnoutBlock: {
-        marginTop: 16,
+        marginVertical: 12,
         padding: 14,
         borderRadius: 18,
         backgroundColor: COLORS.bg,
@@ -329,24 +325,18 @@ const styles = StyleSheet.create({
         borderRadius: 999,
         backgroundColor: COLORS.brown,
     },
-    bottomRow: {
-        marginTop: 14,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 12,
-    },
     badge: {
-        minHeight: 32,
-        paddingHorizontal: 10,
+        paddingHorizontal: 8,
+        paddingVertical: 6,
         borderRadius: 999,
         borderWidth: 1,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 6,
+        alignSelf: 'flex-start',
+        gap: 4,
     },
     badgeText: {
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: '900',
     },
     updatedText: {

@@ -39,7 +39,7 @@ const COLORS = {
     white: '#FFFFFF',
 };
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 20;
 const MIN_TURNOUT = 0;
 const MAX_TURNOUT = 100;
 
@@ -336,17 +336,15 @@ export const Booths = ({ activeTab, onTabPress }: BoothsProps) => {
                     <View style={styles.listHeader}>
                         <Text style={styles.listTitle}>Booth Records</Text>
                     </View>
-                    <View style={styles.searchCard}>
-                        <View style={styles.searchBox}>
-                            <Search size={18} color={COLORS.slate} strokeWidth={2.5} />
-                            <TextInput
-                                value={searchQuery}
-                                onChangeText={handleSearch}
-                                placeholder="Search booth number or location"
-                                placeholderTextColor={COLORS.slate}
-                                style={styles.searchInput}
-                            />
-                        </View>
+                    <View style={styles.searchBox}>
+                        <Search size={18} color={COLORS.slate} strokeWidth={2.5} />
+                        <TextInput
+                            value={searchQuery}
+                            onChangeText={handleSearch}
+                            placeholder="Search booth number or location"
+                            placeholderTextColor={COLORS.slate}
+                            style={styles.searchInput}
+                        />
                     </View>
                     <View style={styles.listHeader}>
                         <Pressable
@@ -384,9 +382,49 @@ export const Booths = ({ activeTab, onTabPress }: BoothsProps) => {
                     </View>
                 ) : null}
 
-                <Text style={styles.pageText}>
-                    Page {currentPage} of {totalPages}
-                </Text>
+                <View style={styles.pageInfoRow}>
+                    <Text style={styles.pageText}>
+                        Page {currentPage} of {totalPages}
+                    </Text>
+
+                    <View style={styles.miniPagination}>
+                        <Pressable
+                            style={[
+                                styles.miniPageButton,
+                                currentPage === 1 && styles.miniPageButtonDisabled,
+                            ]}
+                            disabled={currentPage === 1}
+                            onPress={goToPreviousPage}
+                        >
+                            <ChevronLeft
+                                size={16}
+                                color={currentPage === 1 ? COLORS.slate : COLORS.brown}
+                                strokeWidth={2.8}
+                            />
+                        </Pressable>
+
+                        <View style={styles.miniPageIndicator}>
+                            <Text style={styles.miniPageIndicatorText}>
+                                {currentPage}
+                            </Text>
+                        </View>
+
+                        <Pressable
+                            style={[
+                                styles.miniPageButton,
+                                currentPage === totalPages && styles.miniPageButtonDisabled,
+                            ]}
+                            disabled={currentPage === totalPages}
+                            onPress={goToNextPage}
+                        >
+                            <ChevronRight
+                                size={16}
+                                color={currentPage === totalPages ? COLORS.slate : COLORS.brown}
+                                strokeWidth={2.8}
+                            />
+                        </Pressable>
+                    </View>
+                </View>
 
                 <BoothCards booths={paginatedBooths} />
 
@@ -506,6 +544,7 @@ function BoothFilterBottomSheet({
             visible={visible}
             transparent
             animationType="slide"
+            navigationBarTranslucent
             onRequestClose={onClose}
         >
             <View style={styles.modalRoot}>
@@ -687,33 +726,34 @@ const styles = StyleSheet.create({
         fontWeight: '700',
         lineHeight: 19,
     },
-    searchCard: {
-        padding: 12,
-        borderRadius: 28,
-        backgroundColor: COLORS.white,
-        borderWidth: 1,
-        borderColor: 'rgba(226,232,240,0.95)',
-    },
     searchBox: {
         height: 48,
         paddingHorizontal: 12,
-        borderRadius: 16,
-        backgroundColor: COLORS.bg,
+        borderRadius: 20,
+        backgroundColor: COLORS.white,
         borderWidth: 1,
-        borderColor: 'rgba(153,71,0,0.12)',
+        borderColor: 'rgb(240,240,240)',
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
+        shadowColor: COLORS.navy,
+        shadowOpacity: 0.07,
+        shadowRadius: 16,
+        shadowOffset: {
+            width: 0,
+            height: 6,
+        },
+        elevation: 3,
     },
     searchInput: {
         flex: 1,
         color: COLORS.navy,
         fontSize: 14,
-        fontWeight: '700',
+        fontWeight: '600',
         paddingVertical: 0,
     },
     filterButton: {
-        height: 36,
+        height: 32,
         paddingHorizontal: 12,
         borderRadius: 16,
         backgroundColor: COLORS.brownSoft,
@@ -729,10 +769,10 @@ const styles = StyleSheet.create({
         fontWeight: '900',
     },
     countBadge: {
-        height: 36,
+        height: 32,
         paddingHorizontal: 12,
         borderRadius: 16,
-        backgroundColor: COLORS.bg,
+        backgroundColor: COLORS.white,
         borderWidth: 1,
         borderColor: 'rgba(153,71,0,0.12)',
         alignItems: 'center',
@@ -744,7 +784,8 @@ const styles = StyleSheet.create({
         fontWeight: '900',
     },
     appliedFilters: {
-        marginTop: 8,
+        marginTop: 2,
+        paddingHorizontal: 8,
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: 8,
@@ -775,8 +816,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     listHeader: {
-        marginTop: 18,
-        marginBottom: 12,
+        marginVertical: 12,
         paddingHorizontal: 8,
         flexDirection: 'row',
         alignItems: 'center',
@@ -788,9 +828,49 @@ const styles = StyleSheet.create({
         fontWeight: '900',
         letterSpacing: -0.4,
     },
+    pageInfoRow: {
+        marginTop: 12,
+        paddingHorizontal: 8,
+        paddingBottom: 8,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
+    },
     pageText: {
         color: COLORS.slate,
         fontSize: 13,
+        fontWeight: '900',
+    },
+    miniPagination: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+    },
+    miniPageButton: {
+        width: 30,
+        height: 30,
+        borderRadius: 15,
+        backgroundColor: COLORS.brownSoft,
+        borderWidth: 1,
+        borderColor: 'rgba(153,71,0,0.16)',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    miniPageButtonDisabled: {
+        opacity: 0.45,
+    },
+    miniPageIndicator: {
+        width: 30,
+        height: 30,
+        borderRadius: 15,
+        backgroundColor: COLORS.brown,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    miniPageIndicatorText: {
+        color: COLORS.white,
+        fontSize: 12,
         fontWeight: '900',
     },
     pagination: {
@@ -801,7 +881,7 @@ const styles = StyleSheet.create({
         gap: 12,
     },
     pageButton: {
-        height: 38,
+        height: 36,
         paddingHorizontal: 14,
         borderRadius: 999,
         backgroundColor: COLORS.brownSoft,
@@ -816,23 +896,23 @@ const styles = StyleSheet.create({
     },
     pageButtonText: {
         color: COLORS.brown,
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: '900',
     },
     pageButtonTextDisabled: {
         color: COLORS.slate,
     },
     pageIndicator: {
-        width: 38,
-        height: 38,
-        borderRadius: 19,
+        width: 36,
+        height: 36,
+        borderRadius: 20,
         backgroundColor: COLORS.brown,
         alignItems: 'center',
         justifyContent: 'center',
     },
     pageIndicatorText: {
         color: COLORS.white,
-        fontSize: 13,
+        fontSize: 14,
         fontWeight: '900',
     },
     modalRoot: {
@@ -844,8 +924,9 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(13,27,42,0.35)',
     },
     bottomSheet: {
-        padding: 18,
-        paddingBottom: 28,
+        paddingTop: 12,
+        paddingBottom: 16,
+        paddingHorizontal: 20,
         borderTopLeftRadius: 30,
         borderTopRightRadius: 30,
         backgroundColor: COLORS.white,
