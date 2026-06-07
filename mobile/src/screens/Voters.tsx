@@ -195,7 +195,7 @@ export function Voters({ activeTab, onTabPress }: VotersProps) {
             >
                 <View style={styles.titleRow}>
                     <View style={styles.titleIcon}>
-                        <UsersRound size={20} color={COLORS.brown} strokeWidth={2.6} />
+                        <UsersRound size={28} color={COLORS.brown} strokeWidth={2} />
                     </View>
                     <View style={styles.titleContent}>
                         <Text style={styles.title}>Voters Database</Text>
@@ -340,42 +340,41 @@ export function Voters({ activeTab, onTabPress }: VotersProps) {
                             )}
                         </View>
                     </ScrollView>
+                </View>
+                <View style={styles.pagination}>
+                    <Pressable
+                        style={[styles.pageButton, currentPage === 1 && styles.pageButtonDisabled]}
+                        disabled={currentPage === 1}
+                        onPress={goToPreviousPage}
+                    >
+                        <ChevronLeft
+                            size={18}
+                            color={currentPage === 1 ? COLORS.slate : COLORS.brown}
+                            strokeWidth={2.6}
+                        />
+                        <Text style={[styles.pageButtonText, currentPage === 1 && styles.pageButtonTextDisabled]}>
+                            Prev
+                        </Text>
+                    </Pressable>
 
-                    <View style={styles.pagination}>
-                        <Pressable
-                            style={[styles.pageButton, currentPage === 1 && styles.pageButtonDisabled]}
-                            disabled={currentPage === 1}
-                            onPress={goToPreviousPage}
-                        >
-                            <ChevronLeft
-                                size={18}
-                                color={currentPage === 1 ? COLORS.slate : COLORS.brown}
-                                strokeWidth={2.6}
-                            />
-                            <Text style={[styles.pageButtonText, currentPage === 1 && styles.pageButtonTextDisabled]}>
-                                Prev
-                            </Text>
-                        </Pressable>
-
-                        <View style={styles.pageIndicator}>
-                            <Text style={styles.pageIndicatorText}>{currentPage}</Text>
-                        </View>
-
-                        <Pressable
-                            style={[styles.pageButton, currentPage === totalPages && styles.pageButtonDisabled]}
-                            disabled={currentPage === totalPages}
-                            onPress={goToNextPage}
-                        >
-                            <Text style={[styles.pageButtonText, currentPage === totalPages && styles.pageButtonTextDisabled]}>
-                                Next
-                            </Text>
-                            <ChevronRight
-                                size={18}
-                                color={currentPage === totalPages ? COLORS.slate : COLORS.brown}
-                                strokeWidth={2.6}
-                            />
-                        </Pressable>
+                    <View style={styles.pageIndicator}>
+                        <Text style={styles.pageIndicatorText}>{currentPage}</Text>
                     </View>
+
+                    <Pressable
+                        style={[styles.pageButton, currentPage === totalPages && styles.pageButtonDisabled]}
+                        disabled={currentPage === totalPages}
+                        onPress={goToNextPage}
+                    >
+                        <Text style={[styles.pageButtonText, currentPage === totalPages && styles.pageButtonTextDisabled]}>
+                            Next
+                        </Text>
+                        <ChevronRight
+                            size={18}
+                            color={currentPage === totalPages ? COLORS.slate : COLORS.brown}
+                            strokeWidth={2.6}
+                        />
+                    </Pressable>
                 </View>
             </ScrollView>
 
@@ -577,8 +576,8 @@ const styles = StyleSheet.create({
         gap: 12,
     },
     titleIcon: {
-        width: 42,
-        height: 42,
+        width: 50,
+        height: 50,
         borderRadius: 14,
         alignItems: 'center',
         justifyContent: 'center',
@@ -589,14 +588,14 @@ const styles = StyleSheet.create({
     },
     title: {
         color: COLORS.navy,
-        fontSize: 22,
+        fontSize: 24,
         fontWeight: '900',
         letterSpacing: -0.5,
     },
     subtitle: {
         marginTop: 3,
         color: COLORS.slate,
-        fontSize: 13,
+        fontSize: 12,
         fontWeight: '700',
     },
 

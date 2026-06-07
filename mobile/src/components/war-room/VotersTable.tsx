@@ -98,7 +98,7 @@ export const VotersTable = () => {
     useEffect(() => {
         translateY.value = withRepeat(
             withTiming(-scrollDistance, {
-                duration: 8000,
+                duration: 10000,
                 easing: Easing.linear,
             }),
             -1,
