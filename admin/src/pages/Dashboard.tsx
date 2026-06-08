@@ -263,7 +263,7 @@ export function Dashboard() {
             variants={containerAnimation}
             initial="hidden"
             animate="show"
-            className="space-y-6"
+            className="space-y-4"
         >
             <motion.div variants={itemAnimation} >
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900">
