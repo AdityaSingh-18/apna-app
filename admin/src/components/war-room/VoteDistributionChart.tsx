@@ -32,7 +32,7 @@ export function VoteDistributionChart({
                         data={socialAnalytics.map(item => ({
                             label: item.platform,
                             value: item.followers,
-                            className: getPlatformBarClass(item.platform),
+                            color: item.color,
                         }))}
                     />
                 </Panel>
@@ -89,7 +89,7 @@ function VerticalBars({
     data: {
         label: string;
         value: number;
-        className: string;
+        color: string;
     }[];
 }) {
     const max = Math.max(...data.map(item => item.value));
@@ -105,7 +105,7 @@ function VerticalBars({
                             key={item.label}
                             className="flex h-full min-w-0 flex-col items-center justify-end gap-2"
                         >
-                            <span className={`text-sm font-semibold border border-slate-200 rounded-md px-2 py-0.5 bg-slate-100 text-${item.className}`}>
+                            <span className={`text-sm font-semibold border border-slate-200 rounded-md px-2 py-0.5 bg-slate-100 text-${item.color}`}>
                                 {formatCompact(item.value)}
                             </span>
                             
@@ -122,7 +122,7 @@ function VerticalBars({
                                         duration: 0.9,
                                         ease: [0.16, 1, 0.3, 1],
                                     }}
-                                    className={`w-full rounded-t-lg bg-${item.className}`}
+                                    className={`w-full rounded-t-lg bg-${item.color}`}
                                 />
                             </div>
 
@@ -151,28 +151,9 @@ function Panel({
                     {title}
                 </h2>
             </div>
-
             {children}
         </div>
     );
-}
-
-function getPlatformBarClass(platform: string) {
-    const normalized = platform.toLowerCase();
-
-    if (normalized.includes('facebook')) {
-        return 'blue-500';
-    }
-
-    if (normalized.includes('instagram')) {
-        return 'pink-500';
-    }
-
-    if (normalized.includes('youtube')) {
-        return 'red-500';
-    }
-
-    return 'slate-900';
 }
 
 function formatNumber(value: number) {

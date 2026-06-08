@@ -134,6 +134,7 @@ function SocialForm({
         item ?? {
             id: Date.now(),
             platform: '',
+            color: '',
             followers: 0,
             weeklyChange: 0,
             trend: 'up',

@@ -129,7 +129,7 @@ function SocialCard({
             }}
             className="p-4"
         >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-end justify-between gap-3">
                 <div className="min-w-0">
                     <div className="flex items-center gap-3">
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100">

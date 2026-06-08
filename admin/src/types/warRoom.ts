@@ -12,6 +12,7 @@ export type SocialTrend = 'up' | 'down';
 export type SocialAnalytics = {
     id: number;
     platform: string;
+    color: string;
     followers: number;
     weeklyChange: number;
     trend: SocialTrend;
