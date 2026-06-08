@@ -30,18 +30,18 @@ export function SocialAnalyticsManager({
 }: SocialAnalyticsManagerProps) {
     return (
         <div className="min-w-0 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-3">
-                <h2 className="text-xl font-bold tracking-tight text-slate-700">
+            <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4">
+                <h2 className="text-xl font-bold tracking-tight text-slate-600">
                     Social Analytics
                 </h2>
 
                 <button
                     type="button"
                     onClick={onAdd}
-                    className="inline-flex items-center gap-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-sm transition-colors px-3 py-1.5 cursor-pointer text-sm"
+                    className="inline-flex items-center gap-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-sm transition-colors px-3 py-1.5 cursor-pointer"
                 >
-                    <Plus size={16} />
-                    <span className='font-semibold'>Add</span>
+                    <Plus size={18} strokeWidth={2.4}/>
+                    <span className='font-semibold text-[15px]'>Add</span>
                 </button>
             </div>
 
@@ -56,7 +56,7 @@ export function SocialAnalyticsManager({
                 ))}
             </div>
 
-            <div className="hidden min-w-0 overflow-x-auto md:block">
+            <div className="hidden min-w-0 overflow-x-auto md:block px-4">
                 <table className="w-full text-center">
                     <thead className="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
                         <tr>

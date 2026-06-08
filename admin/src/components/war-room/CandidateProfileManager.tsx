@@ -41,7 +41,7 @@ export function CandidateProfileManager({
                 <button
                     type="button"
                     onClick={onEdit}
-                    className="inline-flex w-fit items-center gap-2 text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors px-3 py-2"
+                    className="inline-flex w-fit items-center gap-2 text-slate-700 rounded-lg font-semibold bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-colors px-3 py-1.5 cursor-pointer"
                 >
                     <Edit size={16} />
                     Edit

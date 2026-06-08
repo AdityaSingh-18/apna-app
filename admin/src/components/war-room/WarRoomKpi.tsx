@@ -44,7 +44,7 @@ export function WarRoomKpi({
             <StatCard
                 title="Top Issue"
                 value={`${highestIssue}%`}
-                helper="Highest issue score"
+                subtext="Highest issue score"
                 icon={AlertTriangle}
                 iconClassName="text-red-600"
             />
@@ -52,7 +52,7 @@ export function WarRoomKpi({
             <StatCard
                 title="Strategies"
                 value={String(activeStrategies)}
-                helper="Active strategies"
+                subtext="Active strategies"
                 icon={Target}
                 iconClassName="text-emerald-600"
             />
@@ -60,7 +60,7 @@ export function WarRoomKpi({
             <StatCard
                 title="Progress"
                 value={`${averageStrategyProgress}%`}
-                helper="Avg. strategy progress"
+                subtext="Avg. strategy progress"
                 icon={TrendingUp}
                 iconClassName="text-amber-600"
             />
@@ -68,7 +68,7 @@ export function WarRoomKpi({
             <StatCard
                 title="Vote Share"
                 value={`${averageVoteShare}%`}
-                helper="Avg. regional support"
+                subtext="Avg. regional support"
                 icon={Vote}
                 iconClassName="text-indigo-600"
             />

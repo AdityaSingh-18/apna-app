@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 type StatCardProps = {
     title: string;
     value: string;
-    helper: string;
+    subtext: string;
     icon: ComponentType<{
         size?: number;
         className?: string;
@@ -16,7 +16,7 @@ type StatCardProps = {
 export function StatCard({
     title,
     value,
-    helper,
+    subtext,
     icon: Icon,
     iconClassName,
 }: StatCardProps) {
@@ -30,20 +30,20 @@ export function StatCard({
                 duration: 0.2,
                 ease: 'easeOut',
             }}
-            className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 transition-colors hover:border-slate-300"
+            className="bg-white rounded-xl border border-slate-50 shadow-sm p-4 transition-colors hover:border-slate-100"
         >
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="text-sm font-semibold text-slate-500 uppercase tracking-wide">
                         {title}
                     </p>
 
-                    <h3 className="mt-1 text-3xl font-semibold text-slate-800">
+                    <h3 className={`mt-2 text-3xl font-semibold ${iconClassName}`}>
                         {value}
                     </h3>
                 </div>
 
-                <div className="rounded-lg bg-slate-50 p-1">
+                <div className="rounded-lg bg-slate-100 p-2">
                     <Icon
                         size={26}
                         className={iconClassName}
@@ -52,8 +52,8 @@ export function StatCard({
                 </div>
             </div>
 
-            <p className="mt-2 text-sm text-slate-500">
-                {helper}
+            <p className="mt-1 text-sm text-slate-500">
+                {subtext}
             </p>
         </motion.div>
     );

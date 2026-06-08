@@ -15,7 +15,7 @@ type Voter = {
     gender: 'M' | 'F';
     contact: string;
     address: string;
-    category: 'General' | 'OBC' | 'SC' | 'ST' | 'Gen';
+    category: 'GEN' | 'OBC' | 'SC' | 'ST';
 };
 
 type VotersTableProps = {

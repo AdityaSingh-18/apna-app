@@ -16,28 +16,28 @@ const kpis = [
     {
         title: 'Total Voters',
         value: '25',
-        helper: 'Voters database records',
+        subtext: 'Voters database records',
         icon: UsersRound,
-        iconClassName: 'text-blue-600',
+        iconClassName: 'text-indigo-600',
     },
     {
         title: 'Total Booths',
         value: '315',
-        helper: 'Booths under tracking',
+        subtext: 'Booths under tracking',
         icon: Vote,
         iconClassName: 'text-emerald-600',
     },
     {
         title: 'Critical Booths',
         value: '18',
-        helper: 'Status marked critical',
+        subtext: 'Status marked critical',
         icon: AlertTriangle,
         iconClassName: 'text-red-600',
     },
     {
         title: 'Public Mood',
         value: '75%',
-        helper: 'Overall sentiment score',
+        subtext: 'Overall sentiment score',
         icon: TrendingUp,
         iconClassName: 'text-amber-600',
     },
@@ -477,7 +477,7 @@ function ChartCard({ title, icon: Icon, children }: ChartCardProps) {
     return (
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
             <div className="mb-5 flex items-center justify-between gap-4">
-                <h2 className="text-lg font-bold tracking-tight text-slate-900">
+                <h2 className="text-lg font-semibold text-slate-700">
                     {title}
                 </h2>
                 {Icon ? <Icon size={20} className="text-slate-400" strokeWidth={2.4} /> : null}

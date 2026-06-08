@@ -47,14 +47,14 @@ function VoteRegionRow({
     region: VoteRegion;
 }) {
     return (
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-            <div className="mb-2 flex items-center justify-between gap-4">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2">
+            <div className="mb-3 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="text-base font-semibold text-slate-700">
                         {region.region}
                     </p>
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs font-semibold tracking-wider text-slate-400">
                         {formatNumber(region.totalVoters)} voters
                     </p>
                 </div>
@@ -64,7 +64,7 @@ function VoteRegionRow({
                 </span>
             </div>
 
-            <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+            <div className="h-2 overflow-hidden rounded-full bg-slate-200 mb-2">
                 <motion.div
                     initial={{
                         width: 0,
@@ -95,21 +95,22 @@ function VerticalBars({
     const max = Math.max(...data.map(item => item.value));
 
     return (
-        <div className="h-72 border-b border-slate-200 pt-4">
+        <div className="min-h-72 border-b border-slate-200 pt-4">
             <div className="grid h-full grid-cols-4 items-end gap-3 sm:gap-4">
                 {data.map(item => {
-                    const height = Math.max((item.value / max) * 100, 8);
+                    const height = (item.value / max) * 100;
 
                     return (
                         <div
                             key={item.label}
                             className="flex h-full min-w-0 flex-col items-center justify-end gap-2"
                         >
-                            <span className="text-xs font-bold text-slate-900">
+                            <span className={`text-sm font-semibold border border-slate-200 rounded-md px-2 py-0.5 bg-slate-100 text-${item.className}`}>
                                 {formatCompact(item.value)}
                             </span>
+                            
 
-                            <div className="flex h-52 w-full items-end">
+                            <div className="flex min-h-52 w-full items-end">
                                 <motion.div
                                     initial={{
                                         height: 0,
@@ -117,18 +118,15 @@ function VerticalBars({
                                     animate={{
                                         height: `${height}%`,
                                     }}
-                                    whileHover={{
-                                        scaleY: 1.04,
-                                    }}
                                     transition={{
                                         duration: 0.9,
                                         ease: [0.16, 1, 0.3, 1],
                                     }}
-                                    className={`w-full rounded-t-lg ${item.className}`}
+                                    className={`w-full rounded-t-lg bg-${item.className}`}
                                 />
                             </div>
 
-                            <span className="max-w-full truncate text-xs font-semibold text-slate-500">
+                            <span className="max-w-full text-sm tracking-wider font-semibold text-slate-600">
                                 {item.label}
                             </span>
                         </div>
@@ -149,7 +147,7 @@ function Panel({
     return (
         <div className="min-w-0 bg-white rounded-xl border border-slate-200 shadow-sm px-6 py-4">
             <div className="mb-4 flex items-center justify-between gap-4">
-                <h2 className="text-xl font-bold tracking-tight text-slate-700">
+                <h2 className="text-xl font-bold tracking-tight text-slate-600">
                     {title}
                 </h2>
             </div>
@@ -163,18 +161,18 @@ function getPlatformBarClass(platform: string) {
     const normalized = platform.toLowerCase();
 
     if (normalized.includes('facebook')) {
-        return 'bg-blue-600';
+        return 'blue-500';
     }
 
     if (normalized.includes('instagram')) {
-        return 'bg-pink-500';
+        return 'pink-500';
     }
 
     if (normalized.includes('youtube')) {
-        return 'bg-red-500';
+        return 'red-500';
     }
 
-    return 'bg-slate-900';
+    return 'slate-900';
 }
 
 function formatNumber(value: number) {

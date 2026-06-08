@@ -36,7 +36,7 @@ const MIN_ALLOWED_AGE = 18;
 const MAX_ALLOWED_AGE = 100;
 
 type GenderFilter = 'All' | 'M' | 'F';
-type CategoryFilter = 'All' | 'General' | 'OBC' | 'SC' | 'ST' | 'Gen';
+type CategoryFilter = 'All' | 'GEN' | 'OBC' | 'SC' | 'ST';
 
 type Voter = {
     id: number;
@@ -45,7 +45,7 @@ type Voter = {
     gender: 'M' | 'F';
     contact: string;
     address: string;
-    category: 'General' | 'OBC' | 'SC' | 'ST' | 'Gen';
+    category: 'GEN' | 'OBC' | 'SC' | 'ST';
 };
 
 type VotersProps = {
@@ -61,7 +61,7 @@ const VOTERS: Voter[] = [
         gender: 'M',
         contact: '+91 94567 89012',
         address: 'Whitefield',
-        category: 'Gen',
+        category: 'GEN',
     },
     {
         id: 2,
@@ -70,7 +70,7 @@ const VOTERS: Voter[] = [
         gender: 'F',
         contact: '+91 92345 67890',
         address: 'BTM Layout',
-        category: 'General',
+        category: 'GEN',
     },
     {
         id: 3,
@@ -79,7 +79,7 @@ const VOTERS: Voter[] = [
         gender: 'F',
         contact: '+91 98765 43210',
         address: 'Jayanagar, Blr',
-        category: 'Gen',
+        category: 'GEN',
     },
     {
         id: 4,
@@ -97,7 +97,7 @@ const VOTERS: Voter[] = [
         gender: 'F',
         contact: '+91 76543 21098',
         address: 'JP Nagar, Blr',
-        category: 'Gen',
+        category: 'GEN',
     },
     {
         id: 6,
@@ -142,7 +142,7 @@ const VOTERS: Voter[] = [
         gender: 'M',
         contact: '+91 91234 56789',
         address: 'Indiranagar',
-        category: 'General',
+        category: 'GEN',
     },
     {
         id: 11,
@@ -160,7 +160,7 @@ const VOTERS: Voter[] = [
         gender: 'M',
         contact: '+91 95678 12340',
         address: 'Hebbal',
-        category: 'General',
+        category: 'GEN',
     },
     {
         id: 13,
@@ -187,7 +187,7 @@ const VOTERS: Voter[] = [
         gender: 'F',
         contact: '+91 98901 45673',
         address: 'Electronic City',
-        category: 'General',
+        category: 'GEN',
     },
     {
         id: 16,
@@ -205,7 +205,7 @@ const VOTERS: Voter[] = [
         gender: 'F',
         contact: '+91 90123 67895',
         address: 'Marathahalli',
-        category: 'Gen',
+        category: 'GEN',
     },
     {
         id: 18,
@@ -223,7 +223,7 @@ const VOTERS: Voter[] = [
         gender: 'M',
         contact: '+91 92345 89017',
         address: 'Shivajinagar',
-        category: 'General',
+        category: 'GEN',
     },
     {
         id: 20,
@@ -232,7 +232,7 @@ const VOTERS: Voter[] = [
         gender: 'F',
         contact: '+91 93456 90128',
         address: 'Malleswaram',
-        category: 'Gen',
+        category: 'GEN',
     },
     {
         id: 21,
@@ -250,7 +250,7 @@ const VOTERS: Voter[] = [
         gender: 'F',
         contact: '+91 95678 12350',
         address: 'MG Road',
-        category: 'General',
+        category: 'GEN',
     },
     {
         id: 23,
@@ -277,7 +277,7 @@ const VOTERS: Voter[] = [
         gender: 'M',
         contact: '+91 98901 45683',
         address: 'RT Nagar',
-        category: 'Gen',
+        category: 'GEN',
     },
 ];
 

@@ -18,7 +18,7 @@ const COLORS = {
 };
 
 type GenderFilter = 'All' | 'M' | 'F';
-type CategoryFilter = 'All' | 'General' | 'OBC' | 'SC' | 'ST' | 'Gen';
+type CategoryFilter = 'All' | 'GEN' | 'OBC' | 'SC' | 'ST';
 
 type VotersFilterProps = {
     visible: boolean;
@@ -35,7 +35,7 @@ type VotersFilterProps = {
 };
 
 const GENDER_FILTERS: GenderFilter[] = ['All', 'M', 'F'];
-const CATEGORY_FILTERS: CategoryFilter[] = ['All', 'General', 'Gen', 'OBC', 'SC', 'ST'];
+const CATEGORY_FILTERS: CategoryFilter[] = ['All', 'GEN', 'OBC', 'SC', 'ST'];
 
 export const VotersFilter = ({
     visible,

@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AdminLayout } from '@/components/layout/AdminLayout';
 import { Dashboard } from '@/pages/Dashboard';
 import { WarRoom } from './pages/WarRoom';
+import { Voters } from './pages/Voters';
 
 export default function App() {
     return (
@@ -11,6 +12,7 @@ export default function App() {
                     <Route path="/" element={<Dashboard />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/war-room" element={<WarRoom />} />
+                    <Route path="/voters" element={<Voters />} />
                 </Route>
             </Routes>
         </BrowserRouter>

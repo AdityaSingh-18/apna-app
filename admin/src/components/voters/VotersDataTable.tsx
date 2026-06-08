@@ -1,0 +1,358 @@
+import {
+    ChevronLeft,
+    ChevronRight,
+    Edit,
+    Trash2,
+} from 'lucide-react';
+import { motion } from 'framer-motion';
+
+import type { Voter } from '../../types/voters';
+
+type PaginationItem = number | 'ellipsis';
+
+type VotersDataTableProps = {
+    voters: Voter[];
+    currentPage: number;
+    totalPages: number;
+    onPreviousPage: () => void;
+    onNextPage: () => void;
+    onPageChange: (page: number) => void;
+    onEdit: (voter: Voter) => void;
+    onDelete: (voter: Voter) => void;
+};
+
+export function VotersDataTable({
+    voters,
+    currentPage,
+    totalPages,
+    onPreviousPage,
+    onNextPage,
+    onPageChange,
+    onEdit,
+    onDelete,
+}: VotersDataTableProps) {
+    return (
+        <>
+            <div className="block divide-y divide-slate-100 md:hidden">
+                {voters.map(voter => (
+                    <MobileVoterCard
+                        key={voter.id}
+                        voter={voter}
+                        onEdit={() => onEdit(voter)}
+                        onDelete={() => onDelete(voter)}
+                    />
+                ))}
+            </div>
+
+            <div className="hidden overflow-x-auto md:block">
+                <table className="w-full min-w-[860px] text-left">
+                    <thead className="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                        <tr>
+                            <th className="px-6 py-3">Name</th>
+                            <th className="px-6 py-3">Age</th>
+                            <th className="px-6 py-3">Gender</th>
+                            <th className="px-6 py-3">Contact</th>
+                            <th className="px-6 py-3">Address</th>
+                            <th className="px-6 py-3">Category</th>
+                            <th className="px-6 py-3">Booth</th>
+                            <th className="px-6 py-3 text-right">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody className="divide-y divide-slate-100 text-sm">
+                        {voters.map(voter => (
+                            <tr
+                                key={voter.id}
+                                className="hover:bg-slate-50 transition-colors"
+                            >
+                                <td className="px-6 py-4 font-semibold text-slate-900">
+                                    {voter.name}
+                                </td>
+
+                                <td className="px-6 py-4 text-slate-500">
+                                    {voter.age}
+                                </td>
+
+                                <td className="px-6 py-4">
+                                    <Badge
+                                        label={voter.gender}
+                                        tone={voter.gender === 'F' ? 'pink' : 'blue'}
+                                    />
+                                </td>
+
+                                <td className="px-6 py-4 text-slate-500">
+                                    {voter.contact}
+                                </td>
+
+                                <td className="px-6 py-4 text-slate-500">
+                                    {voter.address}
+                                </td>
+
+                                <td className="px-6 py-4">
+                                    <Badge label={voter.category} />
+                                </td>
+
+                                <td className="px-6 py-4 text-slate-500">
+                                    #{voter.boothNumber}
+                                </td>
+
+                                <td className="px-6 py-4">
+                                    <RowActions
+                                        onEdit={() => onEdit(voter)}
+                                        onDelete={() => onDelete(voter)}
+                                    />
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            {voters.length === 0 ? (
+                <div className="px-6 py-10 text-center">
+                    <p className="text-sm font-semibold text-slate-900">
+                        No voters found
+                    </p>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                        Try changing search or filter values.
+                    </p>
+                </div>
+            ) : null}
+
+            <div className="border-t border-slate-200 px-6 py-4">
+                <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPreviousPage={onPreviousPage}
+                    onNextPage={onNextPage}
+                    onPageChange={onPageChange}
+                />
+            </div>
+        </>
+    );
+}
+
+function MobileVoterCard({
+    voter,
+    onEdit,
+    onDelete,
+}: {
+    voter: Voter;
+    onEdit: () => void;
+    onDelete: () => void;
+}) {
+    return (
+        <motion.div
+            whileHover={{
+                x: 3,
+            }}
+            transition={{
+                duration: 0.18,
+                ease: 'easeOut',
+            }}
+            className="p-4"
+        >
+            <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                    <p className="font-semibold text-slate-900">
+                        {voter.name}
+                    </p>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                        {voter.contact}
+                    </p>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                        {voter.address}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        <Badge label={`${voter.age} yrs`} />
+
+                        <Badge
+                            label={voter.gender}
+                            tone={voter.gender === 'F' ? 'pink' : 'blue'}
+                        />
+
+                        <Badge label={voter.category} />
+                        <Badge label={`Booth ${voter.boothNumber}`} />
+                    </div>
+                </div>
+
+                <RowActions
+                    onEdit={onEdit}
+                    onDelete={onDelete}
+                />
+            </div>
+        </motion.div>
+    );
+}
+
+function RowActions({
+    onEdit,
+    onDelete,
+}: {
+    onEdit: () => void;
+    onDelete: () => void;
+}) {
+    return (
+        <div className="flex justify-end gap-1">
+            <button
+                type="button"
+                onClick={onEdit}
+                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            >
+                <Edit size={16} />
+            </button>
+
+            <button
+                type="button"
+                onClick={onDelete}
+                className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+            >
+                <Trash2 size={16} />
+            </button>
+        </div>
+    );
+}
+
+function Pagination({
+    currentPage,
+    totalPages,
+    onPreviousPage,
+    onNextPage,
+    onPageChange,
+}: {
+    currentPage: number;
+    totalPages: number;
+    onPreviousPage: () => void;
+    onNextPage: () => void;
+    onPageChange: (page: number) => void;
+}) {
+    const pages = getPaginationItems(currentPage, totalPages);
+
+    return (
+        <div className="flex items-center justify-center">
+            <div className="flex flex-wrap items-center gap-2">
+                <button
+                    type="button"
+                    disabled={currentPage === 1}
+                    onClick={onPreviousPage}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors cursor-pointer hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                    <ChevronLeft
+                        size={16}
+                        strokeWidth={2.4}
+                    />
+                    Prev
+                </button>
+
+                <div className="flex flex-wrap items-center gap-1">
+                    {pages.map((item, index) => {
+                        if (item === 'ellipsis') {
+                            return (
+                                <span
+                                    key={`ellipsis-${index}`}
+                                    className="flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-bold text-slate-400"
+                                >
+                                    ...
+                                </span>
+                            );
+                        }
+
+                        const isActive = item === currentPage;
+
+                        return (
+                            <button
+                                key={item}
+                                type="button"
+                                onClick={() => onPageChange(item)}
+                                className={[
+                                    'h-9 min-w-9 rounded-lg px-3 text-sm font-bold transition-colors cursor-pointer',
+                                    isActive
+                                        ? 'bg-blue-600 text-white'
+                                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100',
+                                ].join(' ')}
+                            >
+                                {item}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                <button
+                    type="button"
+                    disabled={currentPage === totalPages}
+                    onClick={onNextPage}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                    Next
+                    <ChevronRight
+                        size={16}
+                        strokeWidth={2.4}
+                    />
+                </button>
+            </div>
+        </div>
+    );
+}
+
+function getPaginationItems(
+    currentPage: number,
+    totalPages: number
+): PaginationItem[] {
+    if (totalPages <= 7) {
+        return Array.from(
+            {
+                length: totalPages,
+            },
+            (_, index) => index + 1
+        );
+    }
+
+    const pages: PaginationItem[] = [];
+    const leftSibling = Math.max(currentPage - 1, 1);
+    const rightSibling = Math.min(currentPage + 1, totalPages);
+
+    pages.push(1);
+
+    if (leftSibling > 2) {
+        pages.push('ellipsis');
+    }
+
+    for (let page = leftSibling; page <= rightSibling; page++) {
+        if (page !== 1 && page !== totalPages) {
+            pages.push(page);
+        }
+    }
+
+    if (rightSibling < totalPages - 1) {
+        pages.push('ellipsis');
+    }
+
+    pages.push(totalPages);
+
+    return pages;
+}
+
+function Badge({
+    label,
+    tone = 'blue',
+}: {
+    label: string;
+    tone?: 'blue' | 'pink';
+}) {
+    return (
+        <span
+            className={[
+                'px-2 py-1 text-xs font-semibold rounded uppercase tracking-wide',
+                tone === 'pink'
+                    ? 'bg-pink-100 text-pink-600'
+                    : 'bg-blue-100 text-blue-600',
+            ].join(' ')}
+        >
+            {label}
+        </span>
+    );
+}
