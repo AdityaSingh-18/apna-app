@@ -117,13 +117,13 @@ export function VotersAction({
                 </div>
             </div>
 
-            <div className="mt-5 grid gap-4 lg:grid-cols-[2fr_0.7fr_0.7fr_0.5fr_0.5fr]">
+            <div className="mt-5 grid gap-4 lg:grid-cols-[2fr_0.6fr_0.6fr_0.4fr_0.4fr]">
                 <label className="block">
                     <span className="px-2 text-xs font-bold text-slate-600 uppercase tracking-tight">
                         Search
                     </span>
 
-                    <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:ring-2 focus-within:ring-blue-500">
+                    <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3">
                         <Search
                             size={16}
                             className="text-slate-400"
@@ -326,7 +326,7 @@ function FilterInput({
                 value={value}
                 onChange={event => onChange(event.target.value)}
                 placeholder={placeholder}
-                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none transition-shadow"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none placeholder:text-slate-400 transition-shadow"
             />
         </label>
     );

@@ -5,6 +5,7 @@ import { WarRoom } from './pages/WarRoom';
 import { Voters } from './pages/Voters';
 import { Booths } from './pages/Booths';
 import { Sentiment } from './pages/Sentiment';
+import { Settings } from './pages/Setttings';
 
 export default function App() {
     return (
@@ -17,6 +18,7 @@ export default function App() {
                     <Route path="/voters" element={<Voters />} />
                     <Route path="/booths" element={<Booths />} />
                     <Route path="/sentiment" element={<Sentiment />} />
+                    <Route path="/settings" element={<Settings />} />
                 </Route>
             </Routes>
         </BrowserRouter>

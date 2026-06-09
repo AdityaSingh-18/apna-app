@@ -1,6 +1,7 @@
 import {
     ChevronLeft,
     ChevronRight,
+    UsersRound,
     Edit,
     Trash2,
 } from 'lucide-react';
@@ -44,81 +45,121 @@ export function VotersDataTable({
                 ))}
             </div>
 
-            <div className="hidden overflow-x-auto md:block">
-                <table className="w-full min-w-[860px] text-left">
-                    <thead className="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
-                        <tr>
-                            <th className="px-6 py-3">Name</th>
-                            <th className="px-6 py-3">Age</th>
-                            <th className="px-6 py-3">Gender</th>
-                            <th className="px-6 py-3">Contact</th>
-                            <th className="px-6 py-3">Address</th>
-                            <th className="px-6 py-3">Category</th>
-                            <th className="px-6 py-3">Booth</th>
-                            <th className="px-6 py-3 text-right">Actions</th>
-                        </tr>
-                    </thead>
+            <div className="hidden md:block">
+                <div className="overflow-hidden border border-slate-100 bg-white shadow-sm">
+                    <div className="overflow-x-auto">
+                        <table className="w-full min-w-[860px] min-h-[300px] text-center">
+                            <colgroup>
+                                <col className="w-[8%]" />
+                                <col className="w-[20%]" />
+                                <col className="w-[7%]" />
+                                <col className="w-[7%]" />
+                                <col className="w-[15%]" />
+                                <col className="w-[20%]" />
+                                <col className="w-[8%]" />
+                                <col className="w-[15%]" />
+                            </colgroup>
 
-                    <tbody className="divide-y divide-slate-100 text-sm">
-                        {voters.map(voter => (
-                            <tr
-                                key={voter.id}
-                                className="hover:bg-slate-50 transition-colors"
-                            >
-                                <td className="px-6 py-4 font-semibold text-slate-900">
-                                    {voter.name}
-                                </td>
+                            <thead className="bg-slate-100 text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
+                                <tr>
+                                    <th className="py-4">#</th>
+                                    <th className="py-4">Name</th>
+                                    <th className="py-4">Age</th>
+                                    <th className="py-4">Gender</th>
+                                    <th className="py-4">Contact</th>
+                                    <th className="py-4">Address</th>
+                                    <th className="py-4">Category</th>
+                                    <th className="py-4">Actions</th>
+                                </tr>
+                            </thead>
 
-                                <td className="px-6 py-4 text-slate-500">
-                                    {voter.age}
-                                </td>
+                            <tbody className="text-sm">
+                                {voters.length > 0 ? (
+                                    voters.map(voter => (
+                                        <tr
+                                            key={voter.id}
+                                            className="group transition-colors hover:bg-slate-50"
+                                        >
+                                            <td className='font-semibold text-slate-600 py-4'>
+                                                {voter.id}
+                                            </td>
+                                            <td className="py-4">
+                                                <div className="flex min-w-0 items-center gap-3">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-600">
+                                                        {getInitials(voter.name)}
+                                                    </div>
 
-                                <td className="px-6 py-4">
-                                    <Badge
-                                        label={voter.gender}
-                                        tone={voter.gender === 'F' ? 'pink' : 'blue'}
-                                    />
-                                </td>
+                                                    <p className="min-w-0 truncate font-semibold text-gray-900">
+                                                        {voter.name}
+                                                    </p>
+                                                </div>
+                                            </td>
 
-                                <td className="px-6 py-4 text-slate-500">
-                                    {voter.contact}
-                                </td>
+                                            <td className="whitespace-nowrap py-4 font-semibold text-slate-700">
+                                                {voter.age}
+                                            </td>
 
-                                <td className="px-6 py-4 text-slate-500">
-                                    {voter.address}
-                                </td>
+                                            <td className="whitespace-nowrap py-4">
+                                                <Badge
+                                                    label={voter.gender}
+                                                    tone={voter.gender === 'F' ? 'pink' : 'blue'}
+                                                />
+                                            </td>
 
-                                <td className="px-6 py-4">
-                                    <Badge label={voter.category} />
-                                </td>
+                                            <td className="py-4">
+                                                <p className="truncate font-medium text-slate-600">
+                                                    {voter.contact}
+                                                </p>
+                                            </td>
 
-                                <td className="px-6 py-4 text-slate-500">
-                                    #{voter.boothNumber}
-                                </td>
+                                            <td className="py-4">
+                                                <p className="truncate font-medium text-slate-600">
+                                                    {voter.address}
+                                                </p>
+                                            </td>
 
-                                <td className="px-6 py-4">
-                                    <RowActions
-                                        onEdit={() => onEdit(voter)}
-                                        onDelete={() => onDelete(voter)}
-                                    />
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+                                            <td className="whitespace-nowrap py-4">
+                                                <Badge label={voter.category} />
+                                            </td>
 
-            {voters.length === 0 ? (
-                <div className="px-6 py-10 text-center">
-                    <p className="text-sm font-semibold text-slate-900">
-                        No voters found
-                    </p>
+                                            <td className="py-4">
+                                                <RowActions
+                                                    onEdit={() => onEdit(voter)}
+                                                    onDelete={() => onDelete(voter)}
+                                                />
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td
+                                            colSpan={8}
+                                            className="px-7 py-24"
+                                        >
+                                            <div className="flex flex-col items-center justify-center text-center">
+                                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                                                    <UsersRound
+                                                        size={26}
+                                                        strokeWidth={2.4}
+                                                    />
+                                                </div>
 
-                    <p className="mt-1 text-sm text-slate-500">
-                        Try changing search or filter values.
-                    </p>
+                                                <p className="mt-4 text-base font-black text-slate-950">
+                                                    No voters found
+                                                </p>
+
+                                                <p className="mt-1 max-w-sm text-sm leading-6 text-slate-500">
+                                                    Try changing the search keyword or removing some filters.
+                                                </p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            ) : null}
+            </div>
 
             <div className="border-t border-slate-200 px-6 py-4">
                 <Pagination
@@ -197,11 +238,11 @@ function RowActions({
     onDelete: () => void;
 }) {
     return (
-        <div className="flex justify-end gap-1">
+        <div className="flex justify-center gap-2">
             <button
                 type="button"
                 onClick={onEdit}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                className="rounded-lg p-2 text-slate-500 hover:text-white hover:bg-blue-600 cursor-pointer transition-colors"
             >
                 <Edit size={16} />
             </button>
@@ -209,7 +250,7 @@ function RowActions({
             <button
                 type="button"
                 onClick={onDelete}
-                className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+                className="rounded-lg p-2 text-slate-500 hover:text-white hover:bg-red-600 cursor-pointer transition-colors"
             >
                 <Trash2 size={16} />
             </button>
@@ -346,13 +387,22 @@ function Badge({
     return (
         <span
             className={[
-                'px-2 py-1 text-xs font-semibold rounded uppercase tracking-wide',
+                'px-2 py-1 text-xs font-bold rounded-md uppercase tracking-wide',
                 tone === 'pink'
-                    ? 'bg-pink-100 text-pink-600'
-                    : 'bg-blue-100 text-blue-600',
+                    ? 'bg-pink-200 text-pink-700'
+                    : 'bg-blue-200 text-blue-700'
             ].join(' ')}
         >
             {label}
         </span>
     );
+}
+
+function getInitials(name: string) {
+    return name
+        .split(' ')
+        .map(part => part[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
 }

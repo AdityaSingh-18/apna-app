@@ -4,7 +4,7 @@ import type {
     MajorIssue,
     SocialAnalytics,
     VoteRegion,
-} from '../types/warRoom';
+} from '@/types/warRoom';
 
 export const candidateProfile: CandidateProfile = {
     name: 'Ravindra Singh Bhati',
@@ -19,7 +19,8 @@ export const socialAnalytics: SocialAnalytics[] = [
     {
         id: 1,
         platform: 'Facebook',
-        color: 'blue-600',
+        textColor: 'text-blue-600',
+        bgColor: 'bg-blue-600',
         followers: 186000,
         weeklyChange: 8.4,
         trend: 'up',
@@ -27,7 +28,8 @@ export const socialAnalytics: SocialAnalytics[] = [
     {
         id: 2,
         platform: 'Instagram',
-        color: 'pink-600',
+        textColor: 'text-pink-600',
+        bgColor: 'bg-pink-500',
         followers: 124000,
         weeklyChange: 12.8,
         trend: 'up',
@@ -35,7 +37,8 @@ export const socialAnalytics: SocialAnalytics[] = [
     {
         id: 3,
         platform: 'YouTube',
-        color: 'red-600',
+        textColor: 'text-red-600',
+        bgColor: 'bg-red-600',
         followers: 82000,
         weeklyChange: 4.2,
         trend: 'up',
@@ -43,7 +46,8 @@ export const socialAnalytics: SocialAnalytics[] = [
     {
         id: 4,
         platform: 'X',
-        color: 'slate-900',
+        textColor: 'text-slate-900',
+        bgColor: 'bg-slate-900',
         followers: 56000,
         weeklyChange: 2.1,
         trend: 'down',

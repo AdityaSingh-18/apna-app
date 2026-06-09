@@ -2,7 +2,6 @@ import {
     Bot,
     Home,
     LogOut,
-    Settings,
     ShieldCheck,
     UsersRound,
     Vote,
@@ -35,11 +34,6 @@ const NAV_ITEMS = [
         label: 'Sentiment',
         path: '/sentiment',
         icon: Bot,
-    },
-    {
-        label: 'Settings',
-        path: '/settings',
-        icon: Settings,
     },
 ];
 
@@ -134,7 +128,6 @@ function SidebarContent({
                                 size={18}
                                 strokeWidth={2.4}
                             />
-
                             {item.label}
                         </NavLink>
                     );

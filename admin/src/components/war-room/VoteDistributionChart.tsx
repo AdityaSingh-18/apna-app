@@ -32,7 +32,8 @@ export function VoteDistributionChart({
                         data={socialAnalytics.map(item => ({
                             label: item.platform,
                             value: item.followers,
-                            color: item.color,
+                            textColor: item.textColor,
+                            bgColor: item.bgColor,
                         }))}
                     />
                 </Panel>
@@ -89,7 +90,8 @@ function VerticalBars({
     data: {
         label: string;
         value: number;
-        color: string;
+        textColor: string;
+        bgColor: string;
     }[];
 }) {
     const max = Math.max(...data.map(item => item.value));
@@ -105,7 +107,7 @@ function VerticalBars({
                             key={item.label}
                             className="flex h-full min-w-0 flex-col items-center justify-end gap-2"
                         >
-                            <span className={`text-sm font-semibold border border-slate-200 rounded-md px-2 py-0.5 bg-slate-100 text-${item.color}`}>
+                            <span className={`text-sm font-semibold border border-slate-200 rounded-md px-2 py-0.5 bg-slate-100 ${item.textColor}`}>
                                 {formatCompact(item.value)}
                             </span>
                             
@@ -122,7 +124,7 @@ function VerticalBars({
                                         duration: 0.9,
                                         ease: [0.16, 1, 0.3, 1],
                                     }}
-                                    className={`w-full rounded-t-lg bg-${item.color}`}
+                                    className={`w-full rounded-t-lg ${item.bgColor}`}
                                 />
                             </div>
 

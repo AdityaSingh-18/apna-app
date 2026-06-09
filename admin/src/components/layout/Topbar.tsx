@@ -2,7 +2,9 @@ import {
     Bell,
     Menu,
     Search,
+    Settings,
 } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 
 type TopbarProps = {
     onMenuPress: () => void;
@@ -41,14 +43,26 @@ export function Topbar({
             <div className="ml-auto flex items-center gap-3">
                 <button
                     type="button"
-                    className="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100 transition-colors"
+                    className="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100 cursor-pointer transition-colors"
                 >
                     <Bell
-                        size={20}
-                        strokeWidth={2.4}
+                        size={22}
+                        strokeWidth={2}
                     />
 
                     <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500" />
+                </button>
+                <button
+                    type="button"
+                    className="relative rounded-lg p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
+                >
+                    <NavLink
+                        to="/settings">
+                        <Settings
+                            size={22}
+                            strokeWidth={2}
+                        />
+                    </NavLink>
                 </button>
 
                 <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-1.5">
@@ -61,9 +75,6 @@ export function Topbar({
                             Admin
                         </p>
 
-                        <p className="text-xs text-slate-500">
-                            Control Access
-                        </p>
                     </div>
                 </div>
             </div>
