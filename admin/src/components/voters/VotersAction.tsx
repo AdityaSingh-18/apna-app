@@ -13,7 +13,9 @@ import {
 import type {
     CategoryFilter,
     GenderFilter,
-} from '../../types/voters';
+} from '@/types/voters';
+
+type PaginationItem = number | 'ellipsis';
 
 type VotersTableControlsProps = {
     currentPage: number;
@@ -35,6 +37,7 @@ type VotersTableControlsProps = {
 
     onAddVoter: () => void;
     onUploadXls: () => void;
+    onPageChange: (page: number) => void;
     onPreviousPage: () => void;
     onNextPage: () => void;
 };
@@ -69,6 +72,7 @@ export function VotersAction({
 
     onAddVoter,
     onUploadXls,
+    onPageChange,
     onPreviousPage,
     onNextPage,
 }: VotersTableControlsProps) {
@@ -78,7 +82,7 @@ export function VotersAction({
         Boolean(minAge || maxAge);
 
     return (
-        <div className="border-b border-slate-200 px-6 py-4">
+        <div className="border-b border-slate-200 p-4 md:px-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                     <h2 className="text-2xl font-semibold tracking-tight text-gray-600">
@@ -177,7 +181,7 @@ export function VotersAction({
                     {totalRecords} records found
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                     {hasFilters ? (
                         <button
                             type="button"
@@ -187,11 +191,12 @@ export function VotersAction({
                             <span className="text-sm font-semibold">Clear Filters</span>
                         </button>
                     ) : null}
-                    <PaginationMini
+                    <Pagination
                         currentPage={currentPage}
                         totalPages={totalPages}
                         onPreviousPage={onPreviousPage}
                         onNextPage={onNextPage}
+                        onPageChange={onPageChange}
                     />
                 </div>
             </div>
@@ -332,40 +337,121 @@ function FilterInput({
     );
 }
 
-function PaginationMini({
+function Pagination({
     currentPage,
     totalPages,
     onPreviousPage,
     onNextPage,
+    onPageChange,
 }: {
     currentPage: number;
     totalPages: number;
     onPreviousPage: () => void;
     onNextPage: () => void;
+    onPageChange: (page: number) => void;
 }) {
+    const pages = getPaginationItems(currentPage, totalPages);
+
     return (
-        <div className="flex items-center gap-2">
-            <button
-                type="button"
-                disabled={currentPage === 1}
-                onClick={onPreviousPage}
-                className="rounded-lg p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-            >
-                <ChevronLeft size={18} />
-            </button>
+        <div className="flex items-center justify-center">
+            <div className="flex flex-wrap items-center gap-2">
+                <button
+                    type="button"
+                    disabled={currentPage === 1}
+                    onClick={onPreviousPage}
+                    className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold text-slate-700 transition-colors cursor-pointer hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                    <ChevronLeft
+                        size={16}
+                        strokeWidth={2.4}
+                    />
+                    Prev
+                </button>
 
-            <span className="text-sm font-semibold text-slate-900">
-                Page {currentPage} of {totalPages}
-            </span>
+                <div className="flex flex-wrap items-center gap-1">
+                    {pages.map((item, index) => {
+                        if (item === 'ellipsis') {
+                            return (
+                                <span
+                                    key={`ellipsis-${index}`}
+                                    className="flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-bold text-slate-400"
+                                >
+                                    ...
+                                </span>
+                            );
+                        }
 
-            <button
-                type="button"
-                disabled={currentPage === totalPages}
-                onClick={onNextPage}
-                className="rounded-lg p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-            >
-                <ChevronRight size={18} />
-            </button>
+                        const isActive = item === currentPage;
+
+                        return (
+                            <button
+                                key={item}
+                                type="button"
+                                onClick={() => onPageChange(item)}
+                                className={[
+                                    'h-9 min-w-9 rounded-lg px-3 text-sm font-bold transition-colors cursor-pointer',
+                                    isActive
+                                        ? 'bg-blue-600 text-white'
+                                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100',
+                                ].join(' ')}
+                            >
+                                {item}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                <button
+                    type="button"
+                    disabled={currentPage === totalPages}
+                    onClick={onNextPage}
+                    className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                    Next
+                    <ChevronRight
+                        size={16}
+                        strokeWidth={2.4}
+                    />
+                </button>
+            </div>
         </div>
     );
+}
+
+function getPaginationItems(
+    currentPage: number,
+    totalPages: number
+): PaginationItem[] {
+    if (totalPages <= 7) {
+        return Array.from(
+            {
+                length: totalPages,
+            },
+            (_, index) => index + 1
+        );
+    }
+
+    const pages: PaginationItem[] = [];
+    const leftSibling = Math.max(currentPage - 1, 1);
+    const rightSibling = Math.min(currentPage + 1, totalPages);
+
+    pages.push(1);
+
+    if (leftSibling > 2) {
+        pages.push('ellipsis');
+    }
+
+    for (let page = leftSibling; page <= rightSibling; page++) {
+        if (page !== 1 && page !== totalPages) {
+            pages.push(page);
+        }
+    }
+
+    if (rightSibling < totalPages - 1) {
+        pages.push('ellipsis');
+    }
+
+    pages.push(totalPages);
+
+    return pages;
 }

@@ -81,6 +81,7 @@ export function VotersTable({
                 onClearFilters={onClearFilters}
                 onAddVoter={onAddVoter}
                 onUploadXls={onUploadXls}
+                onPageChange={onPageChange}
                 onPreviousPage={onPreviousPage}
                 onNextPage={onNextPage}
             />

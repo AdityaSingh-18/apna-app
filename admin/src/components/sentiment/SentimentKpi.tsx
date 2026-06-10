@@ -1,5 +1,4 @@
 import {
-    Activity,
     MessageCircle,
     SmilePlus,
     TrendingDown,
@@ -22,41 +21,34 @@ export function SentimentKpi({ overview, topics }: SentimentKpisProps) {
     ).length;
 
     return (
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <StatCard
-                title="Overall Mood"
-                value={`${overview.overallMood}%`}
-                subtext="Current mood score"
-                icon={Activity}
-                iconClassName="text-blue-600"
-            />
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
                 title="Positive"
                 value={`${overview.positivePercentage}%`}
                 subtext="Positive sentiment share"
                 icon={SmilePlus}
-                iconClassName="text-emerald-600"
+                textColor="text-emerald-600"
             />
             <StatCard
                 title="Negative"
                 value={`${overview.negativePercentage}%`}
                 subtext="Negative sentiment share"
                 icon={TrendingDown}
-                iconClassName="text-red-600"
+                textColor="text-red-600"
             />
             <StatCard
                 title="Trending Topics"
                 value={String(trendingCount)}
                 subtext="Topics currently trending"
                 icon={TrendingUp}
-                iconClassName="text-amber-600"
+                textColor="text-amber-600"
             />
             <StatCard
                 title="Risk Topics"
                 value={String(negativeCount)}
                 subtext="Negative topic count"
                 icon={MessageCircle}
-                iconClassName="text-slate-900"
+                textColor="text-slate-900"
             />
         </section>
     );

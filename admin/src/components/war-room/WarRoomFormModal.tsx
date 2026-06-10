@@ -133,8 +133,9 @@ function SocialForm({
     const [form, setForm] = useState<SocialAnalytics>(
         item ?? {
             id: Date.now(),
-            platform: '',
-            color: '',
+            platform: "",
+            textColor: "",
+            bgColor: "",
             followers: 0,
             weeklyChange: 0,
             trend: 'up',

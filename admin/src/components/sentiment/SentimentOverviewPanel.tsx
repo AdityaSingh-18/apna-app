@@ -61,7 +61,7 @@ export function SentimentOverviewPanel({
                         initial={{ width: 0 }}
                         animate={{ width: `${overview.overallMood}%` }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        className="h-2 rounded-full bg-blue-600"
+                        className="h-2 rounded-full bg-green-600"
                     />
                 </div>
             </motion.div>
@@ -115,7 +115,7 @@ function DonutChart({ overview }: { overview: SentimentOverview }) {
             >
                 <div className="absolute inset-5 rounded-full bg-white" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <p className="text-3xl font-bold text-slate-900">
+                    <p className="text-3xl font-bold text-green-600">
                         {overview.overallMood}%
                     </p>
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">

@@ -37,7 +37,7 @@ export function BoothsKpi({
                 value={String(booths.length)}
                 subtext="Booths under tracking"
                 icon={Landmark}
-                iconClassName="text-blue-600"
+                textColor="text-blue-600"
             />
 
             <StatCard
@@ -45,7 +45,7 @@ export function BoothsKpi({
                 value={String(activeBooths)}
                 subtext="Status marked active"
                 icon={CheckCircle2}
-                iconClassName="text-emerald-600"
+                textColor="text-emerald-600"
             />
 
             <StatCard
@@ -53,7 +53,7 @@ export function BoothsKpi({
                 value={String(criticalBooths)}
                 subtext="Urgent booth attention"
                 icon={AlertTriangle}
-                iconClassName="text-red-600"
+                textColor="text-red-600"
             />
 
             <StatCard
@@ -61,7 +61,7 @@ export function BoothsKpi({
                 value={`${averageTurnout}%`}
                 subtext="Average voted count"
                 icon={TrendingUp}
-                iconClassName="text-amber-600"
+                textColor="text-amber-600"
             />
         </section>
     );

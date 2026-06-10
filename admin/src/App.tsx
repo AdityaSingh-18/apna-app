@@ -5,7 +5,7 @@ import { WarRoom } from './pages/WarRoom';
 import { Voters } from './pages/Voters';
 import { Booths } from './pages/Booths';
 import { Sentiment } from './pages/Sentiment';
-import { Settings } from './pages/Setttings';
+import { Settings } from './pages/Settings';
 
 export default function App() {
     return (

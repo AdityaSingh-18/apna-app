@@ -22,7 +22,7 @@ export function BoothDeleteModal({
             title="Delete Booth"
             onClose={onClose}
         >
-            <p className="text-sm leading-6 text-slate-500">
+            <p className="leading-6 text-slate-600">
                 Are you sure you want to delete booth{' '}
                 <span className="font-semibold text-slate-900">
                     #{modal.boothNumber}
@@ -30,21 +30,21 @@ export function BoothDeleteModal({
                 ?
             </p>
 
-            <div className="mt-5 flex justify-end gap-2 border-t border-slate-200 pt-4">
+            <div className="my-4 flex justify-end gap-2">
                 <button
                     type="button"
                     onClick={onClose}
-                    className="text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors px-4 py-2"
+                    className="text-slate-600 px-4 py-2 hover:bg-slate-200 cursor-pointer rounded-lg transition-colors"
                 >
-                    Cancel
+                    <span className="font-semibold">Cancel</span>
                 </button>
 
                 <button
                     type="button"
                     onClick={onDelete}
-                    className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white shadow-sm transition-colors hover:bg-red-700"
+                    className="text-white px-4 py-2 bg-red-600 hover:bg-red-700 cursor-pointer rounded-lg transition-colors"
                 >
-                    Delete
+                    <span className="font-semibold">Delete</span>
                 </button>
             </div>
         </Modal>

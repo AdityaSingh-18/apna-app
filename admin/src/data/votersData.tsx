@@ -9,7 +9,6 @@ export const votersData: Voter[] = [
         contact: '+91 94567 89012',
         address: 'Whitefield',
         category: 'GEN',
-        boothNumber: '101',
     },
     {
         id: 2,
@@ -19,7 +18,6 @@ export const votersData: Voter[] = [
         contact: '+91 92345 67890',
         address: 'BTM Layout',
         category: 'GEN',
-        boothNumber: '102',
     },
     {
         id: 3,
@@ -29,7 +27,6 @@ export const votersData: Voter[] = [
         contact: '+91 98765 43210',
         address: 'Jayanagar',
         category: 'GEN',
-        boothNumber: '101',
     },
     {
         id: 4,
@@ -39,7 +36,6 @@ export const votersData: Voter[] = [
         contact: '+91 87654 32109',
         address: 'Basavanagudi',
         category: 'OBC',
-        boothNumber: '103',
     },
     {
         id: 5,
@@ -49,7 +45,6 @@ export const votersData: Voter[] = [
         contact: '+91 76543 21098',
         address: 'JP Nagar',
         category: 'GEN',
-        boothNumber: '104',
     },
     {
         id: 6,
@@ -59,7 +54,6 @@ export const votersData: Voter[] = [
         contact: '+91 65432 10987',
         address: 'Banashankari',
         category: 'SC',
-        boothNumber: '105',
     },
     {
         id: 7,
@@ -69,7 +63,6 @@ export const votersData: Voter[] = [
         contact: '+91 98765 43211',
         address: 'Koramangala',
         category: 'OBC',
-        boothNumber: '106',
     },
     {
         id: 8,
@@ -79,7 +72,6 @@ export const votersData: Voter[] = [
         contact: '+91 99887 76655',
         address: 'Jayanagar',
         category: 'SC',
-        boothNumber: '107',
     },
     {
         id: 9,
@@ -89,7 +81,6 @@ export const votersData: Voter[] = [
         contact: '+91 98123 45678',
         address: 'HSR Layout',
         category: 'OBC',
-        boothNumber: '101',
     },
     {
         id: 10,
@@ -99,7 +90,6 @@ export const votersData: Voter[] = [
         contact: '+91 91234 56789',
         address: 'Indiranagar',
         category: 'GEN',
-        boothNumber: '108',
     },
     {
         id: 11,
@@ -109,7 +99,6 @@ export const votersData: Voter[] = [
         contact: '+91 93456 78120',
         address: 'Malleshwaram',
         category: 'ST',
-        boothNumber: '109',
     },
     {
         id: 12,
@@ -119,7 +108,6 @@ export const votersData: Voter[] = [
         contact: '+91 95678 12340',
         address: 'Hebbal',
         category: 'GEN',
-        boothNumber: '110',
     },
     {
         id: 13,
@@ -129,7 +117,6 @@ export const votersData: Voter[] = [
         contact: '+91 96789 23451',
         address: 'Rajajinagar',
         category: 'OBC',
-        boothNumber: '111',
     },
     {
         id: 14,
@@ -139,7 +126,6 @@ export const votersData: Voter[] = [
         contact: '+91 97890 34562',
         address: 'Vijayanagar',
         category: 'ST',
-        boothNumber: '112',
     },
     {
         id: 15,
@@ -149,7 +135,6 @@ export const votersData: Voter[] = [
         contact: '+91 98901 45673',
         address: 'Electronic City',
         category: 'GEN',
-        boothNumber: '103',
     },
     {
         id: 16,
@@ -159,7 +144,6 @@ export const votersData: Voter[] = [
         contact: '+91 99012 56784',
         address: 'Yelahanka',
         category: 'OBC',
-        boothNumber: '104',
     },
     {
         id: 17,
@@ -169,7 +153,6 @@ export const votersData: Voter[] = [
         contact: '+91 90123 67895',
         address: 'Marathahalli',
         category: 'GEN',
-        boothNumber: '105',
     },
     {
         id: 18,
@@ -179,7 +162,6 @@ export const votersData: Voter[] = [
         contact: '+91 91234 78906',
         address: 'Bellandur',
         category: 'SC',
-        boothNumber: '106',
     },
     {
         id: 19,
@@ -189,7 +171,6 @@ export const votersData: Voter[] = [
         contact: '+91 92345 89017',
         address: 'Shivajinagar',
         category: 'GEN',
-        boothNumber: '107',
     },
     {
         id: 20,
@@ -199,7 +180,6 @@ export const votersData: Voter[] = [
         contact: '+91 93456 90128',
         address: 'Malleswaram',
         category: 'GEN',
-        boothNumber: '108',
     },
     {
         id: 21,
@@ -209,7 +189,6 @@ export const votersData: Voter[] = [
         contact: '+91 94567 01239',
         address: 'KR Puram',
         category: 'OBC',
-        boothNumber: '109',
     },
     {
         id: 22,
@@ -219,7 +198,6 @@ export const votersData: Voter[] = [
         contact: '+91 95678 12350',
         address: 'MG Road',
         category: 'GEN',
-        boothNumber: '110',
     },
     {
         id: 23,
@@ -229,7 +207,6 @@ export const votersData: Voter[] = [
         contact: '+91 96789 23461',
         address: 'Kengeri',
         category: 'SC',
-        boothNumber: '111',
     },
     {
         id: 24,
@@ -239,7 +216,6 @@ export const votersData: Voter[] = [
         contact: '+91 97890 34572',
         address: 'Nagarbhavi',
         category: 'ST',
-        boothNumber: '112',
     },
     {
         id: 25,
@@ -249,6 +225,5 @@ export const votersData: Voter[] = [
         contact: '+91 98901 45683',
         address: 'RT Nagar',
         category: 'GEN',
-        boothNumber: '101',
     },
 ];

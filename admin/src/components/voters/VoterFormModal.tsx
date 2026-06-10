@@ -56,7 +56,6 @@ function VoterForm({
             contact: '',
             address: '',
             category: 'GEN',
-            boothNumber: '',
         }
     );
 
@@ -114,17 +113,6 @@ function VoterForm({
                         setForm({
                             ...form,
                             category: value as VoterCategory,
-                        })
-                    }
-                />
-
-                <FormInput
-                    label="Booth Number"
-                    value={form.boothNumber}
-                    onChange={value =>
-                        setForm({
-                            ...form,
-                            boothNumber: value,
                         })
                     }
                 />

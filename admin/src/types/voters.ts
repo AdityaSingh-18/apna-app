@@ -10,7 +10,6 @@ export type Voter = {
     contact: string;
     address: string;
     category: VoterCategory;
-    boothNumber: string;
 };
 
 export type GenderFilter = 'All' | VoterGender;

@@ -186,7 +186,7 @@ export function Booths() {
                     }}
                     className="flex flex-col gap-1"
                 >
-                    <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">
                         Booths
                     </h1>
 

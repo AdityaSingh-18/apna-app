@@ -44,8 +44,7 @@ export function Voters() {
                 voter.name.toLowerCase().includes(normalizedSearch) ||
                 voter.contact.toLowerCase().includes(normalizedSearch) ||
                 voter.address.toLowerCase().includes(normalizedSearch) ||
-                voter.category.toLowerCase().includes(normalizedSearch) ||
-                voter.boothNumber.toLowerCase().includes(normalizedSearch);
+                voter.category.toLowerCase().includes(normalizedSearch);
             const matchesGender =
                 genderFilter === "All" || voter.gender === genderFilter;
             const matchesCategory =
@@ -139,7 +138,7 @@ export function Voters() {
 
     return (
         <>
-            <div className="space-y-4">
+            <div className="space-y-6">
                 <motion.div
                     initial="hidden"
                     animate="show"

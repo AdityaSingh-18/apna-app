@@ -1,12 +1,12 @@
 import { AlertTriangle, Target, TrendingUp, Vote } from 'lucide-react';
 
-import { StatCard } from '../../components/ui/StatCard';
+import { StatCard } from '@/components/ui/StatCard';
 import type {
     KeyStrategy,
     MajorIssue,
     SocialAnalytics,
     VoteRegion,
-} from '../../types/warRoom';
+} from '@/types/warRoom';
 
 type WarRoomKpiProps = {
     socialAnalytics: SocialAnalytics[];
@@ -46,7 +46,7 @@ export function WarRoomKpi({
                 value={`${highestIssue}%`}
                 subtext="Highest issue score"
                 icon={AlertTriangle}
-                iconClassName="text-red-600"
+                textColor="text-red-600"
             />
 
             <StatCard
@@ -54,7 +54,7 @@ export function WarRoomKpi({
                 value={String(activeStrategies)}
                 subtext="Active strategies"
                 icon={Target}
-                iconClassName="text-emerald-600"
+                textColor="text-emerald-600"
             />
 
             <StatCard
@@ -62,7 +62,7 @@ export function WarRoomKpi({
                 value={`${averageStrategyProgress}%`}
                 subtext="Avg. strategy progress"
                 icon={TrendingUp}
-                iconClassName="text-amber-600"
+                textColor="text-amber-600"
             />
 
             <StatCard
@@ -70,7 +70,7 @@ export function WarRoomKpi({
                 value={`${averageVoteShare}%`}
                 subtext="Avg. regional support"
                 icon={Vote}
-                iconClassName="text-indigo-600"
+                textColor="text-indigo-600"
             />
         </section>
     );

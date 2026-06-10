@@ -55,9 +55,9 @@ export function Modal({
                             duration: 0.2,
                             ease: 'easeOut',
                         }}
-                        className="relative z-50 flex max-h-[90vh] w-full flex-col bg-white shadow-2xl rounded-t-2xl sm:mt-0 sm:max-w-lg sm:rounded-2xl"
+                        className="relative z-50 flex max-h-[90vh] w-full flex-col bg-white px-6 py-4 space-y-4 shadow-2xl rounded-t-2xl sm:mt-0 sm:max-w-lg sm:rounded-2xl"
                     >
-                        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+                        <div className="flex items-center justify-between">
                             <h2 className="text-lg font-bold tracking-tight text-slate-900">
                                 {title}
                             </h2>
@@ -65,13 +65,13 @@ export function Modal({
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                                className="text-slate-500 p-2 cursor-pointer rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-colors"
                             >
                                 <X size={18} />
                             </button>
                         </div>
 
-                        <div className="overflow-y-auto p-5">
+                        <div className="overflow-y-auto">
                             {children}
                         </div>
                     </motion.div>

@@ -5,8 +5,8 @@ import {
     Venus,
 } from 'lucide-react';
 
-import { StatCard } from '../../components/ui/StatCard';
-import type { Voter } from '../../types/voters';
+import { StatCard } from '@/components/ui/StatCard';
+import type { Voter } from '@/types/voters';
 
 type VotersKpiProps = {
     voters: Voter[];
@@ -26,7 +26,7 @@ export function VotersKpi({
                 value={String(voters.length)}
                 subtext="Current voters count"
                 icon={UsersRound}
-                iconClassName="text-indigo-600"
+                textColor="text-indigo-600"
             />
 
             <StatCard
@@ -34,7 +34,7 @@ export function VotersKpi({
                 value={String(maleCount)}
                 subtext="Total male voters"
                 icon={Mars}
-                iconClassName="text-blue-600"
+                textColor="text-blue-600"
             />
 
             <StatCard
@@ -42,7 +42,7 @@ export function VotersKpi({
                 value={String(femaleCount)}
                 subtext="Total female voters"
                 icon={Venus}
-                iconClassName="text-pink-600"
+                textColor="text-pink-600"
             />
 
             <StatCard
@@ -50,7 +50,7 @@ export function VotersKpi({
                 value={largestCategory}
                 subtext="Most common category"
                 icon={BadgeCheck}
-                iconClassName="text-green-600"
+                textColor="text-green-600"
             />
         </section>
     );

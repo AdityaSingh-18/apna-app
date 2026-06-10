@@ -4,10 +4,13 @@ import {
     UsersRound,
     Edit,
     Trash2,
+    Phone,
+    MapPin,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-import type { Voter } from '../../types/voters';
+import type { Voter } from '@/types/voters';
+import type { ReactNode } from 'react';
 
 type PaginationItem = number | 'ellipsis';
 
@@ -34,7 +37,7 @@ export function VotersDataTable({
 }: VotersDataTableProps) {
     return (
         <>
-            <div className="block divide-y divide-slate-100 md:hidden">
+            <div className="block divide-y divide-slate-300 md:hidden">
                 {voters.map(voter => (
                     <MobileVoterCard
                         key={voter.id}
@@ -185,39 +188,50 @@ function MobileVoterCard({
 }) {
     return (
         <motion.div
-            whileHover={{
-                x: 3,
-            }}
             transition={{
                 duration: 0.18,
                 ease: 'easeOut',
             }}
-            className="p-4"
+            className="p-4 hover:bg-slate-50/70"
         >
             <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                    <p className="font-semibold text-slate-900">
-                        {voter.name}
+                <div className="min-w-[80%]">
+                    <div className="flex gap-2 items-center justify-start">
+                        <p className={`${voter.gender === "M" ? "text-blue-600 bg-blue-100" : "text-pink-600 bg-pink-100"} flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold`}>
+                            {getInitials(voter.name)}
+                        </p>
+                        <p className="font-semibold text-slate-900">
+                            {voter.name}
+                        </p>
+                    </div>
+
+                    <p className="mt-2 text-[15px] flex gap-1 items-center justify-start text-slate-400">
+                        <Phone size={15} strokeWidth={2.4}/>{voter.contact}
                     </p>
 
-                    <p className="mt-1 text-sm text-slate-500">
-                        {voter.contact}
+                    <p className="mt-1 text-[15px] flex gap-1 items-center justify-start text-slate-400">
+                        <MapPin size={15} strokeWidth={2.4}/>{voter.address}
                     </p>
 
-                    <p className="mt-1 text-sm text-slate-500">
-                        {voter.address}
-                    </p>
-
-                    <div className="mt-3 flex flex-wrap gap-2">
-                        <Badge label={`${voter.age} yrs`} />
-
-                        <Badge
-                            label={voter.gender}
-                            tone={voter.gender === 'F' ? 'pink' : 'blue'}
+                    <div className="mt-4 grid grid-cols-3 gap-3">
+                        <SmallMetric
+                            label="Age"
+                            value={String(voter.age)}
                         />
 
-                        <Badge label={voter.category} />
-                        <Badge label={`Booth ${voter.boothNumber}`} />
+                        <SmallMetric
+                            label="Gender"
+                        >
+                            <Badge
+                                label={voter.gender}
+                                tone={voter.gender === 'F' ? 'pink' : 'blue'}>
+                            </Badge>
+                        </SmallMetric>
+
+                        <SmallMetric
+                            label="Category"
+                            value={voter.category}
+                        />
                     </div>
                 </div>
 
@@ -405,4 +419,26 @@ function getInitials(name: string) {
         .join('')
         .slice(0, 2)
         .toUpperCase();
+}
+
+function SmallMetric({
+    label,
+    value,
+    children,
+}: {
+    label: string;
+    value?: string;
+    children?: ReactNode;
+}) {
+    return (
+        <div className="rounded-lg bg-slate-100 border border-slate-200 px-3 py-1.5">
+            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                {label}
+            </p>
+
+            <div className="mt-0.5 text-base font-semibold text-slate-900">
+                {children || value}
+            </div>
+        </div>
+    );
 }

@@ -1,10 +1,10 @@
 import {
-    Bot,
-    Home,
+    LucideHeartPulse,
+    LayoutGrid,
     LogOut,
     ShieldCheck,
     UsersRound,
-    Vote,
+    Store,
     X,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
@@ -13,7 +13,7 @@ const NAV_ITEMS = [
     {
         label: 'Dashboard',
         path: '/dashboard',
-        icon: Home,
+        icon: LayoutGrid,
     },
     {
         label: 'War Room',
@@ -28,12 +28,12 @@ const NAV_ITEMS = [
     {
         label: 'Booths',
         path: '/booths',
-        icon: Vote,
+        icon: Store,
     },
     {
         label: 'Sentiment',
         path: '/sentiment',
-        icon: Bot,
+        icon: LucideHeartPulse,
     },
 ];
 
@@ -117,7 +117,7 @@ function SidebarContent({
                             onClick={onClose}
                             className={({ isActive }) =>
                                 [
-                                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors',
+                                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-semibold transition-colors',
                                     isActive
                                         ? 'bg-slate-800 text-white'
                                         : 'text-slate-400 hover:bg-slate-800 hover:text-white',
@@ -125,7 +125,7 @@ function SidebarContent({
                             }
                         >
                             <Icon
-                                size={18}
+                                size={20}
                                 strokeWidth={2.4}
                             />
                             {item.label}
@@ -137,7 +137,7 @@ function SidebarContent({
             <div className="border-t border-slate-800 p-3">
                 <button
                     type="button"
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-400 cursor-pointer transition-colors hover:bg-red-700 hover:text-white"
                 >
                     <LogOut
                         size={18}

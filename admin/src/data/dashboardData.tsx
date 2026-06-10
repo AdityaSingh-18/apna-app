@@ -1,116 +1,252 @@
-export const dashboardKpis = [
+import {
+    AlertTriangle,
+    Droplets,
+    ShieldCheck,
+    Target,
+    TrendingUp,
+    UsersRound,
+    Vote,
+} from 'lucide-react';
+
+import type {
+    ChartDatum,
+    CriticalBoothItem,
+    DashboardKpi,
+    RankedDashboardItem,
+    SentimentTopicItem,
+} from '../types/dashboard';
+
+export const dashboardKpis: DashboardKpi[] = [
     {
-        label: 'Active Enrolments',
-        value: '1.24M',
-        change: '+12.4%',
-        color: 'blue',
+        title: 'Total Voters',
+        value: '25',
+        subtext: 'Voters database records',
+        icon: UsersRound,
+        textColor: 'text-indigo-600',
     },
     {
-        label: 'Engagement Score',
-        value: '84.2',
-        change: '+3.1%',
-        color: 'orange',
+        title: 'Total Booths',
+        value: '315',
+        subtext: 'Booths under tracking',
+        icon: Vote,
+        textColor: 'text-emerald-600',
     },
     {
-        label: 'Districts Penetrated',
-        value: '28/33',
-        change: 'Stable',
-        color: 'slate',
+        title: 'Critical Booths',
+        value: '18',
+        subtext: 'Status marked critical',
+        icon: AlertTriangle,
+        textColor: 'text-red-600',
+    },
+    {
+        title: 'Public Mood',
+        value: '75%',
+        subtext: 'Overall sentiment score',
+        icon: TrendingUp,
+        textColor: 'text-amber-600',
     },
 ];
 
-export const initiativeComparison = [
+export const voterCategoryData: ChartDatum[] = [
     {
-        label: 'Desert Outreach',
-        value: 42,
-        color: 'bg-[#284684]',
-    },
-    {
-        label: 'Urban Digital',
-        value: 58,
-        color: 'bg-orange-500',
-    },
-    {
-        label: 'Youth Cadre',
-        value: 15,
-        color: 'bg-amber-700',
-    },
-];
-
-export const districtCards = [
-    {
-        name: 'Jaipur Division',
-        saturation: 92,
-        status: 'Optimal',
-        leads: 12,
-        color: 'blue',
-    },
-    {
-        name: 'Jodhpur Division',
-        saturation: 64,
-        status: 'Attention',
-        leads: 8,
-        color: 'orange',
-    },
-    {
-        name: 'Udaipur Division',
-        saturation: 81,
-        status: 'Optimal',
-        leads: 15,
-        color: 'blue',
-    },
-    {
-        name: 'Bikaner Division',
-        saturation: 73,
-        status: 'Stable',
-        leads: 4,
-        color: 'slate',
-    },
-];
-
-export const campaignUnits = [
-    {
-        name: 'Marwar Sentinels',
-        leader: 'Chandra S. Rathore',
-        reach: '245,000',
-        efficiency: 88,
-        status: 'Active',
-    },
-    {
-        name: 'Hadoti Vanguard',
-        leader: 'Vikram Singh',
-        reach: '182,400',
-        efficiency: 72,
-        status: 'Active',
-    },
-    {
-        name: 'Shekhawati Alliance',
-        leader: 'Priya Sharma',
-        reach: '156,000',
-        efficiency: 45,
-        status: 'Delayed',
-    },
-];
-
-export const voterCategoryShare = [
-    {
-        label: 'General',
-        value: 34,
-        color: 'bg-[#284684]',
+        label: 'Gen',
+        value: 8,
+        color: '#2563eb',
+        bgColor: 'bg-blue-600',
     },
     {
         label: 'OBC',
-        value: 29,
-        color: 'bg-orange-500',
+        value: 7,
+        color: '#059669',
+        bgColor: 'bg-emerald-600',
     },
     {
         label: 'SC',
-        value: 21,
-        color: 'bg-emerald-500',
+        value: 6,
+        color: '#f59e0b',
+        bgColor: 'bg-amber-500',
     },
     {
         label: 'ST',
-        value: 16,
-        color: 'bg-slate-700',
+        value: 3,
+        color: '#ef4444',
+        bgColor: 'bg-red-500',
+    },
+];
+
+export const turnoutByRegionData: ChartDatum[] = [
+    {
+        label: 'North',
+        value: 68,
+        color: '#2563eb',
+        bgColor: 'bg-blue-600',
+    },
+    {
+        label: 'Central',
+        value: 74,
+        color: '#10b981',
+        bgColor: 'bg-emerald-500',
+    },
+    {
+        label: 'South',
+        value: 61,
+        color: '#f59e0b',
+        bgColor: 'bg-amber-500',
+    },
+];
+
+export const boothStatusData: ChartDatum[] = [
+    {
+        label: 'Active',
+        value: 72,
+        color: '#10b981',
+        bgColor: 'bg-emerald-500',
+    },
+    {
+        label: 'Watch',
+        value: 19,
+        color: '#f59e0b',
+        bgColor: 'bg-amber-500',
+    },
+    {
+        label: 'Critical',
+        value: 9,
+        color: '#ef4444',
+        bgColor: 'bg-red-500',
+    },
+];
+
+export const boothPerformanceData: ChartDatum[] = [
+    {
+        label: 'Strong',
+        value: 45,
+        color: '#10b981',
+        bgColor: 'bg-emerald-500',
+    },
+    {
+        label: 'Moderate',
+        value: 35,
+        color: '#3b82f6',
+        bgColor: 'bg-blue-500',
+    },
+    {
+        label: 'Weak',
+        value: 15,
+        color: '#ef4444',
+        bgColor: 'bg-red-500',
+    },
+    {
+        label: 'Unknown',
+        value: 5,
+        color: '#94a3b8',
+        bgColor: 'bg-slate-400',
+    },
+];
+
+export const sentimentBreakdownData: ChartDatum[] = [
+    {
+        label: 'Positive',
+        value: 62,
+        color: '#10b981',
+        bgColor: 'bg-emerald-500',
+    },
+    {
+        label: 'Neutral',
+        value: 25,
+        color: '#94a3b8',
+        bgColor: 'bg-slate-400',
+    },
+    {
+        label: 'Negative',
+        value: 13,
+        color: '#ef4444',
+        bgColor: 'bg-red-500',
+    },
+];
+
+export const issueSeverityData: RankedDashboardItem[] = [
+    {
+        title: 'Water Scarcity',
+        value: 95,
+        icon: Droplets,
+        textColor: 'text-red-600',
+        bgColor: 'bg-red-500',
+    },
+    {
+        title: 'Youth Unemployment',
+        value: 82,
+        icon: UsersRound,
+        textColor: 'text-amber-600',
+        bgColor: 'bg-amber-500',
+    },
+    {
+        title: 'Healthcare Infrastructure',
+        value: 78,
+        icon: ShieldCheck,
+        textColor: 'text-blue-600',
+        bgColor: 'bg-blue-600',
+    },
+];
+
+export const strategyProgressData: RankedDashboardItem[] = [
+    {
+        title: 'Youth Outreach',
+        value: 85,
+        icon: Target,
+        textColor: 'text-emerald-600',
+        bgColor: 'bg-emerald-500',
+    },
+    {
+        title: 'Booth Strengthening',
+        value: 78,
+        icon: Vote,
+        textColor: 'text-blue-600',
+        bgColor: 'bg-blue-600',
+    },
+    {
+        title: 'Issue Response',
+        value: 72,
+        icon: AlertTriangle,
+        textColor: 'text-amber-600',
+        bgColor: 'bg-amber-500',
+    },
+];
+
+export const criticalBoothsData: CriticalBoothItem[] = [
+    {
+        booth: '#103',
+        location: 'Gram Panchayat Bhawan, Fatehgarh',
+        turnout: '73%',
+        status: 'Critical',
+    },
+    {
+        booth: '#107',
+        location: 'Anganwadi Center, Khara',
+        turnout: '48%',
+        status: 'Critical',
+    },
+    {
+        booth: '#110',
+        location: 'Govt. School, Ramsar',
+        turnout: '35%',
+        status: 'Pending',
+    },
+];
+
+export const trendingTopicsData: SentimentTopicItem[] = [
+    {
+        title: 'Youth Employment Promises',
+        type: 'Positive',
+        value: '85%',
+    },
+    {
+        title: 'Water Crisis Solutions',
+        type: 'Neutral',
+        value: '58%',
+    },
+    {
+        title: 'Opposition Allegations',
+        type: 'Negative',
+        value: '65%',
     },
 ];
