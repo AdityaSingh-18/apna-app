@@ -1,51 +1,53 @@
-import { useMemo, useState } from 'react';
-import { motion, type Variants } from 'framer-motion';
+import {
+    useMemo,
+    useState,
+} from 'react';
+
+import { motion } from 'framer-motion';
+
+import {
+    MessageCircle,
+    SmilePlus,
+    TrendingDown,
+    TrendingUp,
+} from 'lucide-react';
+
+import { KpiCard } from '@/components/ui/KpiCard';
+import { SentimentTopicsManager } from '@/components/sentiment/SentimentTopicsManager';
+import { SentimentOverviewPanel } from '@/components/sentiment/SentimentOverviewPanel';
+import { DeleteModal } from '@/components/ui/DeleteModal';
+import { SentimentFormModal } from '@/components/sentiment/SentimentFormModal';
+import { SentimentCharts } from '@/components/sentiment/SentimentCharts';
+import { PageHeader } from '@/components/ui/PageHeader';
 
 import {
     sentimentOverview,
     sentimentTopics,
 } from '@/data/sentimentData';
-import { SentimentCharts } from '@/components/sentiment/SentimentCharts';
-import { SentimentDeleteModal } from '@/components/sentiment/SentimentDeleteModal';
-import { SentimentFormModal } from '@/components/sentiment/SentimentFormModal';
-import { SentimentKpi } from '@/components/sentiment/SentimentKpi';
-import { SentimentOverviewPanel } from '@/components/sentiment/SentimentOverviewPanel';
-import { SentimentTopicsManager } from '@/components/sentiment/SentimentTopicsManager';
+
+import { fadeUpAnimation, staggerAnimation } from '@/lib/animation';
+
 import type {
-    SentimentDeleteModalState,
     SentimentFormModalState,
     SentimentOverview,
     SentimentTopic,
     SentimentTypeFilter,
     TopicStatusFilter,
-} from '../types/sentiment';
+} from '@/types/sentiment';
+import type { DeleteModalState } from '@/types/index';
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 6;
 
-const sectionAnimation: Variants = {
-    hidden: {
-        opacity: 0,
-        y: 14,
-    },
-    show: {
-        opacity: 1,
-        y: 0,
-    },
-};
-
-export function Sentiment() {
+export const Sentiments = () => {
     const [overview, setOverview] =
         useState<SentimentOverview>(sentimentOverview);
     const [topics, setTopics] = useState<SentimentTopic[]>(sentimentTopics);
     const [searchQuery, setSearchQuery] = useState('');
     const [typeFilter, setTypeFilter] = useState<SentimentTypeFilter>('All');
-    const [statusFilter, setStatusFilter] =
-        useState<TopicStatusFilter>('All');
+    const [statusFilter, setStatusFilter] = useState<TopicStatusFilter>('All');
     const [currentPage, setCurrentPage] = useState(1);
-    const [formModal, setFormModal] =
-        useState<SentimentFormModalState>(null);
-    const [deleteModal, setDeleteModal] =
-        useState<SentimentDeleteModalState>(null);
+    const [formModal, setFormModal] = useState<SentimentFormModalState>(null);
+    const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
 
     const filteredTopics = useMemo(() => {
         const normalizedSearch = searchQuery.trim().toLowerCase();
@@ -54,8 +56,7 @@ export function Sentiment() {
             const matchesSearch =
                 !normalizedSearch ||
                 topic.title.toLowerCase().includes(normalizedSearch) ||
-                topic.description.toLowerCase().includes(normalizedSearch) ||
-                topic.source.toLowerCase().includes(normalizedSearch);
+                topic.description.toLowerCase().includes(normalizedSearch);
 
             const matchesType =
                 typeFilter === 'All' || topic.sentimentType === typeFilter;
@@ -67,13 +68,24 @@ export function Sentiment() {
         });
     }, [searchQuery, statusFilter, topics, typeFilter]);
 
-    const totalPages = Math.max(1, Math.ceil(filteredTopics.length / PAGE_SIZE));
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredTopics.length / PAGE_SIZE)
+    );
 
     const paginatedTopics = useMemo(() => {
         const startIndex = (currentPage - 1) * PAGE_SIZE;
 
         return filteredTopics.slice(startIndex, startIndex + PAGE_SIZE);
     }, [currentPage, filteredTopics]);
+
+    const trendingCount = topics.filter(
+        topic => topic.status === 'Trending'
+    ).length;
+
+    const negativeCount = topics.filter(
+        topic => topic.sentimentType === 'Negative'
+    ).length;
 
     function resetPage() {
         setCurrentPage(1);
@@ -95,6 +107,7 @@ export function Sentiment() {
     }
 
     function handleClearFilters() {
+        setSearchQuery('');
         setTypeFilter('All');
         setStatusFilter('All');
         resetPage();
@@ -149,76 +162,63 @@ export function Sentiment() {
         setCurrentPage(page);
     }
 
+    const SentimentKpiData = [
+        {
+            title: 'Positive',
+            value: `${overview.positivePercentage}%`,
+            subtext: 'Positive sentiment share',
+            icon: SmilePlus,
+            textColor: 'text-emerald-600',
+            borderColor: 'border-emerald-500',
+        },
+        {
+            title: 'Negative',
+            value: `${overview.negativePercentage}%`,
+            subtext: 'Negative sentiment share',
+            icon: TrendingDown,
+            textColor: 'text-red-600',
+            borderColor: 'border-red-500',
+        },
+        {
+            title: 'Trending Topics',
+            value: String(trendingCount),
+            subtext: 'Topics currently trending',
+            icon: TrendingUp,
+            textColor: 'text-amber-600',
+            borderColor: 'border-amber-500',
+        },
+        {
+            title: 'Risk Topics',
+            value: String(negativeCount),
+            subtext: 'Negative topic count',
+            icon: MessageCircle,
+            textColor: 'text-slate-900',
+            borderColor: 'border-slate-500',
+        },
+    ];
+
     return (
         <>
-            <div className="space-y-6">
-                <motion.div
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        duration: 0.35,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="flex flex-col gap-1"
-                >
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                        Sentiment
-                    </h1>
+            <motion.div
+                variants={staggerAnimation}
+                initial="hidden"
+                animate="show"
+                className="space-y-12"
+            >
+                <motion.div variants={fadeUpAnimation}>
+                    <PageHeader
+                        eyebrow="Sentiments Analysis"
+                        title="Sentiments"
+                        description="Mood score, sentiment breakdown, and trending public topics."
+                    />
 
-                    <p className="text-sm text-slate-500">
-                        Mood score, sentiment breakdown, and trending public topics.
-                    </p>
+                    <KpiCard KpiData={SentimentKpiData} />
                 </motion.div>
 
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.08,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
-                    <SentimentKpi
-                        overview={overview}
-                        topics={topics}
-                    />
-                </motion.section>
-
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.18,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
-                    <SentimentOverviewPanel
-                        overview={overview}
-                        onEdit={() =>
-                            setFormModal({
-                                type: 'overview',
-                            })
-                        }
-                    />
-                </motion.section>
-
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.28,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
+                <motion.section variants={fadeUpAnimation}>
                     <SentimentTopicsManager
                         topics={paginatedTopics}
+                        totalTopics={topics.length}
                         currentPage={currentPage}
                         totalPages={totalPages}
                         totalRecords={filteredTopics.length}
@@ -254,19 +254,21 @@ export function Sentiment() {
                     />
                 </motion.section>
 
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.38,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
+                <motion.section variants={fadeUpAnimation}>
+                    <SentimentOverviewPanel
+                        overview={overview}
+                        onEdit={() =>
+                            setFormModal({
+                                type: 'overview',
+                            })
+                        }
+                    />
+                </motion.section>
+
+                <motion.section variants={fadeUpAnimation}>
                     <SentimentCharts topics={filteredTopics} />
                 </motion.section>
-            </div>
+            </motion.div>
 
             <SentimentFormModal
                 modal={formModal}
@@ -276,11 +278,12 @@ export function Sentiment() {
                 onSaveTopic={handleSaveTopic}
             />
 
-            <SentimentDeleteModal
+            <DeleteModal
                 modal={deleteModal}
+                itemType="Topic"
                 onClose={() => setDeleteModal(null)}
                 onDelete={handleDeleteTopic}
             />
         </>
     );
-}
+};

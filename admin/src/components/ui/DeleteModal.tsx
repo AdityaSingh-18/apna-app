@@ -1,36 +1,42 @@
 import { Modal } from '@/components/ui/Modal';
-import type { BoothDeleteModalState } from '@/types/booths';
+import type { DeleteModalState } from '@/types/index';
 
-type BoothDeleteModalProps = {
-    modal: BoothDeleteModalState;
+type DeleteItemType = 'Voter' | 'Booth' | 'Topic' | 'Item';
+
+type DeleteModalProps = {
+    modal: DeleteModalState;
+    itemType: DeleteItemType;
     onClose: () => void;
     onDelete: () => void;
 };
 
-export function BoothDeleteModal({
+export const DeleteModal = ({
     modal,
+    itemType,
     onClose,
     onDelete,
-}: BoothDeleteModalProps) {
+}: DeleteModalProps) => {
     if (!modal) {
         return null;
     }
 
+    const itemTypeLabel = itemType.toLowerCase();
+
     return (
         <Modal
             open
-            title="Delete Booth"
+            title={`Delete ${itemType}`}
             onClose={onClose}
         >
-            <p className="leading-6 text-slate-600">
-                Are you sure you want to delete booth{' '}
+            <p className="leading-4 text-slate-600">
+                Are you sure you want to delete {itemTypeLabel}{' '}
                 <span className="font-semibold text-slate-900">
-                    #{modal.boothNumber}
+                    {modal.title}
                 </span>
                 ?
             </p>
 
-            <div className="my-4 flex justify-end gap-2">
+            <div className="mt-8 flex justify-end gap-2">
                 <button
                     type="button"
                     onClick={onClose}
@@ -49,4 +55,4 @@ export function BoothDeleteModal({
             </div>
         </Modal>
     );
-}
+};

@@ -1,46 +1,43 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+import { SectionHeader } from '../ui/SectionHeader';
+import { NavigateButton } from '../ui/NavigateButton';
+import { Panel } from '../ui/Panel';
+import { MetricProgressList } from './MetricProgressList';
 
 import {
     issueSeverityData,
     strategyProgressData,
-} from '../../data/dashboardData';
-import { RankedProgressList } from './DashboardCharts';
-import { DashboardPanel } from './DashboardPanel';
-import { DashboardTitle } from './DashboardTitle';
+} from '@/data/dashboardData';
 
-export function IssuesAndStrategies() {
+export const IssuesAndStrategies = () => {
+    const navigate = useNavigate();
+
     return (
-        <section className="space-y-7">
-            <DashboardTitle
-                eyebrow="War Room Priorities"
+        <section>
+            <SectionHeader
                 title="Major issues and key strategy progress"
                 description="Compare top public issues with campaign strategy progress and see what needs stronger action."
+                border="border-amber-500"
                 action={
-                    <Link
-                        to="/war-room"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-blue-700"
-                    >
-                        Open War Room
-                        <ArrowRight size={16} strokeWidth={2.5} className="group-hover:translate-x-1 duration-300" />
-                    </Link>
+                    <NavigateButton navigateTo={() => navigate("/war-room")} text="Open War Room" />
                 }
             />
 
-            <div className="grid gap-7 xl:grid-cols-2">
-                <DashboardPanel
+            <div className="grid gap-6 xl:grid-cols-2">
+                <Panel
                     title="Major Issues"
                     description="Issue severity from active field and sentiment data."
                 >
-                    <RankedProgressList data={issueSeverityData} />
-                </DashboardPanel>
+                    <MetricProgressList data={issueSeverityData} />
+                </Panel>
 
-                <DashboardPanel
+                <Panel
                     title="Key Strategies"
                     description="Progress score for current campaign strategy focus."
                 >
-                    <RankedProgressList data={strategyProgressData} />
-                </DashboardPanel>
+                    <MetricProgressList data={strategyProgressData} />
+                </Panel>
             </div>
         </section>
     );

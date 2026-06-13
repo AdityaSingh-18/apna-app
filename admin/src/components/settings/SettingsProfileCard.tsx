@@ -8,15 +8,12 @@ type SettingsProfileCardProps = {
     onEdit: () => void;
 };
 
-export function SettingsProfileCard({
+export const SettingsProfileCard = ({
     profile,
     onEdit,
-}: SettingsProfileCardProps) {
+}: SettingsProfileCardProps) => {
     return (
         <motion.div
-            whileHover={{
-                y: -3,
-            }}
             transition={{
                 duration: 0.18,
                 ease: 'easeOut',

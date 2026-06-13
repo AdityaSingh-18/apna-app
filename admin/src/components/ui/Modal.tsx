@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
-import { X } from 'lucide-react';
+
 import { AnimatePresence, motion } from 'framer-motion';
+
+import { X } from 'lucide-react';
 
 type ModalProps = {
     open: boolean;
@@ -9,12 +11,12 @@ type ModalProps = {
     onClose: () => void;
 };
 
-export function Modal({
+export const Modal = ({
     open,
     title,
     children,
     onClose,
-}: ModalProps) {
+}: ModalProps) => {
     return (
         <AnimatePresence>
             {open ? (

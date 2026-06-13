@@ -1,3 +1,5 @@
+import { NavLink } from 'react-router-dom';
+
 import {
     LucideHeartPulse,
     LayoutGrid,
@@ -7,7 +9,6 @@ import {
     Store,
     X,
 } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
 
 const NAV_ITEMS = [
     {
@@ -31,8 +32,8 @@ const NAV_ITEMS = [
         icon: Store,
     },
     {
-        label: 'Sentiment',
-        path: '/sentiment',
+        label: 'Sentiments',
+        path: '/sentiments',
         icon: LucideHeartPulse,
     },
 ];
@@ -42,10 +43,10 @@ type SidebarProps = {
     onClose: () => void;
 };
 
-export function Sidebar({
+export const Sidebar = ({
     isOpen,
     onClose,
-}: SidebarProps) {
+}: SidebarProps) => {
     return (
         <>
             <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 bg-slate-900 lg:block">

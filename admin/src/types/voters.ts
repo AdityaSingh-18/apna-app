@@ -16,16 +16,7 @@ export type GenderFilter = 'All' | VoterGender;
 
 export type CategoryFilter = 'All' | VoterCategory;
 
-export type VoterFormModalState =
-    | {
-          mode: 'add' | 'edit';
-          voter?: Voter;
-      }
-    | null;
-
-export type VoterDeleteModalState =
-    | {
-          id: number;
-          name: string;
-      }
-    | null;
+export type VoterFormModalState = {
+    mode: 'add' | 'edit';
+    voter?: Voter;
+} | null;

@@ -1,12 +1,17 @@
 import { useState } from "react";
+
 import { Modal } from "@/components/ui/Modal";
+import { FormInput } from "../ui/FormInput";
+import { FormSelect } from "../ui/FormSelect";
+import { ModalActions } from "../ui/ModalAction";
+
 import type {
     SentimentFormModalState,
     SentimentOverview,
     SentimentTopic,
     SentimentType,
     TopicStatus,
-} from "../../types/sentiment";
+} from "@/types/sentiment";
 
 type SentimentFormModalProps = {
     modal: SentimentFormModalState;
@@ -16,13 +21,13 @@ type SentimentFormModalProps = {
     onSaveTopic: (topic: SentimentTopic) => void;
 };
 
-export function SentimentFormModal({
+export const SentimentFormModal = ({
     modal,
     overview,
     onClose,
     onSaveOverview,
     onSaveTopic,
-}: SentimentFormModalProps) {
+}: SentimentFormModalProps) => {
     if (!modal) return null;
 
     if (modal.type === "overview") {
@@ -77,6 +82,7 @@ function OverviewForm({
                         setForm({ ...form, overallMood: Number(value) || 0 })
                     }
                 />
+                
                 <FormInput
                     label="Weekly Change"
                     value={String(form.weeklyChange)}
@@ -85,6 +91,7 @@ function OverviewForm({
                     }
                 />
             </div>
+
             <div className="grid gap-4 sm:grid-cols-3">
                 <FormInput
                     label="Positive"
@@ -96,6 +103,7 @@ function OverviewForm({
                         })
                     }
                 />
+
                 <FormInput
                     label="Neutral"
                     value={String(form.neutralPercentage)}
@@ -106,6 +114,7 @@ function OverviewForm({
                         })
                     }
                 />
+
                 <FormInput
                     label="Negative"
                     value={String(form.negativePercentage)}
@@ -117,6 +126,7 @@ function OverviewForm({
                     }
                 />
             </div>
+
             <ModalActions onClose={onClose} onSave={() => onSave(form)} />
         </form>
     );
@@ -150,11 +160,13 @@ function TopicForm({
                 value={form.title}
                 onChange={(value) => setForm({ ...form, title: value })}
             />
+
             <FormInput
                 label="Description"
                 value={form.description}
                 onChange={(value) => setForm({ ...form, description: value })}
             />
+
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormSelect
                     label="Sentiment Type"
@@ -175,6 +187,7 @@ function TopicForm({
                     }
                 />
             </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormInput
                     label="Source"
@@ -190,88 +203,8 @@ function TopicForm({
                     }
                 />
             </div>
+
             <ModalActions onClose={onClose} onSave={() => onSave(form)} />
         </form>
-    );
-}
-
-function ModalActions({
-    onClose,
-    onSave,
-}: {
-    onClose: () => void;
-    onSave: () => void;
-}) {
-    return (
-        <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
-            <button
-                type="button"
-                onClick={onClose}
-                className="text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors px-4 py-2"
-            >
-                Cancel
-            </button>
-            <button
-                type="button"
-                onClick={onSave}
-                className="bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 shadow-sm transition-colors px-4 py-2"
-            >
-                Save
-            </button>
-        </div>
-    );
-}
-
-function FormInput({
-    label,
-    value,
-    onChange,
-}: {
-    label: string;
-    value: string;
-    onChange: (value: string) => void;
-}) {
-    return (
-        <label className="block">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-tight">
-                {label}
-            </span>
-            <input
-                value={value}
-                onChange={(event) => onChange(event.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
-            />
-        </label>
-    );
-}
-
-function FormSelect({
-    label,
-    value,
-    options,
-    onChange,
-}: {
-    label: string;
-    value: string;
-    options: string[];
-    onChange: (value: string) => void;
-}) {
-    return (
-        <label className="block">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-tight">
-                {label}
-            </span>
-            <select
-                value={value}
-                onChange={(event) => onChange(event.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
-            >
-                {options.map((option) => (
-                    <option key={option} value={option}>
-                        {option}
-                    </option>
-                ))}
-            </select>
-        </label>
     );
 }

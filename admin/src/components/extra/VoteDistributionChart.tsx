@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion';
 
-import type { SocialAnalytics, VoteRegion } from '../../types/warRoom';
+import { formatNumber } from '@/utils/index';
+import { formatCompact } from '@/utils/index';
+import type { SocialAnalytics, VoteRegion } from '@/types/warRoom';
 
 type VoteDistributionChartProps = {
     voteRegions: VoteRegion[];
     socialAnalytics: SocialAnalytics[];
 };
 
-export function VoteDistributionChart({
+export const VoteDistributionChart = ({
     voteRegions,
     socialAnalytics,
-}: VoteDistributionChartProps) {
+}: VoteDistributionChartProps) => {
     return (
         <section className="grid min-w-0 gap-6 xl:grid-cols-2">
             <div className="min-w-0">
@@ -98,14 +100,14 @@ function VerticalBars({
 
     return (
         <div className="min-h-72 border-b border-slate-200 pt-4">
-            <div className="grid h-full grid-cols-4 items-end gap-3 sm:gap-4">
+            <div className="grid h-full flex grid-cols-4 gap-3 sm:gap-4">
                 {data.map(item => {
                     const height = (item.value / max) * 100;
 
                     return (
                         <div
                             key={item.label}
-                            className="flex h-full min-w-0 flex-col items-center justify-end gap-2"
+                            className="flex h-full min-w-0 flex-col items-center justify-start gap-2"
                         >
                             <span className={`text-sm font-semibold border border-slate-200 rounded-md px-2 py-0.5 bg-slate-100 ${item.textColor}`}>
                                 {formatCompact(item.value)}
@@ -156,15 +158,4 @@ function Panel({
             {children}
         </div>
     );
-}
-
-function formatNumber(value: number) {
-    return new Intl.NumberFormat('en-IN').format(value);
-}
-
-function formatCompact(value: number) {
-    return new Intl.NumberFormat('en-IN', {
-        notation: 'compact',
-        maximumFractionDigits: 1,
-    }).format(value);
 }

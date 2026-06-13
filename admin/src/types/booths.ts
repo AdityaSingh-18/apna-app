@@ -17,16 +17,7 @@ export type PerformanceFilter = 'All' | BoothPerformance;
 
 export type StatusFilter = 'All' | BoothStatus;
 
-export type BoothFormModalState =
-    | {
-          mode: 'add' | 'edit';
-          booth?: Booth;
-      }
-    | null;
-
-export type BoothDeleteModalState =
-    | {
-          id: number;
-          boothNumber: string;
-      }
-    | null;
+export type BoothFormModalState = {
+    mode: 'add' | 'edit';
+    booth?: Booth;
+} | null;

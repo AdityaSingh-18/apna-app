@@ -1,17 +1,17 @@
-import { Edit } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Edit } from 'lucide-react';
 
-import type { CandidateProfile } from '../../types/warRoom';
+import type { UserProfile } from '@/types/warRoom';
 
-type CandidateProfileManagerProps = {
-    profile: CandidateProfile;
+type UserProfileManagerProps = {
+    profile: UserProfile;
     onEdit: () => void;
 };
 
-export function CandidateProfileManager({
+export const UserProfileManager = ({
     profile,
     onEdit,
-}: CandidateProfileManagerProps) {
+}: UserProfileManagerProps) => {
     return (
         <motion.div
             whileHover={{

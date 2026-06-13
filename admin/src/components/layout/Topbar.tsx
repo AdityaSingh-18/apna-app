@@ -10,11 +10,11 @@ type TopbarProps = {
     onMenuPress: () => void;
 };
 
-export function Topbar({
+export const Topbar = ({
     onMenuPress,
-}: TopbarProps) {
+}: TopbarProps) => {
     return (
-        <header className="h-16 flex items-center border-b border-slate-200 bg-white px-4 sm:px-6">
+        <header className="flex items-center border-b border-slate-200 bg-white p-4 sm:px-6">
             <button
                 type="button"
                 onClick={onMenuPress}
@@ -71,9 +71,8 @@ export function Topbar({
 
                     <div className="max-w-24 hidden sm:block">
                         <p className="text-sm font-semibold text-wrap truncate leading-4 text-slate-900">
-                            Admin
+                            Admin Singh
                         </p>
-
                     </div>
                 </div>
             </div>

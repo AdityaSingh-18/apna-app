@@ -1,65 +1,45 @@
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { staggerAnimation, fadeUpAnimation } from '../lib/animation'
 
-import { BoothMonitoring } from '@/components/dashboard/BoothMonitoring';
-import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
-import { IssuesAndStrategies } from '@/components/dashboard/IssuesAndStrategies';
-import { DashboardKpi } from '@/components/dashboard/DashboardKpi';
-import { SentimentOverview } from '@/components/dashboard/SentimentOverview';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { KpiCard } from '@/components/ui/KpiCard';
 import { VoterAnalytics } from '@/components/dashboard/VoterAnalytics';
+import { BoothMonitoring } from '@/components/dashboard/BoothMonitoring';
+import { IssuesAndStrategies } from '@/components/dashboard/IssuesAndStrategies';
+import { SentimentOverview } from '@/components/dashboard/SentimentOverview';
 
-const containerAnimation: Variants = {
-    hidden: {
-        opacity: 0,
-    },
-    show: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.08,
-        },
-    },
-};
+import { dashboardKpiData } from '@/data/dashboardData';
 
-const itemAnimation: Variants = {
-    hidden: {
-        opacity: 0,
-        y: 16,
-    },
-    show: {
-        opacity: 1,
-        y: 0,
-        transition: {
-            duration: 0.35,
-            ease: 'easeOut',
-        },
-    },
-};
-
-export function Dashboard() {
+export const Dashboard = () => {
     return (
         <motion.div
-            variants={containerAnimation}
+            variants={staggerAnimation}
             initial="hidden"
             animate="show"
-            className="space-y-10"
+            className="space-y-12"
         >
-            <motion.div variants={itemAnimation}>
-                <DashboardHeader />
-                <DashboardKpi />
+            <motion.div variants={fadeUpAnimation}>
+                <PageHeader 
+                    eyebrow="Admin Command Center"
+                    title="Dashboard Overview"
+                    description="Monitor voters, booths, public sentiment, campaign activity and urgent field updates from one place."
+                />
+                <KpiCard KpiData={dashboardKpiData}/>
             </motion.div>
 
-            <motion.div variants={itemAnimation}>
+            <motion.div variants={fadeUpAnimation}>
                 <VoterAnalytics />
             </motion.div>
 
-            <motion.div variants={itemAnimation}>
-                <BoothMonitoring />
-            </motion.div>
-
-            <motion.div variants={itemAnimation}>
+            <motion.div variants={fadeUpAnimation}>
                 <IssuesAndStrategies />
             </motion.div>
 
-            <motion.div variants={itemAnimation}>
+            <motion.div variants={fadeUpAnimation}>
+                <BoothMonitoring />
+            </motion.div>
+
+            <motion.div variants={fadeUpAnimation}>
                 <SentimentOverview />
             </motion.div>
         </motion.div>

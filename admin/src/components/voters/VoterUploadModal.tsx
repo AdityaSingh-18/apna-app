@@ -1,19 +1,17 @@
 import { FileSpreadsheet } from 'lucide-react';
 
-import { Modal } from '../../components/ui/Modal';
+import { Modal } from '@/components/ui/Modal';
 
 type VoterUploadModalProps = {
     open: boolean;
     onClose: () => void;
 };
 
-export function VoterUploadModal({
+export const VoterUploadModal = ({
     open,
     onClose,
-}: VoterUploadModalProps) {
-    if (!open) {
-        return null;
-    }
+}: VoterUploadModalProps) => {
+    if (!open)    return null;
 
     return (
         <Modal
@@ -26,7 +24,7 @@ export function VoterUploadModal({
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white text-blue-600">
                         <FileSpreadsheet
                             size={24}
-                            strokeWidth={2.4}
+                            strokeWidth={2.5}
                         />
                     </div>
 
@@ -51,8 +49,7 @@ export function VoterUploadModal({
                     </p>
 
                     <p className="mt-2 text-sm leading-6 text-slate-500">
-                        name, age, gender, contact, address, category,
-                        boothNumber
+                        Name, Age, Gender, Contact, Address, Category
                     </p>
                 </div>
 

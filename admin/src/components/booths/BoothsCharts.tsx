@@ -1,7 +1,22 @@
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import {
+    BarChart3,
+    ChartPie,
+    MapPinned,
+} from 'lucide-react';
 
-import type { Booth } from '../../types/booths';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Panel } from '../ui/Panel';
+import { ChartPanel } from '../ui/ChartPanel';
+import { BarChart } from '../charts/BarChart';
+import { PieChart } from '../charts/PieChart';
+import { LegendRow } from '../charts/LegendRow';
+import { EmptyState } from '../ui/EmptyState';
+import { EmptyChart } from '../ui/EmptyChart';
+
+import mapImage from '@/assets/map.png';
+
+import type { Booth } from '@/types/booths';
+import { getTurnoutPercentage } from '@/utils';
 
 type BoothsChartsProps = {
     booths: Booth[];
@@ -14,177 +29,97 @@ export function BoothsCharts({
     const performanceData = getPerformanceData(booths);
     const areaTurnoutData = getAreaTurnoutData(booths);
 
-    return (
-        <section className="grid min-w-0 gap-6 xl:grid-cols-3">
-            <ChartCard title="Status Distribution">
-                <div className="space-y-4">
-                    {statusData.map(item => (
-                        <ProgressBar
-                            key={item.label}
-                            label={item.label}
-                            value={item.value}
-                            total={booths.length}
-                            className={item.className}
-                        />
-                    ))}
-                </div>
-            </ChartCard>
-
-            <ChartCard title="Performance Distribution">
-                <div className="space-y-4">
-                    {performanceData.map(item => (
-                        <ProgressBar
-                            key={item.label}
-                            label={item.label}
-                            value={item.value}
-                            total={booths.length}
-                            className={item.className}
-                        />
-                    ))}
-                </div>
-            </ChartCard>
-
-            <ChartCard title="Avg. Turnout by Area">
-                <VerticalBars data={areaTurnoutData} />
-            </ChartCard>
-        </section>
-    );
-}
-
-function ChartCard({
-    title,
-    children,
-}: {
-    title: string;
-    children: ReactNode;
-}) {
-    return (
-        <div className="min-w-0 bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-            <h2 className="text-base font-bold tracking-tight text-slate-900">
-                {title}
-            </h2>
-
-            <div className="mt-5">
-                {children}
-            </div>
-        </div>
-    );
-}
-
-function ProgressBar({
-    label,
-    value,
-    total,
-    className,
-}: {
-    label: string;
-    value: number;
-    total: number;
-    className: string;
-}) {
-    const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+    const hasBoothData = booths.length > 0;
+    const hasTurnoutData = areaTurnoutData.some(item => item.value > 0);
 
     return (
-        <div>
-            <div className="mb-1 flex items-center justify-between">
-                <span className="text-sm font-semibold text-slate-700">
-                    {label}
-                </span>
-
-                <span className="text-sm font-bold text-slate-900">
-                    {value}
-                </span>
-            </div>
-
-            <div className="h-2 rounded-full bg-slate-100">
-                <motion.div
-                    initial={{
-                        width: 0,
-                    }}
-                    animate={{
-                        width: `${percentage}%`,
-                    }}
-                    transition={{
-                        duration: 0.8,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className={`h-2 rounded-full ${className}`}
+        <section className="space-y-12">
+            <section className="space-y-6">
+                <SectionHeader
+                    title="Booth Distribution Analysis"
+                    description="Analyze booth status and performance distribution."
+                    border="border-green-500"
                 />
-            </div>
-        </div>
-    );
-}
 
-function VerticalBars({
-    data,
-}: {
-    data: {
-        label: string;
-        value: number;
-        className: string;
-    }[];
-}) {
-    const max = Math.max(1, ...data.map(item => item.value));
+                <div className="grid gap-6 xl:grid-cols-2">
+                    <ChartPanel title="Status Distribution">
+                        {hasBoothData ? (
+                            <BarChart data={statusData} />
+                        ) : (
+                            <EmptyChart
+                                text="No Booth Data Available"
+                                subtext="Add booth records or update filters to generate status distribution charts"
+                                icon={BarChart3}
+                            />
+                        )}
+                    </ChartPanel>
 
-    return (
-        <div className="relative h-72 pt-6">
-            <div className="pointer-events-none absolute inset-x-0 bottom-8 top-6 flex flex-col justify-between">
-                {[1, 2, 3, 4].map(line => (
-                    <div
-                        key={line}
-                        className="border-t border-slate-100"
-                    />
-                ))}
-            </div>
+                    <ChartPanel title="Performance Distribution">
+                        {hasBoothData ? (
+                            <>
+                                <div className="h-60">
+                                    <PieChart data={performanceData} />
+                                </div>
 
-            <div
-                className="relative z-10 grid h-full items-end gap-3 border-b border-slate-200"
-                style={{
-                    gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))`,
-                }}
-            >
-                {data.map(item => {
-                    const height = Math.max((item.value / max) * 100, 8);
+                                <LegendRow data={performanceData} />
+                            </>
+                        ) : (
+                            <EmptyChart
+                                text="No Booth Data Available"
+                                subtext="Add booth records or update filters to generate performance distribution charts"
+                                icon={ChartPie}
+                            />
+                        )}
+                    </ChartPanel>
+                </div>
+            </section>
 
-                    return (
-                        <div
-                            key={item.label}
-                            className="flex h-full min-w-0 flex-col items-center justify-end gap-2 pb-2"
-                        >
-                            <div className="flex h-52 w-full items-end justify-center">
-                                <motion.div
-                                    initial={{
-                                        height: 0,
-                                    }}
-                                    animate={{
-                                        height: `${height}%`,
-                                    }}
-                                    whileHover={{
-                                        scaleY: 1.03,
-                                    }}
-                                    transition={{
-                                        duration: 0.8,
-                                        ease: [0.16, 1, 0.3, 1],
-                                    }}
-                                    className={`relative w-full max-w-14 origin-bottom rounded-t-md shadow-sm ring-1 ring-black/5 ${item.className}`}
-                                >
-                                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-bold text-slate-700 shadow-sm">
-                                        {item.value}%
-                                    </span>
-                                </motion.div>
-                            </div>
+            <section className="space-y-6">
+                <SectionHeader
+                    title="Turnout by Area"
+                    description="Compare average booth turnout across mapped campaign areas."
+                    border="border-amber-500"
+                />
 
-                            <span
-                                title={item.label}
-                                className="max-w-full truncate text-xs font-semibold text-slate-600"
-                            >
-                                {item.label}
-                            </span>
+                <Panel>
+                    <div className="grid min-h-[24rem] items-center gap-6 xl:grid-cols-2">
+                        <div className="flex min-h-[20rem] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-4">
+                            {mapImage ? (
+                                <img
+                                    src={mapImage}
+                                    alt="Booth area map"
+                                    className="max-h-[22rem] w-full rounded-xl object-cover"
+                                />
+                            ) : (
+                                <EmptyState
+                                    text="No Map Image Added"
+                                    subtext="Add a booth area map image to visualize turnout zones"
+                                    icon={MapPinned}
+                                />
+                            )}
                         </div>
-                    );
-                })}
-            </div>
-        </div>
+
+                        <ChartPanel title="Turnout by Area">
+                            {hasBoothData && hasTurnoutData ? (
+                                <>
+                                    <div className="h-60">
+                                        <PieChart data={areaTurnoutData} />
+                                    </div>
+
+                                    <LegendRow data={areaTurnoutData} />
+                                </>
+                            ) : (
+                                <EmptyChart
+                                    text="No Turnout Data Available"
+                                    subtext="Add booth turnout records or update filters to generate area turnout charts"
+                                    icon={ChartPie}
+                                />
+                            )}
+                        </ChartPanel>
+                    </div>
+                </Panel>
+            </section>
+        </section>
     );
 }
 
@@ -193,22 +128,30 @@ function getStatusData(booths: Booth[]) {
         {
             label: 'Active',
             value: booths.filter(booth => booth.status === 'Active').length,
-            className: 'bg-emerald-500',
+            color: '',
+            bgColor: 'bg-emerald-500',
+            hoverColor: 'hover:bg-emerald-600',
         },
         {
             label: 'Critical',
             value: booths.filter(booth => booth.status === 'Critical').length,
-            className: 'bg-red-500',
+            color: '',
+            bgColor: 'bg-red-500',
+            hoverColor: 'hover:bg-red-600',
         },
         {
             label: 'Watch',
             value: booths.filter(booth => booth.status === 'Watch').length,
-            className: 'bg-amber-500',
+            color: '',
+            bgColor: 'bg-amber-500',
+            hoverColor: 'hover:bg-amber-600',
         },
         {
             label: 'Pending',
             value: booths.filter(booth => booth.status === 'Pending').length,
-            className: 'bg-slate-900',
+            color: '',
+            bgColor: 'bg-slate-400',
+            hoverColor: 'hover:bg-slate-500',
         },
     ];
 }
@@ -217,23 +160,34 @@ function getPerformanceData(booths: Booth[]) {
     return [
         {
             label: 'Strong',
-            value: booths.filter(booth => booth.performance === 'Strong').length,
-            className: 'bg-emerald-500',
+            value: booths.filter(booth => booth.performance === 'Strong')
+                .length,
+            color: '#22C55E',
+            bgColor: 'bg-emerald-500',
+            hoverColor: 'hover:bg-emerald-600',
         },
         {
             label: 'Moderate',
-            value: booths.filter(booth => booth.performance === 'Moderate').length,
-            className: 'bg-blue-600',
+            value: booths.filter(booth => booth.performance === 'Moderate')
+                .length,
+            color: '#2563EB',
+            bgColor: 'bg-blue-600',
+            hoverColor: 'hover:bg-blue-700',
         },
         {
             label: 'Weak',
             value: booths.filter(booth => booth.performance === 'Weak').length,
-            className: 'bg-red-500',
+            color: '#EF4444',
+            bgColor: 'bg-red-500',
+            hoverColor: 'hover:bg-red-600',
         },
         {
             label: 'Unknown',
-            value: booths.filter(booth => booth.performance === 'Unknown').length,
-            className: 'bg-slate-900',
+            value: booths.filter(booth => booth.performance === 'Unknown')
+                .length,
+            color: '#94a3b8',
+            bgColor: 'bg-slate-400',
+            hoverColor: 'hover:bg-slate-500',
         },
     ];
 }
@@ -257,20 +211,24 @@ function getAreaTurnoutData(booths: Booth[]) {
         return {
             label: area,
             value: averageTurnout,
-            className:
-                averageTurnout >= 70
-                    ? 'bg-emerald-500'
-                    : averageTurnout >= 50
-                      ? 'bg-amber-500'
-                      : 'bg-red-500',
+            color:
+                area === "North"
+                    ? '#22C55E'
+                    : area === "Central"
+                        ? '#2563EB'
+                        : '#F59E0B',
+            bgColor:
+                area === "North"
+                    ? 'bg-green-500'
+                    : area === "Central"
+                        ? 'bg-blue-500'
+                        : 'bg-amber-500',
+            hoverColor:
+                 area === "North"
+                    ? 'bg-green-600'
+                    : area === "Central"
+                        ? 'bg-blue-600'
+                        : 'bg-amber-600',
         };
     });
-}
-
-function getTurnoutPercentage(booth: Booth) {
-    if (booth.totalVoters <= 0) {
-        return 0;
-    }
-
-    return Math.round((booth.votedCount / booth.totalVoters) * 100);
 }

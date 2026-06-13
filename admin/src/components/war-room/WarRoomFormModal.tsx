@@ -1,25 +1,29 @@
 import { useState } from 'react';
 
-import { Modal } from '../../components/ui/Modal';
+import { Modal } from '@/components/ui/Modal';
+import { FormInput } from '../ui/FormInput';
+import { FormSelect } from '../ui/FormSelect';
+import { ModalActions } from '../ui/ModalAction';
+
 import type {
-    CandidateProfile,
+    UserProfile,
     KeyStrategy,
     MajorIssue,
     SocialAnalytics,
     WarRoomFormModalState,
-} from '../../types/warRoom';
+} from '@/types/warRoom';
 
 type WarRoomFormModalProps = {
-    modal: WarRoomFormModalState;
-    profile: CandidateProfile;
-    onClose: () => void;
-    onSaveProfile: (profile: CandidateProfile) => void;
-    onSaveSocial: (item: SocialAnalytics) => void;
-    onSaveIssue: (item: MajorIssue) => void;
-    onSaveStrategy: (item: KeyStrategy) => void;
+    modal?: WarRoomFormModalState;
+    profile?: UserProfile;
+    onClose?: () => void;
+    onSaveProfile?: (profile: UserProfile) => void;
+    onSaveSocial?: (item: SocialAnalytics) => void;
+    onSaveIssue?: (item: MajorIssue) => void;
+    onSaveStrategy?: (item: KeyStrategy) => void;
 };
 
-export function WarRoomFormModal({
+export const WarRoomFormModal = ({
     modal,
     profile,
     onClose,
@@ -27,10 +31,8 @@ export function WarRoomFormModal({
     onSaveSocial,
     onSaveIssue,
     onSaveStrategy,
-}: WarRoomFormModalProps) {
-    if (!modal) {
-        return null;
-    }
+}: WarRoomFormModalProps) => {
+    if (!modal)    return null;
 
     if (modal.type === 'profile') {
         return (
@@ -100,11 +102,11 @@ function ProfileForm({
     onClose,
     onSave,
 }: {
-    profile: CandidateProfile;
+    profile: UserProfile;
     onClose: () => void;
-    onSave: (profile: CandidateProfile) => void;
+    onSave: (profile: UserProfile) => void;
 }) {
-    const [form, setForm] = useState<CandidateProfile>(profile);
+    const [form, setForm] = useState<UserProfile>(profile);
 
     return (
         <FormShell
@@ -260,82 +262,7 @@ function FormShell({
         <form className="space-y-4">
             {children}
 
-            <div className="flex justify-end gap-2 border-t border-slate-200 pt-4">
-                <button
-                    type="button"
-                    onClick={onClose}
-                    className="text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors px-4 py-2"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="button"
-                    onClick={onSave}
-                    className="bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 shadow-sm transition-colors px-4 py-2"
-                >
-                    Save
-                </button>
-            </div>
+            <ModalActions onClose={onClose} onSave={onSave} />
         </form>
-    );
-}
-
-function FormInput({
-    label,
-    value,
-    onChange,
-}: {
-    label: string;
-    value: string;
-    onChange: (value: string) => void;
-}) {
-    return (
-        <label className="block">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-tight">
-                {label}
-            </span>
-
-            <input
-                value={value}
-                onChange={event => onChange(event.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
-            />
-        </label>
-    );
-}
-
-function FormSelect({
-    label,
-    value,
-    options,
-    onChange,
-}: {
-    label: string;
-    value: string;
-    options: string[];
-    onChange: (value: string) => void;
-}) {
-    return (
-        <label className="block">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-tight">
-                {label}
-            </span>
-
-            <select
-                value={value}
-                onChange={event => onChange(event.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
-            >
-                {options.map(option => (
-                    <option
-                        key={option}
-                        value={option}
-                    >
-                        {option}
-                    </option>
-                ))}
-            </select>
-        </label>
     );
 }

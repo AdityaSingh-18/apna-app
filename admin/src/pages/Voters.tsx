@@ -1,107 +1,33 @@
-import { useMemo, useState } from "react";
-import { motion, type Variants } from "framer-motion";
-import { votersData } from "@/data/votersData";
-import { VoterDeleteModal } from "@/components/voters/VoterDeleteModal";
-import { VoterFormModal } from "@/components/voters/VoterFormModal";
-import { VoterUploadModal } from "@/components/voters/VoterUploadModal";
-import { VotersCharts } from "@/components/voters/VotersCharts";
-import { VotersKpi } from "@/components/voters/VotersKpi";
+import { useState } from "react";
+
+import { motion } from "framer-motion";
+
+import { BadgeCheck, Mars, UsersRound, Venus } from "lucide-react";
+
+import { PageHeader } from "@/components/ui/PageHeader";
+import { KpiCard } from "@/components/ui/KpiCard";
 import { VotersTable } from "@/components/voters/VotersTable";
-import type {
-    CategoryFilter,
-    GenderFilter,
-    Voter,
-    VoterDeleteModalState,
-    VoterFormModalState,
-} from "../types/voters";
+import { VoterUploadModal } from "@/components/voters/VoterUploadModal";
+import { VoterFormModal } from "@/components/voters/VoterFormModal";
+import { DeleteModal } from "@/components/ui/DeleteModal";
+import { VotersCharts } from "@/components/voters/VotersCharts";
 
-const PAGE_SIZE = 10;
-const MIN_ALLOWED_AGE = 18;
-const MAX_ALLOWED_AGE = 100;
+import { votersData } from "@/data/votersData";
+import { fadeUpAnimation, staggerAnimation } from "@/lib/animation";
 
-const sectionAnimation: Variants = {
-    hidden: { opacity: 0, y: 14 },
-    show: { opacity: 1, y: 0 },
-};
+import type { Voter, VoterFormModalState } from "../types/voters";
+import type { DeleteModalState } from "../types/index";
 
 export function Voters() {
     const [voters, setVoters] = useState<Voter[]>(votersData);
-    const [searchQuery, setSearchQuery] = useState("");
-    const [genderFilter, setGenderFilter] = useState<GenderFilter>("All");
-    const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("All");
-    const [minAge, setMinAge] = useState("");
-    const [maxAge, setMaxAge] = useState("");
-    const [currentPage, setCurrentPage] = useState(1);
+    const [chartVoters, setChartVoters] = useState<Voter[]>(votersData);
     const [formModal, setFormModal] = useState<VoterFormModalState>(null);
-    const [deleteModal, setDeleteModal] = useState<VoterDeleteModalState>(null);
+    const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
     const [showUploadModal, setShowUploadModal] = useState(false);
 
-    const filteredVoters = useMemo(() => {
-        const normalizedSearch = searchQuery.trim().toLowerCase();
-        return voters.filter((voter) => {
-            const matchesSearch =
-                !normalizedSearch ||
-                voter.name.toLowerCase().includes(normalizedSearch) ||
-                voter.contact.toLowerCase().includes(normalizedSearch) ||
-                voter.address.toLowerCase().includes(normalizedSearch) ||
-                voter.category.toLowerCase().includes(normalizedSearch);
-            const matchesGender =
-                genderFilter === "All" || voter.gender === genderFilter;
-            const matchesCategory =
-                categoryFilter === "All" || voter.category === categoryFilter;
-            const matchesAge = matchesAgeRange(voter.age, minAge, maxAge);
-            return (
-                matchesSearch && matchesGender && matchesCategory && matchesAge
-            );
-        });
-    }, [categoryFilter, genderFilter, maxAge, minAge, searchQuery, voters]);
-
-    const totalPages = Math.max(
-        1,
-        Math.ceil(filteredVoters.length / PAGE_SIZE),
-    );
-
-    const paginatedVoters = useMemo(() => {
-        const startIndex = (currentPage - 1) * PAGE_SIZE;
-        return filteredVoters.slice(startIndex, startIndex + PAGE_SIZE);
-    }, [currentPage, filteredVoters]);
-
-    function resetPage() {
-        setCurrentPage(1);
-    }
-
-    function handleSearchChange(value: string) {
-        setSearchQuery(value);
-        resetPage();
-    }
-
-    function handleGenderChange(value: GenderFilter) {
-        setGenderFilter(value);
-        resetPage();
-    }
-
-    function handleCategoryChange(value: CategoryFilter) {
-        setCategoryFilter(value);
-        resetPage();
-    }
-
-    function handleMinAgeChange(value: string) {
-        setMinAge(onlyNumbers(value));
-        resetPage();
-    }
-
-    function handleMaxAgeChange(value: string) {
-        setMaxAge(onlyNumbers(value));
-        resetPage();
-    }
-
-    function handleClearFilters() {
-        setGenderFilter("All");
-        setCategoryFilter("All");
-        setMinAge("");
-        setMaxAge("");
-        resetPage();
-    }
+    const maleCount = voters.filter((voter) => voter.gender === "M").length;
+    const femaleCount = voters.filter((voter) => voter.gender === "F").length;
+    const largestCategory = getLargestCategory(voters);
 
     function handleSaveVoter(voter: Voter) {
         if (formModal?.mode === "edit") {
@@ -109,129 +35,122 @@ export function Voters() {
                 current.map((item) => (item.id === voter.id ? voter : item)),
             );
         } else {
-            setVoters((current) => [{ ...voter, id: Date.now() }, ...current]);
+            setVoters((current) => [
+                {
+                    ...voter,
+                    id: Date.now(),
+                },
+                ...current,
+            ]);
         }
-        resetPage();
+
         setFormModal(null);
     }
 
     function handleDeleteVoter() {
-        if (!deleteModal) return;
+        if (!deleteModal) {
+            return;
+        }
+
         setVoters((current) =>
             current.filter((voter) => voter.id !== deleteModal.id),
         );
-        resetPage();
         setDeleteModal(null);
     }
 
-    function goToPage(page: number) {
-        setCurrentPage(page);
-    }
-
-    function goToPreviousPage() {
-        setCurrentPage((page) => Math.max(1, page - 1));
-    }
-
-    function goToNextPage() {
-        setCurrentPage((page) => Math.min(totalPages, page + 1));
-    }
+    const VoterKpiData = [
+        {
+            title: "Total Voters",
+            value: String(voters.length),
+            subtext: "Current voters count",
+            icon: UsersRound,
+            textColor: "text-indigo-600",
+            borderColor: "border-indigo-500",
+        },
+        {
+            title: "Male Voters",
+            value: String(maleCount),
+            subtext: "Total male voters",
+            icon: Mars,
+            textColor: "text-blue-600",
+            borderColor: "border-blue-500",
+        },
+        {
+            title: "Female Voters",
+            value: String(femaleCount),
+            subtext: "Total female voters",
+            icon: Venus,
+            textColor: "text-pink-600",
+            borderColor: "border-pink-500",
+        },
+        {
+            title: "Largest Category",
+            value: largestCategory,
+            subtext: "Most common category",
+            icon: BadgeCheck,
+            textColor: "text-green-600",
+            borderColor: "border-green-500",
+        },
+    ];
 
     return (
         <>
-            <div className="space-y-6">
-                <motion.div
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex flex-col gap-1"
-                >
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                        Voters Database
-                    </h1>
-                    <p className="text-sm text-slate-500">
-                        Voter records, filters, categories and booth mapping.
-                    </p>
+            <motion.div
+                variants={staggerAnimation}
+                initial="hidden"
+                animate="show"
+                className="space-y-12"
+            >
+                <motion.div variants={fadeUpAnimation}>
+                    <PageHeader
+                        eyebrow="Voters Intelligence"
+                        title="Voters Database"
+                        description="Voter records, filters, categories and booth mapping."
+                    />
+
+                    <KpiCard KpiData={VoterKpiData} />
                 </motion.div>
 
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.08,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
-                    <VotersKpi voters={voters} />
-                </motion.section>
-
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.18,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
+                <motion.section variants={fadeUpAnimation}>
                     <VotersTable
-                        voters={paginatedVoters}
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        totalRecords={filteredVoters.length}
-                        searchQuery={searchQuery}
-                        genderFilter={genderFilter}
-                        categoryFilter={categoryFilter}
-                        minAge={minAge}
-                        maxAge={maxAge}
-                        onSearchChange={handleSearchChange}
-                        onGenderChange={handleGenderChange}
-                        onCategoryChange={handleCategoryChange}
-                        onMinAgeChange={handleMinAgeChange}
-                        onMaxAgeChange={handleMaxAgeChange}
-                        onClearFilters={handleClearFilters}
+                        voters={voters}
+                        onFilteredVotersChange={setChartVoters}
                         onAddVoter={() => setFormModal({ mode: "add" })}
                         onUploadXls={() => setShowUploadModal(true)}
-                        onPageChange={goToPage}
-                        onPreviousPage={goToPreviousPage}
-                        onNextPage={goToNextPage}
                         onEdit={(voter) =>
-                            setFormModal({ mode: "edit", voter })
+                            setFormModal({
+                                mode: "edit",
+                                voter,
+                            })
                         }
                         onDelete={(voter) =>
-                            setDeleteModal({ id: voter.id, name: voter.name })
+                            setDeleteModal({
+                                id: voter.id,
+                                title: voter.name,
+                            })
                         }
                     />
                 </motion.section>
 
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.28,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
-                    <VotersCharts voters={filteredVoters} />
+                <motion.section variants={fadeUpAnimation}>
+                    <VotersCharts voters={chartVoters} />
                 </motion.section>
-            </div>
+            </motion.div>
 
             <VoterFormModal
                 modal={formModal}
                 onClose={() => setFormModal(null)}
                 onSave={handleSaveVoter}
             />
+
             <VoterUploadModal
                 open={showUploadModal}
                 onClose={() => setShowUploadModal(false)}
             />
-            <VoterDeleteModal
+
+            <DeleteModal
                 modal={deleteModal}
+                itemType="Voter"
                 onClose={() => setDeleteModal(null)}
                 onDelete={handleDeleteVoter}
             />
@@ -239,19 +158,11 @@ export function Voters() {
     );
 }
 
-function onlyNumbers(value: string) {
-    return value.replace(/[^0-9]/g, '');
-}
+function getLargestCategory(voters: Voter[]) {
+    const counts = voters.reduce<Record<string, number>>((result, voter) => {
+        result[voter.category] = (result[voter.category] || 0) + 1;
+        return result;
+    }, {});
 
-function matchesAgeRange(age: number, minAge: string, maxAge: string) {
-    const rawMin = minAge ? Number(minAge) : MIN_ALLOWED_AGE;
-    const rawMax = maxAge ? Number(maxAge) : MAX_ALLOWED_AGE;
-
-    const min = Math.max(rawMin, MIN_ALLOWED_AGE);
-    const max = Math.min(rawMax, MAX_ALLOWED_AGE);
-
-    const lower = Math.min(min, max);
-    const upper = Math.max(min, max);
-
-    return age >= lower && age <= upper;
+    return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "-";
 }

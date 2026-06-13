@@ -1,133 +1,51 @@
-import { useMemo, useState } from 'react';
-import { motion, type Variants } from 'framer-motion';
+import { useState } from 'react';
+
+import { motion } from 'framer-motion';
+import {
+    AlertTriangle,
+    CheckCircle2,
+    Landmark,
+    TrendingUp,
+} from 'lucide-react';
 
 import { boothsData } from '@/data/boothsData';
-import { BoothDeleteModal } from '@/components/booths/BoothDeleteModal';
+import { DeleteModal } from '@/components/ui/DeleteModal';
 import { BoothFormModal } from '@/components/booths/BoothFormModal';
 import { BoothsCards } from '@/components/booths/BoothsCards';
 import { BoothsCharts } from '@/components/booths/BoothsCharts';
-import { BoothsKpi } from '@/components/booths/BoothsKpi';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { KpiCard } from '@/components/ui/KpiCard';
+import { fadeUpAnimation, staggerAnimation } from '@/lib/animation';
+
 import type {
     Booth,
-    BoothDeleteModalState,
     BoothFormModalState,
-    PerformanceFilter,
-    StatusFilter,
 } from '../types/booths';
-
-const PAGE_SIZE = 6;
-const MIN_TURNOUT = 0;
-const MAX_TURNOUT = 100;
-
-const sectionAnimation: Variants = {
-    hidden: {
-        opacity: 0,
-        y: 14,
-    },
-    show: {
-        opacity: 1,
-        y: 0,
-    },
-};
+import type { DeleteModalState } from '../types/index';
 
 export function Booths() {
     const [booths, setBooths] = useState<Booth[]>(boothsData);
-    const [searchQuery, setSearchQuery] = useState('');
-    const [performanceFilter, setPerformanceFilter] =
-        useState<PerformanceFilter>('All');
-    const [statusFilter, setStatusFilter] = useState<StatusFilter>('All');
-    const [minTurnout, setMinTurnout] = useState('');
-    const [maxTurnout, setMaxTurnout] = useState('');
-    const [currentPage, setCurrentPage] = useState(1);
+    const [chartBooths, setChartBooths] = useState<Booth[]>(boothsData);
     const [formModal, setFormModal] = useState<BoothFormModalState>(null);
-    const [deleteModal, setDeleteModal] =
-        useState<BoothDeleteModalState>(null);
+    const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
 
-    const filteredBooths = useMemo(() => {
-        const normalizedSearch = searchQuery.trim().toLowerCase();
+    const activeBooths = booths.filter(
+        booth => booth.status === 'Active'
+    ).length;
 
-        return booths.filter(booth => {
-            const turnout = getTurnoutPercentage(booth);
+    const criticalBooths = booths.filter(
+        booth => booth.status === 'Critical'
+    ).length;
 
-            const matchesSearch =
-                !normalizedSearch ||
-                booth.boothNumber.toLowerCase().includes(normalizedSearch) ||
-                booth.location.toLowerCase().includes(normalizedSearch) ||
-                booth.area.toLowerCase().includes(normalizedSearch);
-
-            const matchesPerformance =
-                performanceFilter === 'All' ||
-                booth.performance === performanceFilter;
-
-            const matchesStatus =
-                statusFilter === 'All' || booth.status === statusFilter;
-
-            const matchesTurnout = matchesTurnoutRange(
-                turnout,
-                minTurnout,
-                maxTurnout
-            );
-
-            return (
-                matchesSearch &&
-                matchesPerformance &&
-                matchesStatus &&
-                matchesTurnout
-            );
-        });
-    }, [
-        booths,
-        maxTurnout,
-        minTurnout,
-        performanceFilter,
-        searchQuery,
-        statusFilter,
-    ]);
-
-    const totalPages = Math.max(1, Math.ceil(filteredBooths.length / PAGE_SIZE));
-
-    const paginatedBooths = useMemo(() => {
-        const startIndex = (currentPage - 1) * PAGE_SIZE;
-
-        return filteredBooths.slice(startIndex, startIndex + PAGE_SIZE);
-    }, [currentPage, filteredBooths]);
-
-    function resetPage() {
-        setCurrentPage(1);
-    }
-
-    function handleSearchChange(value: string) {
-        setSearchQuery(value);
-        resetPage();
-    }
-
-    function handlePerformanceChange(value: PerformanceFilter) {
-        setPerformanceFilter(value);
-        resetPage();
-    }
-
-    function handleStatusChange(value: StatusFilter) {
-        setStatusFilter(value);
-        resetPage();
-    }
-
-    function handleMinTurnoutChange(value: string) {
-        setMinTurnout(onlyNumbers(value));
-        resetPage();
-    }
-
-    function handleMaxTurnoutChange(value: string) {
-        setMaxTurnout(onlyNumbers(value));
-        resetPage();
-    }
-
-    function handleClearFilters() {
-        setPerformanceFilter('All');
-        setStatusFilter('All');
-        setMinTurnout('');
-        setMaxTurnout('');
-        resetPage();
-    }
+    const averageTurnout =
+        booths.length > 0
+            ? Math.round(
+                  booths.reduce(
+                      (total, booth) => total + getTurnoutPercentage(booth),
+                      0
+                  ) / booths.length
+              )
+            : 0;
 
     function handleSaveBooth(booth: Booth) {
         if (formModal?.mode === 'edit') {
@@ -144,7 +62,6 @@ export function Booths() {
             ]);
         }
 
-        resetPage();
         setFormModal(null);
     }
 
@@ -157,91 +74,71 @@ export function Booths() {
             current.filter(booth => booth.id !== deleteModal.id)
         );
 
-        resetPage();
         setDeleteModal(null);
     }
 
-    function goToPreviousPage() {
-        setCurrentPage(page => Math.max(1, page - 1));
-    }
-
-    function goToNextPage() {
-        setCurrentPage(page => Math.min(totalPages, page + 1));
-    }
-
-    function goToPage(page: number) {
-        setCurrentPage(page);
-    }
+    const BoothKpiData = [
+        {
+            title: 'Total Booths',
+            value: String(booths.length),
+            subtext: 'Booths under tracking',
+            icon: Landmark,
+            textColor: 'text-blue-600',
+            borderColor: 'border-blue-500',
+        },
+        {
+            title: 'Active Booths',
+            value: String(activeBooths),
+            subtext: 'Status marked active',
+            icon: CheckCircle2,
+            textColor: 'text-emerald-600',
+            borderColor: 'border-emerald-500',
+        },
+        {
+            title: 'Critical Booths',
+            value: String(criticalBooths),
+            subtext: 'Urgent booth attention',
+            icon: AlertTriangle,
+            textColor: 'text-red-600',
+            borderColor: 'border-red-500',
+        },
+        {
+            title: 'Avg. Turnout',
+            value: `${averageTurnout}%`,
+            subtext: 'Average voted count',
+            icon: TrendingUp,
+            textColor: 'text-amber-600',
+            borderColor: 'border-amber-500',
+        },
+    ];
 
     return (
         <>
-            <div className="space-y-6">
-                <motion.div
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        duration: 0.35,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="flex flex-col gap-1"
-                >
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                        Booths
-                    </h1>
+            <motion.div
+                variants={staggerAnimation}
+                initial="hidden"
+                animate="show"
+                className="space-y-12"
+            >
+                <motion.div variants={fadeUpAnimation}>
+                    <PageHeader
+                        eyebrow="Booth Operations"
+                        title="Booth Center"
+                        description="Booth records, turnout, performance and status tracking."
+                    />
 
-                    <p className="text-sm text-slate-500">
-                        Booth records, turnout, performance and status tracking.
-                    </p>
+                    <KpiCard KpiData={BoothKpiData} />
                 </motion.div>
 
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.08,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
-                    <BoothsKpi booths={booths} />
-                </motion.section>
-
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.18,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
+                <motion.section variants={fadeUpAnimation}>
                     <BoothsCards
-                        booths={paginatedBooths}
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        totalRecords={filteredBooths.length}
-                        searchQuery={searchQuery}
-                        performanceFilter={performanceFilter}
-                        statusFilter={statusFilter}
-                        minTurnout={minTurnout}
-                        maxTurnout={maxTurnout}
-                        onSearchChange={handleSearchChange}
-                        onPerformanceChange={handlePerformanceChange}
-                        onStatusChange={handleStatusChange}
-                        onMinTurnoutChange={handleMinTurnoutChange}
-                        onMaxTurnoutChange={handleMaxTurnoutChange}
-                        onClearFilters={handleClearFilters}
+                        booths={booths}
+                        onFilteredBoothsChange={setChartBooths}
                         onAddBooth={() =>
                             setFormModal({
                                 mode: 'add',
                             })
                         }
-                        onPreviousPage={goToPreviousPage}
-                        onNextPage={goToNextPage}
-                        onPageChange={goToPage}
                         onEdit={booth =>
                             setFormModal({
                                 mode: 'edit',
@@ -251,25 +148,16 @@ export function Booths() {
                         onDelete={booth =>
                             setDeleteModal({
                                 id: booth.id,
-                                boothNumber: booth.boothNumber,
+                                title: booth.boothNumber,
                             })
                         }
                     />
                 </motion.section>
 
-                <motion.section
-                    initial="hidden"
-                    animate="show"
-                    variants={sectionAnimation}
-                    transition={{
-                        delay: 0.28,
-                        duration: 0.4,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                >
-                    <BoothsCharts booths={filteredBooths} />
+                <motion.section variants={fadeUpAnimation}>
+                    <BoothsCharts booths={chartBooths} />
                 </motion.section>
-            </div>
+            </motion.div>
 
             <BoothFormModal
                 modal={formModal}
@@ -277,34 +165,14 @@ export function Booths() {
                 onSave={handleSaveBooth}
             />
 
-            <BoothDeleteModal
+            <DeleteModal
                 modal={deleteModal}
+                itemType="Booth"
                 onClose={() => setDeleteModal(null)}
                 onDelete={handleDeleteBooth}
             />
         </>
     );
-}
-
-function onlyNumbers(value: string) {
-    return value.replace(/[^0-9]/g, '');
-}
-
-function matchesTurnoutRange(
-    turnout: number,
-    minTurnout: string,
-    maxTurnout: string
-) {
-    const rawMin = minTurnout ? Number(minTurnout) : MIN_TURNOUT;
-    const rawMax = maxTurnout ? Number(maxTurnout) : MAX_TURNOUT;
-
-    const min = Math.max(rawMin, MIN_TURNOUT);
-    const max = Math.min(rawMax, MAX_TURNOUT);
-
-    const lower = Math.min(min, max);
-    const upper = Math.max(min, max);
-
-    return turnout >= lower && turnout <= upper;
 }
 
 function getTurnoutPercentage(booth: Booth) {

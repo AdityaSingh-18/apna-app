@@ -1,57 +1,37 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+import { SectionHeader } from '../ui/SectionHeader';
+import { NavigateButton } from '../ui/NavigateButton';
+import { ChartPanel } from '../ui/ChartPanel';
+import { BarChart } from '../charts/BarChart';
 
 import {
     turnoutByRegionData,
     voterCategoryData,
-} from '../../data/dashboardData';
-import { DashboardBarChart } from './DashboardCharts';
-import { DashboardPanel } from './DashboardPanel';
-import { DashboardTitle } from './DashboardTitle';
+} from '@/data/dashboardData';
 
-export function VoterAnalytics() {
+export const VoterAnalytics = () => {
+    const navigate = useNavigate();
+
     return (
-        <section className="space-y-7">
-            <DashboardTitle
-                eyebrow="Voter Intelligence"
-                title="Voter category and regional turnout"
+        <section>
+            <SectionHeader
+                title="Voters Analytics"
                 description="Understand voter distribution by category and compare regional turnout performance from latest records."
+                border="border-blue-500"
                 action={
-                    <Link
-                        to="/voters"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-blue-700"
-                    >
-                        View Voters
-                        <ArrowRight size={16} strokeWidth={2.5} className="group-hover:translate-x-1 duration-300" />
-                    </Link>
+                    <NavigateButton navigateTo={() => navigate("/voters")} text="View Voters" />
                 }
             />
 
-            <div className="grid gap-7 xl:grid-cols-2">
-                <DashboardPanel
-                    title="Voter Category Distribution"
-                    description="Count of voters grouped by category."
-                >
-                    <div className="h-80">
-                        <DashboardBarChart
-                            data={voterCategoryData}
-                            valueLabel="Voters"
-                        />
-                    </div>
-                </DashboardPanel>
+            <div className="grid gap-6 xl:grid-cols-2">
+                <ChartPanel title="Voter Category Distribution">
+                    <BarChart data={voterCategoryData} />
+                </ChartPanel>
 
-                <DashboardPanel
-                    title="Turnout by Region"
-                    description="Regional turnout percentage from active booth records."
-                >
-                    <div className="h-80">
-                        <DashboardBarChart
-                            data={turnoutByRegionData}
-                            valueLabel="Turnout"
-                            valueSuffix="%"
-                        />
-                    </div>
-                </DashboardPanel>
+                <ChartPanel title="Turnout by Region">
+                    <BarChart data={turnoutByRegionData} />
+                </ChartPanel>
             </div>
         </section>
     );

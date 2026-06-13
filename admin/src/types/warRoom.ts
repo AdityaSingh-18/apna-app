@@ -1,4 +1,4 @@
-export type CandidateProfile = {
+export type UserProfile = {
     name: string;
     role: string;
     location: string;
@@ -50,31 +50,18 @@ export type KeyStrategy = {
     status: StrategyStatus;
 };
 
-export type WarRoomFormModalState =
-    | {
-          type: 'profile';
-      }
-    | {
-          type: 'social';
-          mode: 'add' | 'edit';
-          item?: SocialAnalytics;
-      }
-    | {
-          type: 'issue';
-          mode: 'add' | 'edit';
-          item?: MajorIssue;
-      }
-    | {
-          type: 'strategy';
-          mode: 'add' | 'edit';
-          item?: KeyStrategy;
-      }
-    | null;
-
-export type WarRoomDeleteModalState =
-    | {
-          entity: 'social' | 'issue' | 'strategy';
-          id: number;
-          title: string;
-      }
-    | null;
+export type WarRoomFormModalState = | {
+    type: 'profile';
+} | {
+    type: 'social';
+    mode: 'add' | 'edit';
+    item?: SocialAnalytics;
+} | {
+    type: 'issue';
+    mode: 'add' | 'edit';
+    item?: MajorIssue;
+} | {
+    type: 'strategy';
+    mode: 'add' | 'edit';
+    item?: KeyStrategy;
+} | null;

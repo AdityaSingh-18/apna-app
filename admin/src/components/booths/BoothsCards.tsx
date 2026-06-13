@@ -1,48 +1,45 @@
 import {
+    useEffect,
+    useMemo,
+    useState,
+} from 'react';
+
+import { motion } from 'framer-motion';
+
+import {
     AlertTriangle,
-    Check,
-    ChevronDown,
-    ChevronLeft,
-    ChevronRight,
-    Edit,
+    Landmark,
     Plus,
     Search,
-    Trash2,
+    SearchX,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+
+import { SectionHeader } from '../ui/SectionHeader';
+import { Button } from '../ui/Button';
+import { Panel } from '../ui/Panel';
+import { FilterSelect } from '../ui/FilterSelect';
+import { FilterInput } from '../ui/FilterInput';
+import { ActionButtons } from '../ui/ActionButtons';
+import { Badge } from '../ui/Badge';
+import { Pagination } from '../ui/Pagination';
+import { ProgressBar } from '../charts/ProgressBar';
+import { EmptyState } from '../ui/EmptyState';
 
 import type {
     Booth,
     PerformanceFilter,
     StatusFilter,
-} from '../../types/booths';
+} from '@/types/booths';
+import { getTurnoutPercentage, onlyNumbers } from '@/utils';
 
-type PaginationItem = number | 'ellipsis';
+const PAGE_SIZE = 6;
+const MIN_TURNOUT = 0;
+const MAX_TURNOUT = 100;
 
 type BoothsCardsProps = {
     booths: Booth[];
-    currentPage: number;
-    totalPages: number;
-    totalRecords: number;
-
-    searchQuery: string;
-    performanceFilter: PerformanceFilter;
-    statusFilter: StatusFilter;
-    minTurnout: string;
-    maxTurnout: string;
-
-    onSearchChange: (value: string) => void;
-    onPerformanceChange: (value: PerformanceFilter) => void;
-    onStatusChange: (value: StatusFilter) => void;
-    onMinTurnoutChange: (value: string) => void;
-    onMaxTurnoutChange: (value: string) => void;
-    onClearFilters: () => void;
-
+    onFilteredBoothsChange: (booths: Booth[]) => void;
     onAddBooth: () => void;
-    onPreviousPage: () => void;
-    onNextPage: () => void;
-    onPageChange: (page: number) => void;
     onEdit: (booth: Booth) => void;
     onDelete: (booth: Booth) => void;
 };
@@ -65,177 +62,289 @@ const statusOptions: StatusFilter[] = [
 
 export function BoothsCards({
     booths,
-    currentPage,
-    totalPages,
-    totalRecords,
-
-    searchQuery,
-    performanceFilter,
-    statusFilter,
-    minTurnout,
-    maxTurnout,
-
-    onSearchChange,
-    onPerformanceChange,
-    onStatusChange,
-    onMinTurnoutChange,
-    onMaxTurnoutChange,
-    onClearFilters,
-
+    onFilteredBoothsChange,
     onAddBooth,
-    onPreviousPage,
-    onNextPage,
-    onPageChange,
     onEdit,
     onDelete,
 }: BoothsCardsProps) {
+    const [searchQuery, setSearchQuery] = useState('');
+    const [performanceFilter, setPerformanceFilter] =
+        useState<PerformanceFilter>('All');
+    const [statusFilter, setStatusFilter] = useState<StatusFilter>('All');
+    const [minTurnout, setMinTurnout] = useState('');
+    const [maxTurnout, setMaxTurnout] = useState('');
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const filteredBooths = useMemo(() => {
+        const normalizedSearch = searchQuery.trim().toLowerCase();
+
+        return booths.filter(booth => {
+            const turnout = getTurnoutPercentage(booth);
+
+            const matchesSearch =
+                !normalizedSearch ||
+                booth.boothNumber.toLowerCase().includes(normalizedSearch) ||
+                booth.location.toLowerCase().includes(normalizedSearch) ||
+                booth.area.toLowerCase().includes(normalizedSearch);
+
+            const matchesPerformance =
+                performanceFilter === 'All' ||
+                booth.performance === performanceFilter;
+
+            const matchesStatus =
+                statusFilter === 'All' || booth.status === statusFilter;
+
+            const matchesTurnout = matchesTurnoutRange(
+                turnout,
+                minTurnout,
+                maxTurnout
+            );
+
+            return (
+                matchesSearch &&
+                matchesPerformance &&
+                matchesStatus &&
+                matchesTurnout
+            );
+        });
+    }, [
+        booths,
+        maxTurnout,
+        minTurnout,
+        performanceFilter,
+        searchQuery,
+        statusFilter,
+    ]);
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredBooths.length / PAGE_SIZE)
+    );
+
+    const paginatedBooths = useMemo(() => {
+        const startIndex = (currentPage - 1) * PAGE_SIZE;
+
+        return filteredBooths.slice(startIndex, startIndex + PAGE_SIZE);
+    }, [currentPage, filteredBooths]);
+
     const hasFilters =
         performanceFilter !== 'All' ||
         statusFilter !== 'All' ||
         Boolean(minTurnout || maxTurnout);
 
+    const hasBooths = booths.length > 0;
+
+    useEffect(() => {
+        onFilteredBoothsChange(filteredBooths);
+    }, [filteredBooths, onFilteredBoothsChange]);
+
+    useEffect(() => {
+        if (currentPage > totalPages) {
+            setCurrentPage(totalPages);
+        }
+    }, [currentPage, totalPages]);
+
+    function resetPage() {
+        setCurrentPage(1);
+    }
+
+    function handleSearchChange(value: string) {
+        setSearchQuery(value);
+        resetPage();
+    }
+
+    function handlePerformanceChange(value: PerformanceFilter) {
+        setPerformanceFilter(value);
+        resetPage();
+    }
+
+    function handleStatusChange(value: StatusFilter) {
+        setStatusFilter(value);
+        resetPage();
+    }
+
+    function handleMinTurnoutChange(value: string) {
+        setMinTurnout(onlyNumbers(value));
+        resetPage();
+    }
+
+    function handleMaxTurnoutChange(value: string) {
+        setMaxTurnout(onlyNumbers(value));
+        resetPage();
+    }
+
+    function handleClearFilters() {
+        setPerformanceFilter('All');
+        setStatusFilter('All');
+        setMinTurnout('');
+        setMaxTurnout('');
+        resetPage();
+    }
+
+    function goToPreviousPage() {
+        setCurrentPage(page => Math.max(1, page - 1));
+    }
+
+    function goToNextPage() {
+        setCurrentPage(page => Math.min(totalPages, page + 1));
+    }
+
+    function goToPage(page: number) {
+        setCurrentPage(page);
+    }
+
     return (
-        <div className="min-w-0 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="border-b border-slate-200 px-6 py-4">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                    <div>
-                        <h2 className="text-base font-bold tracking-tight text-slate-900">
-                            Booth Records
-                        </h2>
-
-                        <p className="mt-1 text-sm text-slate-500">
-                            Search, filter and manage booth records.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
+        <section>
+            <SectionHeader
+                title="Booth Records"
+                description="Search, filter and manage booth records."
+                border="border-green-500"
+                action={
+                    <Button
+                        label="Add Booth"
+                        icon={Plus}
                         onClick={onAddBooth}
-                        className="inline-flex w-fit items-center gap-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 shadow-sm transition-colors px-3 py-2"
-                    >
-                        <Plus
-                            size={16}
-                            strokeWidth={2.4}
+                        bgColor="blue"
+                    />
+                }
+            />
+
+            <Panel>
+                {!hasBooths ? (
+                    <div className="flex min-h-[25rem] items-center justify-center">
+                        <EmptyState
+                            text="No Booths Added Yet"
+                            subtext="Add booth records to start tracking turnout, status, and performance."
+                            icon={Landmark}
                         />
-                        Add Booth
-                    </button>
-                </div>
+                    </div>
+                ) : (
+                    <>
+                        <div>
+                            <div className="grid gap-4 lg:grid-cols-[1.6fr_0.9fr_0.9fr_0.7fr_0.7fr]">
+                                <label className="block">
+                                    <span className="px-2 text-xs font-bold uppercase tracking-tight text-slate-600">
+                                        Search
+                                    </span>
 
-                <div className="mt-5 grid gap-4 lg:grid-cols-[1.6fr_0.9fr_0.9fr_0.7fr_0.7fr]">
-                    <label className="block">
-                        <span className="px-2 text-xs font-bold text-slate-600 uppercase tracking-tight">
-                            Search
-                        </span>
+                                    <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:ring-2 focus-within:ring-blue-500">
+                                        <Search
+                                            size={16}
+                                            className="text-slate-400"
+                                            strokeWidth={2.4}
+                                        />
 
-                        <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:ring-2 focus-within:ring-blue-500">
-                            <Search
-                                size={16}
-                                className="text-slate-400"
-                                strokeWidth={2.4}
-                            />
+                                        <input
+                                            value={searchQuery}
+                                            onChange={event =>
+                                                handleSearchChange(
+                                                    event.target.value
+                                                )
+                                            }
+                                            placeholder="Booth number, location or area"
+                                            className="h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
+                                        />
+                                    </div>
+                                </label>
 
-                            <input
-                                value={searchQuery}
-                                onChange={event =>
-                                    onSearchChange(event.target.value)
-                                }
-                                placeholder="Booth number, location or area"
-                                className="h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                            />
+                                <FilterSelect
+                                    label="Performance"
+                                    value={performanceFilter}
+                                    options={performanceOptions}
+                                    onChange={value =>
+                                        handlePerformanceChange(
+                                            value as PerformanceFilter
+                                        )
+                                    }
+                                />
+
+                                <FilterSelect
+                                    label="Status"
+                                    value={statusFilter}
+                                    options={statusOptions}
+                                    onChange={value =>
+                                        handleStatusChange(value as StatusFilter)
+                                    }
+                                />
+
+                                <FilterInput
+                                    label="Min Turnout"
+                                    value={minTurnout}
+                                    placeholder="0"
+                                    onChange={handleMinTurnoutChange}
+                                />
+
+                                <FilterInput
+                                    label="Max Turnout"
+                                    value={maxTurnout}
+                                    placeholder="100"
+                                    onChange={handleMaxTurnoutChange}
+                                />
+                            </div>
+
+                            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <p className="text-sm font-semibold text-slate-700">
+                                    {filteredBooths.length} records found
+                                </p>
+
+                                <div className="flex flex-wrap items-center gap-2">
+                                    {hasFilters ? (
+                                        <button
+                                            type="button"
+                                            onClick={handleClearFilters}
+                                            className="cursor-pointer rounded-lg border border-slate-200 bg-red-500 px-3 py-1 text-white transition-colors hover:bg-red-600"
+                                        >
+                                            <span className="text-sm font-semibold">
+                                                Clear Filters
+                                            </span>
+                                        </button>
+                                    ) : null}
+
+                                    <Pagination
+                                        currentPage={currentPage}
+                                        totalPages={totalPages}
+                                        onPreviousPage={goToPreviousPage}
+                                        onNextPage={goToNextPage}
+                                        onPageChange={goToPage}
+                                    />
+                                </div>
+                            </div>
                         </div>
-                    </label>
 
-                    <CustomSelect
-                        label="Performance"
-                        value={performanceFilter}
-                        options={performanceOptions}
-                        onChange={value =>
-                            onPerformanceChange(value as PerformanceFilter)
-                        }
-                    />
+                        {paginatedBooths.length > 0 ? (
+                            <div className="my-4 min-h-[25rem] max-h-[37.5rem] overflow-y-auto pr-1">
+                                <div className="grid content-start items-start gap-4 md:grid-cols-2">
+                                    {paginatedBooths.map(booth => (
+                                        <BoothCard
+                                            key={booth.id}
+                                            booth={booth}
+                                            onEdit={() => onEdit(booth)}
+                                            onDelete={() => onDelete(booth)}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="flex min-h-[25rem] items-center justify-center">
+                                <EmptyState
+                                    text="No Booths Found"
+                                    subtext="Try changing the search keyword or removing some filters."
+                                    icon={SearchX}
+                                />
+                            </div>
+                        )}
 
-                    <CustomSelect
-                        label="Status"
-                        value={statusFilter}
-                        options={statusOptions}
-                        onChange={value => onStatusChange(value as StatusFilter)}
-                    />
-
-                    <FilterInput
-                        label="Min Turnout"
-                        value={minTurnout}
-                        placeholder="0"
-                        onChange={onMinTurnoutChange}
-                    />
-
-                    <FilterInput
-                        label="Max Turnout"
-                        value={maxTurnout}
-                        placeholder="100"
-                        onChange={onMaxTurnoutChange}
-                    />
-                </div>
-
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex flex-wrap items-center gap-2">
                         <Pagination
                             currentPage={currentPage}
                             totalPages={totalPages}
-                            onPreviousPage={onPreviousPage}
-                            onNextPage={onNextPage}
-                            onPageChange={onPageChange}
+                            onPreviousPage={goToPreviousPage}
+                            onNextPage={goToNextPage}
+                            onPageChange={goToPage}
                         />
-
-                        {hasFilters ? (
-                            <button
-                                type="button"
-                                onClick={onClearFilters}
-                                className="text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors px-3 py-2 text-sm"
-                            >
-                                Clear Filters
-                            </button>
-                        ) : null}
-                    </div>
-
-                    <p className="text-sm font-semibold text-slate-700">
-                        {totalRecords} records found
-                    </p>
-                </div>
-            </div>
-
-            {booths.length > 0 ? (
-                <div className="grid gap-4 p-6 md:grid-cols-2 xl:grid-cols-3">
-                    {booths.map(booth => (
-                        <BoothCard
-                            key={booth.id}
-                            booth={booth}
-                            onEdit={() => onEdit(booth)}
-                            onDelete={() => onDelete(booth)}
-                        />
-                    ))}
-                </div>
-            ) : (
-                <div className="px-6 py-10 text-center">
-                    <p className="text-sm font-semibold text-slate-900">
-                        No booths found
-                    </p>
-
-                    <p className="mt-1 text-sm text-slate-500">
-                        Try changing search or filter values.
-                    </p>
-                </div>
-            )}
-
-            <div className="border-t border-slate-200 px-6 py-4">
-                <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPreviousPage={onPreviousPage}
-                    onNextPage={onNextPage}
-                    onPageChange={onPageChange}
-                />
-            </div>
-        </div>
+                    </>
+                )}
+            </Panel>
+        </section>
     );
 }
 
@@ -252,18 +361,15 @@ function BoothCard({
 
     return (
         <motion.div
-            whileHover={{
-                y: -3,
-            }}
             transition={{
                 duration: 0.18,
                 ease: 'easeOut',
             }}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-300"
+            className="h-fit self-start rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-300"
         >
             <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                         Booth #{booth.boothNumber}
                     </p>
 
@@ -276,7 +382,7 @@ function BoothCard({
                     </p>
                 </div>
 
-                <RowActions
+                <ActionButtons
                     onEdit={onEdit}
                     onDelete={onDelete}
                 />
@@ -295,7 +401,7 @@ function BoothCard({
             </div>
 
             <div className="mt-5">
-                <div className="mb-1 flex items-center justify-between">
+                <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold text-slate-700">
                         Turnout
                     </span>
@@ -305,48 +411,62 @@ function BoothCard({
                     </span>
                 </div>
 
-                <div className="h-2 rounded-full bg-slate-100">
-                    <motion.div
-                        initial={{
-                            width: 0,
-                        }}
-                        animate={{
-                            width: `${turnout}%`,
-                        }}
-                        transition={{
-                            duration: 0.8,
-                            ease: [0.16, 1, 0.3, 1],
-                        }}
-                        className={`h-2 rounded-full ${getTurnoutColor(turnout)}`}
-                    />
-                </div>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-                <Badge
-                    label={booth.performance}
-                    tone={getPerformanceTone(booth.performance)}
-                />
-
-                <Badge
-                    label={booth.status}
-                    tone={getStatusTone(booth.status)}
+                <ProgressBar
+                    value={turnout}
+                    bgColor={
+                        turnout >= 70
+                            ? 'bg-green-500'
+                            : turnout >= 50
+                                ? 'bg-amber-500'
+                                : 'bg-red-500'
+                    }
                 />
             </div>
 
-            {(booth.status === 'Critical' || booth.performance === 'Weak') ? (
-                <div className="mt-4 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-red-700">
-                    <AlertTriangle
-                        size={16}
-                        strokeWidth={2.4}
-                        className="mt-0.5 shrink-0"
+            <div className="mt-6 flex items-center justify-between gap-4">
+                <div className="flex gap-2">
+                    <Badge
+                        label={booth.performance}
+                        tone={
+                            booth.performance === 'Strong'
+                                ? 'green'
+                                : booth.performance === 'Moderate'
+                                    ? 'blue'
+                                    : booth.performance === 'Weak'
+                                        ? 'red'
+                                        : 'amber'
+                        }
                     />
 
-                    <p className="text-sm font-semibold">
-                        Needs field follow-up
-                    </p>
+                    <Badge
+                        label={booth.status}
+                        tone={
+                            booth.status === 'Active'
+                                ? 'green'
+                                : booth.status === 'Critical'
+                                    ? 'red'
+                                    : booth.status === 'Watch'
+                                        ? 'amber'
+                                        : 'blue'
+                        }
+                    />
                 </div>
-            ) : null}
+
+                {booth.status === 'Critical' ||
+                booth.performance === 'Weak' ? (
+                    <div className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-1.5 text-red-600">
+                        <AlertTriangle
+                            size={16}
+                            strokeWidth={2.5}
+                            className="mt-0.5 shrink-0"
+                        />
+
+                        <p className="text-sm font-semibold">
+                            Needs field follow-up
+                        </p>
+                    </div>
+                ) : null}
+            </div>
         </motion.div>
     );
 }
@@ -360,7 +480,7 @@ function SmallMetric({
 }) {
     return (
         <div className="rounded-lg bg-slate-50 p-3">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 {label}
             </p>
 
@@ -371,362 +491,19 @@ function SmallMetric({
     );
 }
 
-function RowActions({
-    onEdit,
-    onDelete,
-}: {
-    onEdit: () => void;
-    onDelete: () => void;
-}) {
-    return (
-        <div className="flex shrink-0 justify-end gap-1">
-            <button
-                type="button"
-                onClick={onEdit}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
-            >
-                <Edit size={16} />
-            </button>
+function matchesTurnoutRange(
+    turnout: number,
+    minTurnout: string,
+    maxTurnout: string
+) {
+    const rawMin = minTurnout ? Number(minTurnout) : MIN_TURNOUT;
+    const rawMax = maxTurnout ? Number(maxTurnout) : MAX_TURNOUT;
 
-            <button
-                type="button"
-                onClick={onDelete}
-                className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors"
-            >
-                <Trash2 size={16} />
-            </button>
-        </div>
-    );
-}
+    const min = Math.max(rawMin, MIN_TURNOUT);
+    const max = Math.min(rawMax, MAX_TURNOUT);
 
-function CustomSelect({
-    label,
-    value,
-    options,
-    onChange,
-}: {
-    label: string;
-    value: string;
-    options: string[];
-    onChange: (value: string) => void;
-}) {
-    const [isOpen, setIsOpen] = useState(false);
-    const dropdownRef = useRef<HTMLLabelElement | null>(null);
+    const lower = Math.min(min, max);
+    const upper = Math.max(min, max);
 
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (
-                dropdownRef.current &&
-                !dropdownRef.current.contains(event.target as Node)
-            ) {
-                setIsOpen(false);
-            }
-        }
-
-        document.addEventListener('mousedown', handleClickOutside);
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
-
-    function handleSelect(option: string) {
-        onChange(option);
-        setIsOpen(false);
-    }
-
-    return (
-        <label
-            ref={dropdownRef}
-            className="relative block"
-        >
-            <span className="px-2 text-xs font-bold text-slate-600 uppercase tracking-tight">
-                {label}
-            </span>
-
-            <button
-                type="button"
-                onClick={() => setIsOpen(current => !current)}
-                className="mt-1 flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm text-slate-900 transition-shadow hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-                <span className="truncate">
-                    {value}
-                </span>
-
-                <ChevronDown
-                    size={16}
-                    strokeWidth={2.4}
-                    className={[
-                        'shrink-0 text-slate-400 transition-transform',
-                        isOpen ? 'rotate-180' : '',
-                    ].join(' ')}
-                />
-            </button>
-
-            {isOpen ? (
-                <div className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
-                    <div className="max-h-56 overflow-y-auto p-1">
-                        {options.map(option => {
-                            const isSelected = value === option;
-
-                            return (
-                                <button
-                                    key={option}
-                                    type="button"
-                                    onClick={() => handleSelect(option)}
-                                    className={[
-                                        'flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors',
-                                        isSelected
-                                            ? 'bg-blue-50 text-blue-700'
-                                            : 'text-slate-700 hover:bg-slate-50',
-                                    ].join(' ')}
-                                >
-                                    <span className="truncate font-medium">
-                                        {option}
-                                    </span>
-
-                                    {isSelected ? (
-                                        <Check
-                                            size={15}
-                                            strokeWidth={2.6}
-                                            className="shrink-0"
-                                        />
-                                    ) : null}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-            ) : null}
-        </label>
-    );
-}
-
-function FilterInput({
-    label,
-    value,
-    placeholder,
-    onChange,
-}: {
-    label: string;
-    value: string;
-    placeholder: string;
-    onChange: (value: string) => void;
-}) {
-    return (
-        <label className="block">
-            <span className="px-2 text-xs font-bold text-slate-600 uppercase tracking-tight">
-                {label}
-            </span>
-
-            <input
-                value={value}
-                onChange={event => onChange(event.target.value)}
-                placeholder={placeholder}
-                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
-            />
-        </label>
-    );
-}
-
-function Pagination({
-    currentPage,
-    totalPages,
-    onPreviousPage,
-    onNextPage,
-    onPageChange,
-}: {
-    currentPage: number;
-    totalPages: number;
-    onPreviousPage: () => void;
-    onNextPage: () => void;
-    onPageChange: (page: number) => void;
-}) {
-    const pages = getPaginationItems(currentPage, totalPages);
-
-    return (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm font-semibold text-slate-500">
-                Page {currentPage} of {totalPages}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2">
-                <button
-                    type="button"
-                    disabled={currentPage === 1}
-                    onClick={onPreviousPage}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                    <ChevronLeft
-                        size={16}
-                        strokeWidth={2.4}
-                    />
-                    Prev
-                </button>
-
-                <div className="flex flex-wrap items-center gap-1">
-                    {pages.map((item, index) => {
-                        if (item === 'ellipsis') {
-                            return (
-                                <span
-                                    key={`ellipsis-${index}`}
-                                    className="flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-bold text-slate-400"
-                                >
-                                    ...
-                                </span>
-                            );
-                        }
-
-                        const isActive = item === currentPage;
-
-                        return (
-                            <button
-                                key={item}
-                                type="button"
-                                onClick={() => onPageChange(item)}
-                                className={[
-                                    'h-9 min-w-9 rounded-lg px-3 text-sm font-bold transition-colors',
-                                    isActive
-                                        ? 'bg-slate-900 text-white'
-                                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50',
-                                ].join(' ')}
-                            >
-                                {item}
-                            </button>
-                        );
-                    })}
-                </div>
-
-                <button
-                    type="button"
-                    disabled={currentPage === totalPages}
-                    onClick={onNextPage}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                    Next
-                    <ChevronRight
-                        size={16}
-                        strokeWidth={2.4}
-                    />
-                </button>
-            </div>
-        </div>
-    );
-}
-
-function getPaginationItems(
-    currentPage: number,
-    totalPages: number
-): PaginationItem[] {
-    if (totalPages <= 7) {
-        return Array.from(
-            {
-                length: totalPages,
-            },
-            (_, index) => index + 1
-        );
-    }
-
-    const pages: PaginationItem[] = [];
-    const leftSibling = Math.max(currentPage - 1, 1);
-    const rightSibling = Math.min(currentPage + 1, totalPages);
-
-    pages.push(1);
-
-    if (leftSibling > 2) {
-        pages.push('ellipsis');
-    }
-
-    for (let page = leftSibling; page <= rightSibling; page++) {
-        if (page !== 1 && page !== totalPages) {
-            pages.push(page);
-        }
-    }
-
-    if (rightSibling < totalPages - 1) {
-        pages.push('ellipsis');
-    }
-
-    pages.push(totalPages);
-
-    return pages;
-}
-
-function Badge({
-    label,
-    tone = 'slate',
-}: {
-    label: string;
-    tone?: 'slate' | 'blue' | 'green' | 'amber' | 'red';
-}) {
-    const toneClasses = {
-        slate: 'bg-slate-100 text-slate-600',
-        blue: 'bg-blue-50 text-blue-700',
-        green: 'bg-emerald-50 text-emerald-700',
-        amber: 'bg-amber-50 text-amber-700',
-        red: 'bg-red-50 text-red-700',
-    };
-
-    return (
-        <span
-            className={[
-                'px-2 py-1 text-[10px] font-bold rounded uppercase tracking-wider',
-                toneClasses[tone],
-            ].join(' ')}
-        >
-            {label}
-        </span>
-    );
-}
-
-function getTurnoutPercentage(booth: Booth) {
-    if (booth.totalVoters <= 0) {
-        return 0;
-    }
-
-    return Math.round((booth.votedCount / booth.totalVoters) * 100);
-}
-
-function getTurnoutColor(turnout: number) {
-    if (turnout >= 70) {
-        return 'bg-emerald-500';
-    }
-
-    if (turnout >= 50) {
-        return 'bg-amber-500';
-    }
-
-    return 'bg-red-500';
-}
-
-function getPerformanceTone(performance: Booth['performance']) {
-    if (performance === 'Strong') {
-        return 'green';
-    }
-
-    if (performance === 'Moderate') {
-        return 'blue';
-    }
-
-    if (performance === 'Weak') {
-        return 'red';
-    }
-
-    return 'slate';
-}
-
-function getStatusTone(status: Booth['status']) {
-    if (status === 'Active') {
-        return 'green';
-    }
-
-    if (status === 'Critical') {
-        return 'red';
-    }
-
-    if (status === 'Watch') {
-        return 'amber';
-    }
-
-    return 'slate';
+    return turnout >= lower && turnout <= upper;
 }

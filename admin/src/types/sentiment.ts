@@ -22,18 +22,11 @@ export type SentimentTopic = {
 export type SentimentTypeFilter = "All" | SentimentType;
 export type TopicStatusFilter = "All" | TopicStatus;
 
-export type SentimentFormModalState =
-    | {
-          type: "overview";
-      }
-    | {
-          type: "topic";
-          mode: "add" | "edit";
-          topic?: SentimentTopic;
-      }
-    | null;
-
-export type SentimentDeleteModalState = {
-    id: number;
-    title: string;
+export type SentimentFormModalState = {
+    type: "overview";
+}
+| {
+    type: "topic";
+    mode: "add" | "edit";
+    topic?: SentimentTopic;
 } | null;

@@ -5,8 +5,6 @@ export type AdminProfileSettings = {
     phone: string;
 };
 
-export type SettingsFormModalState =
-    {
-        type: 'profile';
-    }
-    | null;
+export type SettingsFormModalState = {
+    type: 'profile';
+} | null;

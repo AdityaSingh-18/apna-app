@@ -1,12 +1,12 @@
 import type {
-    CandidateProfile,
+    UserProfile,
     KeyStrategy,
     MajorIssue,
     SocialAnalytics,
     VoteRegion,
 } from '@/types/warRoom';
 
-export const candidateProfile: CandidateProfile = {
+export const userProfile: UserProfile = {
     name: 'Ravindra Singh Bhati',
     role: 'MLA',
     location: 'Sheo',

@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 import {
     ArrowDown,
     ArrowUp,
@@ -5,15 +7,16 @@ import {
     Plus,
     Trash2,
 } from 'lucide-react';
+
 import { 
   FaFacebook, 
   FaInstagram, 
   FaYoutube, 
   FaTwitter 
 } from 'react-icons/fa'; 
-import { motion } from 'framer-motion';
 
-import type { SocialAnalytics } from '../../types/warRoom';
+import { formatNumber } from '@/utils/index';
+import type { SocialAnalytics } from '@/types/warRoom';
 
 type SocialAnalyticsManagerProps = {
     data: SocialAnalytics[];
@@ -22,12 +25,12 @@ type SocialAnalyticsManagerProps = {
     onDelete: (item: SocialAnalytics) => void;
 };
 
-export function SocialAnalyticsManager({
+export const SocialAnalyticsManager = ({
     data,
     onAdd,
     onEdit,
     onDelete,
-}: SocialAnalyticsManagerProps) {
+}: SocialAnalyticsManagerProps) => {
     return (
         <div className="min-w-0 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4">
@@ -232,6 +235,3 @@ function Badge({
     );
 }
 
-function formatNumber(value: number) {
-    return new Intl.NumberFormat('en-IN').format(value);
-}

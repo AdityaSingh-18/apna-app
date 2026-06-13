@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
-export function AdminLayout() {
+export const AdminLayout = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
     return (
@@ -18,7 +18,7 @@ export function AdminLayout() {
                 <div className="flex h-screen flex-col">
                     <Topbar onMenuPress={() => setIsSidebarOpen(true)} />
 
-                    <main className="flex-1 overflow-y-auto p-4 sm:p-6">
+                    <main className="flex-1 overflow-y-auto p-4 sm:px-6">
                         <Outlet />
                     </main>
                 </div>
