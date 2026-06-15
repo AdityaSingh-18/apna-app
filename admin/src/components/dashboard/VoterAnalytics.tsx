@@ -1,17 +1,32 @@
 import { useNavigate } from 'react-router-dom';
+import { BarChart3 } from 'lucide-react';
 
 import { SectionHeader } from '../ui/SectionHeader';
 import { NavigateButton } from '../ui/NavigateButton';
 import { ChartPanel } from '../ui/ChartPanel';
 import { BarChart } from '../charts/BarChart';
+import { EmptyChart } from '../ui/EmptyChart';
 
-import {
-    turnoutByRegionData,
+import type { ChartData } from '@/types';
+
+type VoterAnalyticsProps = {
+    voterCategoryData: ChartData[];
+    turnoutByRegionData: ChartData[];
+};
+
+export const VoterAnalytics = ({
     voterCategoryData,
-} from '@/data/dashboardData';
-
-export const VoterAnalytics = () => {
+    turnoutByRegionData,
+}: VoterAnalyticsProps) => {
     const navigate = useNavigate();
+
+    const hasCategoryData = voterCategoryData.some(
+        item => item.value > 0,
+    );
+
+    const hasTurnoutData = turnoutByRegionData.some(
+        item => item.value > 0,
+    );
 
     return (
         <section>
@@ -20,19 +35,38 @@ export const VoterAnalytics = () => {
                 description="Understand voter distribution by category and compare regional turnout performance from latest records."
                 border="border-blue-500"
                 action={
-                    <NavigateButton navigateTo={() => navigate("/voters")} text="View Voters" />
+                    <NavigateButton
+                        navigateTo={() => navigate('/voters')}
+                        text="View Voters"
+                    />
                 }
             />
 
             <div className="grid gap-6 xl:grid-cols-2">
                 <ChartPanel title="Voter Category Distribution">
-                    <BarChart data={voterCategoryData} />
+                    {hasCategoryData ? (
+                        <BarChart data={voterCategoryData} />
+                    ) : (
+                        <EmptyChart
+                            text="No Voter Data Available"
+                            subtext="Add voter records to generate category distribution analytics."
+                            icon={BarChart3}
+                        />
+                    )}
                 </ChartPanel>
 
                 <ChartPanel title="Turnout by Region">
-                    <BarChart data={turnoutByRegionData} />
+                    {hasTurnoutData ? (
+                        <BarChart data={turnoutByRegionData} />
+                    ) : (
+                        <EmptyChart
+                            text="No Turnout Data Available"
+                            subtext="Add booth turnout records to generate regional turnout analytics."
+                            icon={BarChart3}
+                        />
+                    )}
                 </ChartPanel>
             </div>
         </section>
     );
-}
+};

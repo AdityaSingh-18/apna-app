@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion';
-import { staggerAnimation, fadeUpAnimation } from '../lib/animation'
+import {
+    staggerAnimation,
+    fadeUpAnimation,
+} from '@/lib/animation';
 
 import { PageHeader } from '@/components/ui/PageHeader';
 import { KpiCard } from '@/components/ui/KpiCard';
@@ -8,9 +11,27 @@ import { BoothMonitoring } from '@/components/dashboard/BoothMonitoring';
 import { IssuesAndStrategies } from '@/components/dashboard/IssuesAndStrategies';
 import { SentimentOverview } from '@/components/dashboard/SentimentOverview';
 
-import { dashboardKpiData } from '@/data/dashboardData';
+import { useDashboard } from '@/hooks/useDashboard';
 
 export const Dashboard = () => {
+    const {
+        kpis,
+        loading,
+
+        voterCategoryData,
+        turnoutByRegionData,
+
+        issues,
+        strategies,
+
+        criticalBoothsData,
+        boothStatusData,
+        boothPerformanceData,
+
+        sentimentData,
+        trendingTopicsData,
+    } = useDashboard();
+
     return (
         <motion.div
             variants={staggerAnimation}
@@ -19,29 +40,46 @@ export const Dashboard = () => {
             className="space-y-12"
         >
             <motion.div variants={fadeUpAnimation}>
-                <PageHeader 
+                <PageHeader
                     eyebrow="Admin Command Center"
                     title="Dashboard Overview"
                     description="Monitor voters, booths, public sentiment, campaign activity and urgent field updates from one place."
                 />
-                <KpiCard KpiData={dashboardKpiData}/>
+
+                <KpiCard
+                    kpiData={kpis}
+                    loading={loading}
+                />
             </motion.div>
 
             <motion.div variants={fadeUpAnimation}>
-                <VoterAnalytics />
+                <VoterAnalytics
+                    voterCategoryData={voterCategoryData}
+                    turnoutByRegionData={turnoutByRegionData}
+                />
             </motion.div>
 
             <motion.div variants={fadeUpAnimation}>
-                <IssuesAndStrategies />
+                <IssuesAndStrategies 
+                    issues={issues}
+                    strategies={strategies}
+                />
             </motion.div>
 
             <motion.div variants={fadeUpAnimation}>
-                <BoothMonitoring />
+                <BoothMonitoring 
+                    criticalBoothsData={criticalBoothsData}
+                    boothStatusData={boothStatusData}
+                    boothPerformanceData={boothPerformanceData}
+                />
             </motion.div>
 
             <motion.div variants={fadeUpAnimation}>
-                <SentimentOverview />
+                <SentimentOverview 
+                    sentimentData={sentimentData}
+                    trendingTopicsData={trendingTopicsData}
+                />
             </motion.div>
         </motion.div>
     );
-}
+};

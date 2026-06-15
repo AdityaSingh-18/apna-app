@@ -1,16 +1,22 @@
 import { useNavigate } from 'react-router-dom';
+import { AlertTriangle } from 'lucide-react';
 
 import { SectionHeader } from '../ui/SectionHeader';
 import { NavigateButton } from '../ui/NavigateButton';
 import { Panel } from '../ui/Panel';
 import { MetricProgressList } from './MetricProgressList';
+import type { MetricItem } from '@/types/dashboard';
+import { EmptyState } from '../ui/EmptyState';
 
-import {
-    issueSeverityData,
-    strategyProgressData,
-} from '@/data/dashboardData';
+type Props = {
+    issues: MetricItem[];
+    strategies: MetricItem[];
+};
 
-export const IssuesAndStrategies = () => {
+export const IssuesAndStrategies = ({
+    issues,
+    strategies,
+}: Props) => {
     const navigate = useNavigate();
 
     return (
@@ -20,7 +26,10 @@ export const IssuesAndStrategies = () => {
                 description="Compare top public issues with campaign strategy progress and see what needs stronger action."
                 border="border-amber-500"
                 action={
-                    <NavigateButton navigateTo={() => navigate("/war-room")} text="Open War Room" />
+                    <NavigateButton
+                        navigateTo={() => navigate('/war-room')}
+                        text="Open War Room"
+                    />
                 }
             />
 
@@ -29,16 +38,32 @@ export const IssuesAndStrategies = () => {
                     title="Major Issues"
                     description="Issue severity from active field and sentiment data."
                 >
-                    <MetricProgressList data={issueSeverityData} />
+                    {issues.length > 0 ? (
+                        <MetricProgressList data={issues} />
+                    ) : (
+                        <EmptyState
+                            text="No Issues Available"
+                            subtext="Add issues to view severity rankings."
+                            icon={AlertTriangle}
+                        />
+                    )}
                 </Panel>
 
                 <Panel
                     title="Key Strategies"
                     description="Progress score for current campaign strategy focus."
                 >
-                    <MetricProgressList data={strategyProgressData} />
+                    {strategies.length > 0 ? (
+                        <MetricProgressList data={strategies} />
+                    ) : (
+                        <EmptyState
+                            text="No Strategies Available"
+                            subtext="Add strategies to view progress rankings."
+                            icon={AlertTriangle}
+                        />
+                    )}
                 </Panel>
             </div>
         </section>
     );
-}
+};

@@ -11,19 +11,23 @@ type KpiCardItem = {
 };
 
 type KpiCardProps = {
-    KpiData: KpiCardItem[];
+    kpiData: KpiCardItem[];
+    loading?: boolean;
 };
 
 export const KpiCard = ({
-    KpiData,
+    kpiData,
+    loading = false,
 }: KpiCardProps) => {
     return (
         <section className="mb-6">
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                {KpiData.map(kpi => {
+                {kpiData.map(kpi => {
                     const Icon = kpi.icon;
+
                     return (
                         <motion.div
+                            key={kpi.title}
                             whileHover={{
                                 y: -4,
                                 scale: 1.02,
@@ -32,7 +36,6 @@ export const KpiCard = ({
                                 duration: 0.2,
                                 ease: 'easeOut',
                             }}
-                            key={kpi.title}
                             className={`bg-white rounded-xl border-l-4 ${kpi.borderColor} shadow-lg shadow-slate-300 p-4 transition-colors`}
                         >
                             <div className="flex items-start justify-between gap-3">
@@ -41,9 +44,15 @@ export const KpiCard = ({
                                         {kpi.title}
                                     </p>
 
-                                    <h3 className={`mt-2 text-3xl font-semibold ${kpi.textColor}`}>
-                                        {kpi.value}
-                                    </h3>
+                                    {loading ? (
+                                        <div className="mt-2 h-9 w-20 animate-pulse rounded-md bg-slate-200" />
+                                    ) : (
+                                        <h3
+                                            className={`mt-2 text-3xl font-semibold ${kpi.textColor}`}
+                                        >
+                                            {kpi.value}
+                                        </h3>
+                                    )}
                                 </div>
 
                                 <div className="rounded-lg bg-slate-100 p-2">
@@ -59,9 +68,9 @@ export const KpiCard = ({
                                 {kpi.subtext}
                             </p>
                         </motion.div>
-                    )
+                    );
                 })}
             </div>
         </section>
     );
-}
+};

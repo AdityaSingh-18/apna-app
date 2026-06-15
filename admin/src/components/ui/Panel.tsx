@@ -14,7 +14,7 @@ export const Panel = ({
     children,
 }: PanelProps) => {
     return (
-        <div className="min-w-0 bg-white p-6 rounded-2xl border border-slate-200 shadow-lg shadow-slate-200">
+        <div className="min-w-0 bg-white p-4 py-6 sm:px-6 rounded-2xl border border-slate-200 shadow-lg shadow-slate-200">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end">
                 {title ? (
                     <div className="mb-4">

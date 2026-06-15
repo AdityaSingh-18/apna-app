@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import {
     AlertTriangle,
-    Clock3,
+    BarChart3,
     MapPin,
     Minus,
     TrendingDown,
@@ -14,28 +14,27 @@ import { ChartPanel } from '../ui/ChartPanel';
 import { Panel } from '../ui/Panel';
 import { BarChart } from '../charts/BarChart';
 import { Badge } from '../ui/Badge';
+import { EmptyChart } from '../ui/EmptyChart';
 
-import {
-    boothPerformanceData,
-    boothStatusData,
+import type { ChartData } from '@/types';
+import { EmptyState } from '../ui/EmptyState';
+
+type BoothMonitoringProps = {
+    criticalBoothsData: any[];
+    boothStatusData: ChartData[];
+    boothPerformanceData: ChartData[];
+};
+
+export const BoothMonitoring = ({
     criticalBoothsData,
-} from '@/data/dashboardData';
-
-export const BoothMonitoring = () => {
+    boothStatusData,
+    boothPerformanceData,
+}: BoothMonitoringProps) => {
     const navigate = useNavigate();
 
-    const criticalCount = criticalBoothsData.filter(
-        item => item.status === 'Critical',
-    ).length;
-
-    const pendingCount = criticalBoothsData.filter(
-        item => item.status === 'Pending',
-    ).length;
-
-    const averageTurnout = Math.round(
-        criticalBoothsData.reduce((total, item) => total + item.turnout, 0) /
-            criticalBoothsData.length,
-    );
+    const hasStatusData = boothStatusData.some(item => item.value > 0);
+    const hasPerformanceData = boothPerformanceData.some(item => item.value > 0);
+    const hasBooths = criticalBoothsData.length > 0;
 
     return (
         <section>
@@ -44,17 +43,36 @@ export const BoothMonitoring = () => {
                 description="Track booth health, performance levels and locations that need urgent field follow-up."
                 border="border-emerald-500"
                 action={
-                    <NavigateButton navigateTo={() => navigate("/booths")} text="View Booths" />
+                    <NavigateButton
+                        navigateTo={() => navigate("/booths")}
+                        text="View Booths"
+                    />
                 }
             />
 
             <div className="grid gap-6 xl:grid-cols-2 mb-8">
                 <ChartPanel title="Booth Status">
-                    <BarChart data={boothStatusData} />
+                    {hasStatusData ? (
+                        <BarChart data={boothStatusData} />
+                    ) : (
+                        <EmptyChart
+                            text="No Booth Status Data"
+                            subtext="Booth status distribution will appear once data is available."
+                            icon={BarChart3}
+                        />
+                    )}
                 </ChartPanel>
 
                 <ChartPanel title="Booth Performance">
-                    <BarChart data={boothPerformanceData} />
+                    {hasPerformanceData ? (
+                        <BarChart data={boothPerformanceData} />
+                    ) : (
+                        <EmptyChart
+                            text="No Performance Data"
+                            subtext="Performance analytics will appear once turnout data is recorded."
+                            icon={BarChart3}
+                        />
+                    )}
                 </ChartPanel>
             </div>
 
@@ -70,168 +88,126 @@ export const BoothMonitoring = () => {
                 }
             >
                 <div className="space-y-5">
-                    <div className="grid gap-3 sm:grid-cols-3">
-                        <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3">
-                            <p className="text-xs font-black uppercase tracking-wider text-red-600">
-                                Critical Booths
-                            </p>
+                    {!hasBooths ? (
+                        <EmptyState
+                            text="No Critical Booths Found"
+                            subtext="Booth risk data will appear once monitoring starts."
+                            icon={AlertTriangle}
+                        />
+                    ) : (
+                        <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-md shadow-slate-300">
+                            <div className="overflow-x-auto">
 
-                            <p className="mt-1 text-2xl font-black text-red-600">
-                                {criticalCount}
-                            </p>
-                        </div>
+                                <table className="w-full min-w-[780px] table-fixed text-center">
+                                    <colgroup>
+                                        <col className="w-[20%]" />
+                                        <col className="w-[40%]" />
+                                        <col className="w-[24%]" />
+                                        <col className="w-[16%]" />
+                                    </colgroup>
 
-                        <div className="rounded-xl border border-amber-100 bg-amber-50 px-4 py-3">
-                            <p className="text-xs font-black uppercase tracking-wider text-amber-600">
-                                Status Pending
-                            </p>
+                                    <thead className="bg-[#f8f7f5] text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
+                                        <tr>
+                                            <th className="px-5 py-4">Booth</th>
+                                            <th className="px-5 py-4">Location</th>
+                                            <th className="px-5 py-4">Turnout</th>
+                                            <th className="px-5 py-4">Status</th>
+                                        </tr>
+                                    </thead>
 
-                            <p className="mt-1 text-2xl font-black text-amber-600">
-                                {pendingCount}
-                            </p>
-                        </div>
+                                    <tbody className="divide-y divide-slate-100 text-sm">
+                                        {criticalBoothsData.map(item => {
+                                            const isCritical = item.status === 'Critical';
 
-                        <div className="rounded-xl border border-slate-200 bg-green-50 px-4 py-3">
-                            <p className="text-xs font-black uppercase tracking-wider text-green-600">
-                                Avg Turnout
-                            </p>
+                                            const isTurnoutUp = item.change > 0;
+                                            const isTurnoutDown = item.change < 0;
 
-                            <p className="mt-1 text-2xl font-black text-green-600">
-                                {averageTurnout}%
-                            </p>
-                        </div>
-                    </div>
+                                            const TrendIcon = isTurnoutUp
+                                                ? TrendingUp
+                                                : isTurnoutDown
+                                                    ? TrendingDown
+                                                    : Minus;
 
-                    <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-md shadow-slate-300">
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[780px] table-fixed text-center">
-                                <colgroup>
-                                    <col className="w-[20%]" />
-                                    <col className="w-[40%]" />
-                                    <col className="w-[24%]" />
-                                    <col className="w-[16%]" />
-                                </colgroup>
+                                            const turnoutTone = isTurnoutUp
+                                                ? 'text-green-600'
+                                                : isTurnoutDown
+                                                    ? 'text-red-600'
+                                                    : 'text-amber-600';
 
-                                <thead className="bg-[#f8f7f5] text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
-                                    <tr>
-                                        <th className="px-5 py-4">Booth</th>
-                                        <th className="px-5 py-4">Location</th>
-                                        <th className="px-5 py-4">Turnout</th>
-                                        <th className="px-5 py-4">Status</th>
-                                    </tr>
-                                </thead>
+                                            const turnoutLabel = isTurnoutUp
+                                                ? `+${item.change}%`
+                                                : `${item.change}%`;
 
-                                <tbody className="divide-y divide-slate-100 text-sm">
-                                    {criticalBoothsData.map(item => {
-                                        const isCritical = item.status === 'Critical';
-                                        const StatusIcon = isCritical ? AlertTriangle : Clock3;
-
-                                        const isTurnoutUp = item.change > 0;
-                                        const isTurnoutDown = item.change < 0;
-                                        const TrendIcon = isTurnoutUp
-                                            ? TrendingUp
-                                            : isTurnoutDown
-                                            ? TrendingDown
-                                            : Minus;
-
-                                        const turnoutTone = isTurnoutUp
-                                            ? 'text-green-600'
-                                            : isTurnoutDown
-                                            ? 'text-red-600'
-                                            : 'text-amber-600';
-
-                                        const turnoutLabel = isTurnoutUp
-                                            ? `+${item.change}%`
-                                            : `${item.change}%`;
-
-                                        return (
-                                            <tr
-                                                key={item.booth}
-                                                className="group transition-colors hover:bg-slate-50"
-                                            >
-                                                <td className="px-5 py-5">
-                                                    <div className="flex items-center gap-3">
-                                                        <div
-                                                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl
-                                                                ${isCritical
+                                            return (
+                                                <tr
+                                                    key={item.booth}
+                                                    className="group transition-colors hover:bg-slate-50"
+                                                >
+                                                    <td className="px-5 py-5">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                                                                isCritical
                                                                     ? 'bg-red-100 text-red-600'
                                                                     : 'bg-amber-100 text-amber-600'
-                                                                }
-                                                            `}
-                                                        >
-                                                            <StatusIcon
-                                                                size={18}
-                                                                strokeWidth={2.5}
-                                                            />
-                                                        </div>
+                                                            }`}>
+                                                                <AlertTriangle size={18} strokeWidth={2.5} />
+                                                            </div>
 
-                                                        <div>
                                                             <p className="font-bold text-slate-900">
                                                                 Booth {item.booth}
                                                             </p>
                                                         </div>
-                                                    </div>
-                                                </td>
+                                                    </td>
 
-                                                <td className="px-5 py-5">
-                                                    <div className="flex min-w-0 items-start gap-2">
-                                                        <MapPin
-                                                            size={16}
-                                                            strokeWidth={2.4}
-                                                            className="mt-0.5 shrink-0 text-slate-400"
-                                                        />
+                                                    <td className="px-5 py-5">
+                                                        <div className="flex items-start gap-2">
+                                                            <MapPin size={16} className="mt-0.5 text-slate-400" />
+                                                            <p className="truncate font-semibold text-slate-600">
+                                                                {item.location}
+                                                            </p>
+                                                        </div>
+                                                    </td>
 
-                                                        <p className="truncate font-semibold text-slate-600">
-                                                            {item.location}
-                                                        </p>
-                                                    </div>
-                                                </td>
+                                                    <td className="px-5 py-5">
+                                                        <div className="flex items-center gap-3">
 
-                                                <td className="px-5 py-5">
-                                                    <div className="flex items-center gap-3">
-                                                        <div
-                                                            className={`flex h-9 w-9 items-center justify-center rounded-xl
-                                                                ${isTurnoutUp
+                                                            <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                                                                isTurnoutUp
                                                                     ? 'bg-emerald-100 text-emerald-600'
                                                                     : isTurnoutDown
-                                                                    ? 'bg-red-100 text-red-600'
-                                                                    : 'bg-amber-100 text-amber-600'
-                                                                }
-                                                            `}
-                                                        >
-                                                            <TrendIcon
-                                                                size={17}
-                                                                strokeWidth={2.5}
-                                                            />
-                                                        </div>
+                                                                        ? 'bg-red-100 text-red-600'
+                                                                        : 'bg-amber-100 text-amber-600'
+                                                            }`}>
+                                                                <TrendIcon size={17} strokeWidth={2.5} />
+                                                            </div>
 
-                                                        <div>
-                                                            <p className="font-bold text-slate-900">
-                                                                {item.turnout}%
-                                                            </p>
-
-                                                            <div className={`mt-1 font-semibold ${turnoutTone}`}>
-                                                                {`${turnoutLabel} last week`}
+                                                            <div>
+                                                                <p className="font-bold text-slate-900">
+                                                                    {item.turnout}%
+                                                                </p>
+                                                                <p className={`mt-1 font-semibold ${turnoutTone}`}>
+                                                                    {turnoutLabel} last week
+                                                                </p>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </td>
+                                                    </td>
 
-                                                <td className="px-5 py-5">
-                                                    <Badge
-                                                        label={item.status}
-                                                        tone={isCritical ? 'red' : 'amber'}
-                                                    />
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
+                                                    <td className="px-5 py-5">
+                                                        <Badge
+                                                            label={item.status}
+                                                            tone={isCritical ? 'red' : 'amber'}
+                                                        />
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </div>
             </Panel>
         </section>
     );
-}
+};

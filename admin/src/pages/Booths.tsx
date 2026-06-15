@@ -127,7 +127,7 @@ export function Booths() {
                         description="Booth records, turnout, performance and status tracking."
                     />
 
-                    <KpiCard KpiData={BoothKpiData} />
+                    <KpiCard kpiData={BoothKpiData} />
                 </motion.div>
 
                 <motion.section variants={fadeUpAnimation}>

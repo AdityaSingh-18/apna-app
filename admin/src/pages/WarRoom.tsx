@@ -93,7 +93,7 @@ export function WarRoom() {
                     title="War Room"
                     description="Review major issues, organize campaign priorities, and monitor strategy progress."
                 />
-                <KpiCard KpiData={WarRoomKpiData}/>
+                <KpiCard kpiData={WarRoomKpiData}/>
             </motion.div>
 
             <motion.section variants={fadeUpAnimation}>

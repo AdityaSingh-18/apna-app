@@ -14,7 +14,7 @@ export const EmptyChart = ({
     return (
         <div className="min-h-80 flex flex-col items-center justify-center px-7 text-center">
             <div className="flex items-center justify-center rounded-2xl bg-slate-50 text-amber-500 p-4">
-                <Icon className="h-15 w-15" strokeWidth={2.5} />
+                <Icon className="h-12 w-12" strokeWidth={2.5} />
             </div>
             <p className="mt-6 text-lg font-bold text-white">
                 {text}
