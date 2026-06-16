@@ -2,7 +2,7 @@ import { pool } from "../db/pool.js";
 
 export const getTotalVoters = async () => {
     const result = await pool.query(`
-        SELECT COUNT(*) AS result
+        SELECT COUNT(*) as result
         FROM voters
     `);
 
@@ -11,16 +11,16 @@ export const getTotalVoters = async () => {
 
 export const getTotalBooths = async () => {
     const result = await pool.query(`
-        SELECT COUNT(*) AS result
+        SELECT COUNT(*) as result
         FROM booths
     `);
 
     return Number(result.rows[0]?.result ?? 0);
 };
 
-export const getCriticalBooths = async () => {
+export const getCriticalBoothsCount = async () => {
     const result = await pool.query(`
-        SELECT COUNT(*) AS result
+        SELECT COUNT(*) as result
         FROM booths
         WHERE status = 'Critical'
     `);
@@ -34,25 +34,25 @@ export const getPublicMood = async () => {
             ROUND(
                 AVG(
                     (
-                        positive_percentage +
-                        neutral_percentage +
-                        negative_percentage
+                        positive +
+                        neutral +
+                        negative
                     ) / 3.0
                 )
             ),
             0
-        ) AS result
+        ) as result
         FROM sentiment_overview
     `);
 
     return Number(result.rows[0]?.result ?? 0);
 };
 
-export const getVoterCategoryDistribution = async () => {
+export const getVotersCategoryDistribution = async () => {
     const result = await pool.query(`
         SELECT
-            category AS label,
-            COUNT(*)::INTEGER AS value
+            category as label,
+            COUNT(*)::INTEGER as value
         FROM voters
         GROUP BY category
     `);
@@ -63,10 +63,10 @@ export const getVoterCategoryDistribution = async () => {
 export const getTurnoutByRegion = async () => {
     const result = await pool.query(`
         SELECT
-            location AS label,
-            ROUND(AVG(turnout))::INTEGER AS value
+            region as label,
+            ROUND(AVG(turnout))::INTEGER as value
         FROM booths
-        GROUP BY location
+        GROUP BY region
     `);
 
     return result.rows;
@@ -76,9 +76,9 @@ export const getTopIssues = async () => {
     const result = await pool.query(`
         SELECT
             title,
-            severity
-        FROM issues
-        ORDER BY severity DESC
+            percentage
+        FROM major_issues
+        ORDER BY percentage DESC
         LIMIT 5
     `);
 
@@ -90,25 +90,9 @@ export const getTopStrategies = async () => {
         SELECT
             title,
             progress
-        FROM strategies
+        FROM key_strategies
         ORDER BY progress DESC
         LIMIT 5
-    `);
-
-    return result.rows;
-};
-
-export const getCriticalBoothList = async () => {
-    const result = await pool.query(`
-        SELECT
-            booth,
-            location,
-            turnout,
-            change,
-            status
-        FROM booths
-        WHERE status IN ('Critical', 'Pending')
-        ORDER BY turnout ASC
     `);
 
     return result.rows;
@@ -117,8 +101,8 @@ export const getCriticalBoothList = async () => {
 export const getBoothStatusData = async () => {
     const result = await pool.query(`
         SELECT
-            status AS label,
-            COUNT(*) AS value
+            status as label,
+            COUNT(*)::INTEGER as value
         FROM booths
         GROUP BY status
     `);
@@ -129,27 +113,51 @@ export const getBoothStatusData = async () => {
 export const getBoothPerformanceData = async () => {
     const result = await pool.query(`
         SELECT
-            location AS label,
-            ROUND(AVG(turnout)) AS value
+            region as label,
+            ROUND(AVG(turnout))::INTEGER as value
         FROM booths
-        GROUP BY location
-        ORDER BY value DESC
-        LIMIT 10
+        GROUP BY region
+        ORDER BY ROUND(AVG(turnout)) DESC
+    `);
+    
+    return result.rows;
+};
+    
+export const getCriticalBoothsData = async () => {
+    const result = await pool.query(`
+        SELECT
+            booth_number AS booth,
+            location,
+            turnout,
+            status,
+            weekly_change AS change
+        FROM booths
+        WHERE status IN ('Critical', 'Pending')
+        ORDER BY turnout ASC
     `);
 
     return result.rows;
 };
-
+    
 export const getSentimentBreakdown = async () => {
     const result = await pool.query(`
         SELECT
-            type AS label,
-            COUNT(*)::INTEGER AS value
-        FROM sentiments
-        GROUP BY type
+            positive,
+            neutral,
+            negative
+        FROM sentiment_overview
+        ORDER BY
+            positive DESC,
+            neutral DESC,
+            negative DESC
+        LIMIT 1
     `);
 
-    return result.rows;
+    return result.rows[0] ?? {
+        positive: 0,
+        neutral: 0,
+        negative: 0,
+    };
 };
 
 export const getTrendingTopics = async () => {
@@ -157,9 +165,9 @@ export const getTrendingTopics = async () => {
         SELECT
             title,
             type,
-            value
+            percentage
         FROM sentiment_topics
-        ORDER BY value DESC
+        ORDER BY percentage DESC
         LIMIT 5
     `);
 

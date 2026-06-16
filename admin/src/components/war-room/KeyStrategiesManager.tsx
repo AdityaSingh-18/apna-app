@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Plus, Target } from 'lucide-react';
 
 import { SectionHeader } from '../ui/SectionHeader';
@@ -11,7 +11,7 @@ import { DeleteModal } from '../ui/DeleteModal';
 import { WarRoomFormModal } from './WarRoomFormModal';
 import { EmptyState } from '../ui/EmptyState';
 
-import { keyStrategies, userProfile } from '@/data/warRoomData';
+import { userProfile } from '@/data/warRoomData';
 
 import type {
     KeyStrategy,
@@ -19,70 +19,49 @@ import type {
 } from '@/types/warRoom';
 import type { DeleteModalState } from '@/types';
 
-type StrategyStats = {
-    activeStrategies: number;
-    averageStrategyProgress: number;
-};
-
 type KeyStrategiesManagerProps = {
-    onStrategyStatsChange?: (stats: StrategyStats) => void;
+    strategies: KeyStrategy[];
+    loading: boolean;
+
+    onCreateStrategy: (item: KeyStrategy) => Promise<void>;
+    onUpdateStrategy: (id: number, item: KeyStrategy) => Promise<void>;
+    onDeleteStrategy: (id: number) => Promise<void>;
 };
 
 export const KeyStrategiesManager = ({
-    onStrategyStatsChange,
+    strategies,
+    loading,
+    onCreateStrategy,
+    onDeleteStrategy,
+    onUpdateStrategy,
 }: KeyStrategiesManagerProps) => {
-    const [strategies, setStrategies] = useState<KeyStrategy[]>(keyStrategies);
     const [formModal, setFormModal] = useState<WarRoomFormModalState>(null);
     const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
 
-    useEffect(() => {
-        const activeStrategies = strategies.filter(
-            strategy => strategy.status === 'Active'
-        ).length;
-
-        const averageStrategyProgress = strategies.length
-            ? Math.round(
-                  strategies.reduce(
-                      (total, strategy) => total + strategy.progress,
-                      0
-                  ) / strategies.length
-              )
-            : 0;
-
-        onStrategyStatsChange?.({
-            activeStrategies,
-            averageStrategyProgress,
-        });
-    }, [strategies, onStrategyStatsChange]);
-
-    function handleSaveStrategy(item: KeyStrategy) {
-        if (formModal?.type === 'strategy' && formModal.mode === 'edit') {
-            setStrategies(current =>
-                current.map(strategy =>
-                    strategy.id === item.id ? item : strategy
-                )
-            );
-        } else {
-            setStrategies(current => [
-                ...current,
-                {
-                    ...item,
-                    id: Date.now(),
-                },
-            ]);
+    async function handleSaveStrategy(item: KeyStrategy) {
+        try {
+            if (item.id) {
+                await onUpdateStrategy(item.id, item);
+            } else {
+                await onCreateStrategy(item);
+            }
+        } catch (err) {
+            console.error('Save strategy failed', err);
         }
 
         setFormModal(null);
     }
 
-    function handleDeleteStrategy() {
+    async function handleDeleteStrategy() {
         if (!deleteModal) {
             return;
         }
 
-        setStrategies(current =>
-            current.filter(strategy => strategy.id !== deleteModal.id)
-        );
+        try {
+            await onDeleteStrategy(deleteModal.id);
+        } catch (err) {
+            console.error('Delete strategy failed', err);
+        }
 
         setDeleteModal(null);
     }
@@ -109,7 +88,9 @@ export const KeyStrategiesManager = ({
             />
 
             <Panel>
-                {strategies.length > 0 ?  
+                {loading ? (
+                    <p className="text-slate-500 p-6">Loading issues...</p>
+                ) : strategies.length > 0 ?  
                     <div className="min-h-[25rem] max-h-[40rem] overflow-y-auto">
                         <div className="grid content-start items-start gap-6 lg:grid-cols-2">
                             {strategies.map(strategy => (

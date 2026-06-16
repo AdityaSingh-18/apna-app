@@ -19,5 +19,5 @@ export type CriticalBoothItem = {
 export type SentimentTopicItem = {
     title: string;
     type: 'Positive' | 'Neutral' | 'Negative';
-    value: string;
+    percentage: string;
 };

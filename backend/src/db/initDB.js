@@ -51,13 +51,11 @@ export const initDB = async () => {
             id SERIAL PRIMARY KEY,
 
             name VARCHAR(255) NOT NULL,
-
-            age INTEGER,
+            age INTEGER NOT NULL,
             gender VARCHAR(20),
 
-            category VARCHAR(50),
-
-            location VARCHAR(255),
+            category VARCHAR(20),
+            location TEXT NOT NULL,
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()
@@ -69,18 +67,19 @@ export const initDB = async () => {
         CREATE TABLE IF NOT EXISTS booths (
             id SERIAL PRIMARY KEY,
 
-            booth_name VARCHAR(255) NOT NULL,
+            booth_number VARCHAR(255) NOT NULL,
+            location TEXT NOT NULL,
+            region VARCHAR(20),
 
-            location TEXT,
+            total_voters INTEGER DEFAULT 0,
+            voted_count INTEGER DEFAULT 0,
 
             turnout INTEGER DEFAULT 0
                 CHECK (turnout >= 0 AND turnout <= 100),
+            weekly_change INTEGER DEFAULT 0,
 
             status VARCHAR(50),
-
             performance VARCHAR(50),
-
-            booth_image TEXT,
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()
@@ -92,18 +91,15 @@ export const initDB = async () => {
         CREATE TABLE IF NOT EXISTS sentiment_overview (
             id SERIAL PRIMARY KEY,
 
-            overall_mood INTEGER DEFAULT 0
-                CHECK (overall_mood >= 0 AND overall_mood <= 100),
+            positive INTEGER DEFAULT 0
+                CHECK (positive >= 0 AND positive <= 100),
+            neutral INTEGER DEFAULT 0
+                CHECK (neutral >= 0 AND neutral <= 100),
+            negative INTEGER DEFAULT 0
+                CHECK (negative >= 0 AND negative <= 100),
 
-            positive_percentage INTEGER DEFAULT 0
-                CHECK (positive_percentage >= 0 AND positive_percentage <= 100),
-
-            neutral_percentage INTEGER DEFAULT 0
-                CHECK (neutral_percentage >= 0 AND neutral_percentage <= 100),
-
-            negative_percentage INTEGER DEFAULT 0
-                CHECK (negative_percentage >= 0 AND negative_percentage <= 100),
-
+            overall INTEGER DEFAULT 0
+                CHECK (overall >= 0 AND overall <= 100),
             weekly_change INTEGER DEFAULT 0,
 
             updated_at TIMESTAMP DEFAULT NOW()
@@ -115,16 +111,13 @@ export const initDB = async () => {
         CREATE TABLE IF NOT EXISTS sentiment_topics (
             id SERIAL PRIMARY KEY,
 
-            title VARCHAR(255) NOT NULL,
-
+            title TEXT NOT NULL,
             description TEXT,
-
-            sentiment_type VARCHAR(50),
+            type VARCHAR(20),
 
             percentage INTEGER DEFAULT 0
                 CHECK (percentage >= 0 AND percentage <= 100),
-
-            status VARCHAR(50),
+            status VARCHAR(20),
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()
@@ -133,13 +126,16 @@ export const initDB = async () => {
 
     // ISSUES
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS issues (
+        CREATE TABLE IF NOT EXISTS major_issues (
             id SERIAL PRIMARY KEY,
 
-            title VARCHAR(255) NOT NULL,
+            title TEXT NOT NULL,
+            description TEXT NOT NULL,
+            mentions INTEGER DEFAULT 0 NOT NULL,
 
-            severity INTEGER DEFAULT 0
-                CHECK (severity >= 0 AND severity <= 100),
+            percentage INTEGER DEFAULT 0 NOT NULL
+                CHECK (percentage >= 0 AND percentage <= 100),
+            status VARCHAR(20),
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()
@@ -148,13 +144,17 @@ export const initDB = async () => {
 
     // STRATEGIES
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS strategies (
+        CREATE TABLE IF NOT EXISTS key_strategies (
             id SERIAL PRIMARY KEY,
 
-            title VARCHAR(255) NOT NULL,
+            title TEXT NOT NULL,
+            description TEXT NOT NULL,
 
             progress INTEGER DEFAULT 0
                 CHECK (progress >= 0 AND progress <= 100),
+            
+            priority VARCHAR(20),
+            status VARCHAR(20),
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()
@@ -188,22 +188,22 @@ export const initDB = async () => {
     `);
 
     await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_issues_user_id
+        ON major_issues(id);
+    `);
+    
+    await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_strategies_user_id
+        ON key_strategies(id);
+    `);
+
+    await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_booths_user_id
         ON booths(id);
     `);
-
+        
     await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_sentiment_topics_user_id
         ON sentiment_topics(id);
-    `);
-
-    await pool.query(`
-        CREATE INDEX IF NOT EXISTS idx_issues_user_id
-        ON issues(id);
-    `);
-
-    await pool.query(`
-        CREATE INDEX IF NOT EXISTS idx_strategies_user_id
-        ON strategies(id);
     `);
 };

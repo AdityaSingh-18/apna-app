@@ -212,7 +212,7 @@ export const Sentiments = () => {
                         description="Mood score, sentiment breakdown, and trending public topics."
                     />
 
-                    <KpiCard KpiData={SentimentKpiData} />
+                    <KpiCard kpiData={SentimentKpiData} />
                 </motion.div>
 
                 <motion.section variants={fadeUpAnimation}>

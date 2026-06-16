@@ -1,84 +1,26 @@
-import { useState } from 'react';
-
 import { motion } from 'framer-motion';
 import { fadeUpAnimation, staggerAnimation } from '@/lib/animation';
-
-import { 
-    AlertTriangle, 
-    Target, 
-    TrendingUp, 
-    Vote 
-} from 'lucide-react';
 
 import { PageHeader } from '@/components/ui/PageHeader';
 import { KpiCard } from '@/components/ui/KpiCard';
 import { KeyStrategiesManager } from '@/components/war-room/KeyStrategiesManager';
 import { MajorIssuesManager } from '@/components/war-room/MajorIssuesManager';
 
-import {
-    keyStrategies,
-    majorIssues,
-    voteRegions,
-} from '@/data/warRoomData';
+import { useWarRoom } from '@/hooks/useWarRoom';
 
-export function WarRoom() {
-    const [highestIssue, setHighestIssue] = useState(
-        Math.max(...majorIssues.map(issue => issue.percentage))
-    );
-
-    const [strategyStats, setStrategyStats] = useState({
-        activeStrategies: keyStrategies.filter(
-            strategy => strategy.status === 'Active'
-        ).length,
-        averageStrategyProgress: Math.round(
-            keyStrategies.reduce(
-                (total, strategy) => total + strategy.progress,
-                0
-            ) / keyStrategies.length
-        ),
-    });
-
-    const averageVoteShare = Math.round(
-        voteRegions.reduce(
-            (total, region) => total + region.candidatePercentage,
-            0
-        ) / voteRegions.length
-    );
-
-    const WarRoomKpiData = [
-        {
-            title: 'Top Issue',
-            value: `${highestIssue}%`,
-            subtext: 'Highest issue score',
-            icon: AlertTriangle,
-            textColor: 'text-red-600',
-            borderColor: 'border-red-500',
-        },
-        {
-            title: 'Strategies',
-            value: String(strategyStats.activeStrategies),
-            subtext: 'Active strategies',
-            icon: Target,
-            textColor: 'text-emerald-600',
-            borderColor: 'border-emerald-500',
-        },
-        {
-            title: 'Progress',
-            value: `${strategyStats.averageStrategyProgress}%`,
-            subtext: 'Avg. strategy progress',
-            icon: TrendingUp,
-            textColor: 'text-amber-600',
-            borderColor: 'border-amber-500',
-        },
-        {
-            title: 'Vote Share',
-            value: `${averageVoteShare}%`,
-            subtext: 'Avg. regional support',
-            icon: Vote,
-            textColor: 'text-indigo-600',
-            borderColor: 'border-indigo-500',
-        },
-    ];
+export const WarRoom = () => {
+    const {
+        loading,
+        kpis,
+        issues,
+        createIssue,
+        updateIssue,
+        deleteIssue,
+        strategies,
+        createStrategy,
+        updateStrategy,
+        deleteStrategy,
+    } = useWarRoom();
 
     return (
         <motion.div
@@ -93,16 +35,29 @@ export function WarRoom() {
                     title="War Room"
                     description="Review major issues, organize campaign priorities, and monitor strategy progress."
                 />
-                <KpiCard kpiData={WarRoomKpiData}/>
+
+                <KpiCard kpiData={kpis} loading={loading} />
             </motion.div>
 
             <motion.section variants={fadeUpAnimation}>
-                <MajorIssuesManager onHighestIssueChange={setHighestIssue} />
+                <MajorIssuesManager
+                    issues={issues}
+                    loading={loading}
+                    onCreateIssue={createIssue}
+                    onUpdateIssue={updateIssue}
+                    onDeleteIssue={deleteIssue}
+                />
             </motion.section>
 
             <motion.section variants={fadeUpAnimation}>
-                <KeyStrategiesManager onStrategyStatsChange={setStrategyStats} />
+                <KeyStrategiesManager
+                    strategies={strategies}
+                    loading={loading}
+                    onCreateStrategy={createStrategy}
+                    onUpdateStrategy={updateStrategy}
+                    onDeleteStrategy={deleteStrategy}
+                />
             </motion.section>
         </motion.div>
     );
-}
+};

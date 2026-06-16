@@ -18,7 +18,7 @@ export const Dashboard = () => {
         kpis,
         loading,
 
-        voterCategoryData,
+        votersCategoryData,
         turnoutByRegionData,
 
         issues,
@@ -54,7 +54,7 @@ export const Dashboard = () => {
 
             <motion.div variants={fadeUpAnimation}>
                 <VoterAnalytics
-                    voterCategoryData={voterCategoryData}
+                    votersCategoryData={votersCategoryData}
                     turnoutByRegionData={turnoutByRegionData}
                 />
             </motion.div>

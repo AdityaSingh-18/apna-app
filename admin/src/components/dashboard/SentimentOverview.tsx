@@ -1,18 +1,18 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
-import { SectionHeader } from '../ui/SectionHeader';
-import { NavigateButton } from '../ui/NavigateButton';
-import { Panel } from '../ui/Panel';
-import { Badge } from '../ui/Badge';
-import { ChartPanel } from '../ui/ChartPanel';
-import { PieChart } from '../charts/PieChart';
-import { LegendRow } from '../charts/LegendRow';
-import { EmptyState } from '../ui/EmptyState';
-import { EmptyChart } from '../ui/EmptyChart';
+import { SectionHeader } from "../ui/SectionHeader";
+import { NavigateButton } from "../ui/NavigateButton";
+import { Panel } from "../ui/Panel";
+import { Badge } from "../ui/Badge";
+import { ChartPanel } from "../ui/ChartPanel";
+import { PieChart } from "../charts/PieChart";
+import { LegendRow } from "../charts/LegendRow";
+import { EmptyState } from "../ui/EmptyState";
+import { EmptyChart } from "../ui/EmptyChart";
 
-import { BarChart3 } from 'lucide-react';
+import { BarChart3 } from "lucide-react";
 
-import type { ChartData } from '@/types';
+import type { ChartData } from "@/types/index";
 
 type SentimentOverviewProps = {
     sentimentData: ChartData[];
@@ -25,7 +25,7 @@ export const SentimentOverview = ({
 }: SentimentOverviewProps) => {
     const navigate = useNavigate();
 
-    const hasSentiment = sentimentData.some(item => item.value > 0);
+    const hasSentiment = sentimentData.some((item) => item.value > 0);
     const hasTopics = trendingTopicsData.length > 0;
 
     return (
@@ -42,7 +42,7 @@ export const SentimentOverview = ({
                 }
             />
 
-            <div className="grid gap-7 xl:grid-cols-[1.25fr_0.75fr]">
+            <div className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
                 <Panel
                     title="Trending Sentiment Topics"
                     description="Top topics currently shaping public conversation."
@@ -65,7 +65,7 @@ export const SentimentOverview = ({
                         />
                     ) : (
                         <div className="divide-y divide-slate-100 rounded-2xl border border-slate-100">
-                            {trendingTopicsData.map(item => (
+                            {trendingTopicsData.map((item) => (
                                 <div
                                     key={item.title}
                                     className="flex items-center justify-between gap-4 px-5 py-5 hover:bg-slate-50"
@@ -79,11 +79,12 @@ export const SentimentOverview = ({
                                             <Badge
                                                 label={item.type}
                                                 tone={
-                                                    item.type === 'Positive'
-                                                        ? 'green'
-                                                        : item.type === 'Negative'
-                                                            ? 'red'
-                                                            : 'amber'
+                                                    item.type === "Positive"
+                                                        ? "green"
+                                                        : item.type ===
+                                                            "Negative"
+                                                          ? "red"
+                                                          : "amber"
                                                 }
                                             />
                                         </div>
@@ -91,13 +92,13 @@ export const SentimentOverview = ({
 
                                     <span
                                         className={[
-                                            'shrink-0 text-2xl font-black',
-                                            item.type === 'Positive'
-                                                ? 'text-green-500'
-                                                : item.type === 'Negative'
-                                                    ? 'text-red-500'
-                                                    : 'text-amber-500',
-                                        ].join(' ')}
+                                            "shrink-0 text-2xl font-black",
+                                            item.type === "Positive"
+                                                ? "text-green-500"
+                                                : item.type === "Negative"
+                                                  ? "text-red-500"
+                                                  : "text-amber-500",
+                                        ].join(" ")}
                                     >
                                         {item.value}
                                     </span>

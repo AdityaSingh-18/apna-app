@@ -1,5 +1,4 @@
 export type VoterGender = 'M' | 'F';
-
 export type VoterCategory = 'GEN' | 'OBC' | 'SC' | 'ST';
 
 export type Voter = {
@@ -13,7 +12,6 @@ export type Voter = {
 };
 
 export type GenderFilter = 'All' | VoterGender;
-
 export type CategoryFilter = 'All' | VoterCategory;
 
 export type VoterFormModalState = {

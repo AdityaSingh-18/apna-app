@@ -1,16 +1,24 @@
 import {
     getTotalVoters,
     getTotalBooths,
-    getCriticalBooths,
+    getCriticalBoothsCount,
     getPublicMood,
+    
+    getVotersCategoryDistribution,
+    getTurnoutByRegion,
+
     getTopIssues,
     getTopStrategies,
-    getCriticalBoothList,
+    
     getBoothStatusData,
     getBoothPerformanceData,
+    getCriticalBoothsData,
+
+    getSentimentBreakdown,
+    getTrendingTopics,
 } from "../services/dashboard.service.js";
 
-export const totalVotersController = async (req, reply) => {
+export const totalVotersController = async (_req, reply) => {
     const result = await getTotalVoters();
 
     return reply.send({
@@ -18,7 +26,7 @@ export const totalVotersController = async (req, reply) => {
     });
 };
 
-export const totalBoothsController = async (req, reply) => {
+export const totalBoothsController = async (_req, reply) => {
     const result = await getTotalBooths();
 
     return reply.send({
@@ -26,15 +34,15 @@ export const totalBoothsController = async (req, reply) => {
     });
 };
 
-export const criticalBoothsController = async (req, reply) => {
-    const result = await getCriticalBooths();
+export const criticalBoothsCountController = async (_req, reply) => {
+    const result = await getCriticalBoothsCount();
 
     return reply.send({
         result,
     });
 };
 
-export const publicMoodController = async (req, reply) => {
+export const publicMoodController = async (_req, reply) => {
     const result = await getPublicMood();
 
     return reply.send({
@@ -42,24 +50,28 @@ export const publicMoodController = async (req, reply) => {
     });
 };
 
-export const topIssuesController = async (req, reply) => {
+export const votersCategoryDistributionController = async (_req, reply) => {
+    const result = await getVotersCategoryDistribution();
+
+    return reply.send(result);
+};
+
+export const turnoutByRegionController = async (_req, reply) => {
+    const result = await getTurnoutByRegion();
+
+    return reply.send(result);
+};
+
+export const topIssuesController = async (_req, reply) => {
     const result = await getTopIssues();
 
     return reply.send(result);
 };
 
-export const topStrategiesController = async (req, reply) => {
+export const topStrategiesController = async (_req, reply) => {
     const result = await getTopStrategies();
 
     return reply.send(result);
-};
-
-export const criticalBoothListController = async (_req, reply) => {
-    const result = await getCriticalBoothList();
-
-    return reply.send({
-        result,
-    });
 };
 
 export const boothStatusController = async (_req, reply) => {
@@ -72,18 +84,26 @@ export const boothStatusController = async (_req, reply) => {
 
 export const boothPerformanceController = async (_req, reply) => {
     const result = await getBoothPerformanceData();
+    
+    return reply.send({
+        result,
+    });
+};
+
+export const criticalBoothsController = async (_req, reply) => {
+    const result = await getCriticalBoothsData();
 
     return reply.send({
         result,
     });
 };
 
-export const sentimentBreakdownController = async (req, reply) => {
+export const sentimentBreakdownController = async (_req, reply) => {
     const result = await getSentimentBreakdown();
     return reply.send(result);
 };
 
-export const trendingTopicsController = async (req, reply) => {
+export const trendingTopicsController = async (_req, reply) => {
     const result = await getTrendingTopics();
     return reply.send(result);
 };

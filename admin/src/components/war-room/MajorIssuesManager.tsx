@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CircleAlert, Plus } from 'lucide-react';
 
 import { SectionHeader } from '../ui/SectionHeader';
@@ -11,60 +11,53 @@ import { WarRoomFormModal } from './WarRoomFormModal';
 import { DeleteModal } from '../ui/DeleteModal';
 import { EmptyState } from '../ui/EmptyState';
 
-import { majorIssues, userProfile } from '@/data/warRoomData';
-
-import type {
-    MajorIssue,
-    WarRoomFormModalState,
-} from '@/types/warRoom';
-import type { DeleteModalState } from "@/types/index";
+import type { MajorIssue, WarRoomFormModalState } from '@/types/warRoom';
+import type { DeleteModalState } from '@/types';
 
 type MajorIssuesManagerProps = {
+    issues: MajorIssue[];
+    loading: boolean;
+
+    onCreateIssue: (item: MajorIssue) => Promise<void>;
+    onUpdateIssue: (id: number, item: MajorIssue) => Promise<void>;
+    onDeleteIssue: (id: number) => Promise<void>;
+
     onHighestIssueChange?: (value: number) => void;
 };
 
 export const MajorIssuesManager = ({
-    onHighestIssueChange,
+    issues,
+    loading,
+
+    onCreateIssue,
+    onUpdateIssue,
+    onDeleteIssue,
 }: MajorIssuesManagerProps) => {
-    const [issues, setIssues] = useState<MajorIssue[]>(majorIssues);
     const [formModal, setFormModal] = useState<WarRoomFormModalState>(null);
-    const [deleteModal, setDeleteModal] =
-        useState<DeleteModalState>(null);
+    const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
 
-    useEffect(() => {
-        const highestIssue = Math.max(0, 
-            ...issues.map(issue => issue.percentage)
-        );
-
-        onHighestIssueChange?.(highestIssue);
-    }, [issues, onHighestIssueChange]);
-
-    function handleSaveIssue(item: MajorIssue) {
-        if (formModal?.type === 'issue' && formModal.mode === 'edit') {
-            setIssues(current =>
-                current.map(issue => (issue.id === item.id ? item : issue))
-            );
-        } else {
-            setIssues(current => [
-                ...current,
-                {
-                    ...item,
-                    id: Date.now(),
-                },
-            ]);
+    async function handleSaveIssue(item: MajorIssue) {
+        try {
+            if (item.id) {
+                await onUpdateIssue(item.id, item);
+            } else {
+                await onCreateIssue(item);
+            }
+        } catch (err) {
+            console.error('Save issue failed', err);
         }
 
         setFormModal(null);
     }
 
-    function handleDeleteIssue() {
-        if (!deleteModal) {
-            return;
-        }
+    async function handleDeleteIssue() {
+        if (!deleteModal) return;
 
-        setIssues(current =>
-            current.filter(issue => issue.id !== deleteModal.id)
-        );
+        try {
+            await onDeleteIssue(deleteModal.id);
+        } catch (err) {
+            console.error('Delete issue failed', err);
+        }
 
         setDeleteModal(null);
     }
@@ -73,7 +66,7 @@ export const MajorIssuesManager = ({
         <>
             <SectionHeader
                 title="Major Issues Manager"
-                description="Track high-impact public concerns, monitor issue intensity, and manage topics that need campaign attention."
+                description="Track high-impact public concerns and campaign issues."
                 border="border-red-500"
                 action={
                     <Button
@@ -91,38 +84,38 @@ export const MajorIssuesManager = ({
             />
 
             <Panel>
-                {issues.length > 0 ?  
+                {loading ? (
+                    <p className="text-slate-500 p-6">Loading issues...</p>
+                ) : issues.length > 0 ? (
                     <div className="min-h-[25rem] max-h-[40rem] overflow-y-auto">
-                        <div className="grid content-start items-start gap-6 lg:grid-cols-2">
+                        <div className="grid gap-6 lg:grid-cols-2">
                             {issues.map(issue => (
                                 <div
                                     key={issue.id}
-                                    className="h-fit self-start rounded-lg border border-slate-200 p-4 shadow-lg shadow-slate-200 sm:p-6"
+                                    className="rounded-lg border p-4 shadow-md"
                                 >
-                                    <div className="flex items-start justify-between gap-2">
-                                        <div className="flex flex-col gap-2">
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                <p className="text-[17px] font-semibold text-slate-700">
-                                                    {issue.title}
-                                                </p>
+                                    <div className="flex justify-between">
+                                        <div>
+                                            <p className="text-lg font-semibold">
+                                                {issue.title}
+                                            </p>
 
-                                                <Badge
-                                                    label={issue.status}
-                                                    tone={
-                                                        issue.status === 'High'
-                                                            ? 'red'
-                                                            : issue.status === 'Medium'
-                                                                ? 'amber'
-                                                                : 'slate'
-                                                    }
-                                                />
-                                            </div>
+                                            <Badge
+                                                label={issue.status}
+                                                tone={
+                                                    issue.status === 'High'
+                                                        ? 'red'
+                                                        : issue.status === 'Medium'
+                                                        ? 'amber'
+                                                        : 'slate'
+                                                }
+                                            />
 
-                                            <p className="text-sm leading-4 text-slate-500">
+                                            <p className="text-sm text-slate-500">
                                                 {issue.description}
                                             </p>
 
-                                            <p className="text-xs font-semibold text-slate-500">
+                                            <p className="text-xs text-slate-500">
                                                 {issue.mentions}
                                             </p>
                                         </div>
@@ -145,25 +138,15 @@ export const MajorIssuesManager = ({
                                         />
                                     </div>
 
-                                    <div className="mt-6">
-                                        <div className="mb-2 flex items-center justify-between">
-                                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                                                Score
-                                            </span>
-
-                                            <span className="text-sm font-bold text-slate-900">
-                                                {issue.percentage}%
-                                            </span>
-                                        </div>
-
+                                    <div className="mt-4">
                                         <ProgressBar
                                             value={issue.percentage}
                                             bgColor={
                                                 issue.percentage >= 90
                                                     ? 'bg-red-500'
                                                     : issue.percentage >= 70
-                                                        ? 'bg-amber-500'
-                                                        : 'bg-blue-600'
+                                                    ? 'bg-amber-500'
+                                                    : 'bg-blue-600'
                                             }
                                         />
                                     </div>
@@ -171,18 +154,17 @@ export const MajorIssuesManager = ({
                             ))}
                         </div>
                     </div>
-                    : 
+                ) : (
                     <EmptyState
                         text="No Major Issues Found"
-                        subtext="Add major issues to start tracking severity, status, and public concern levels."
+                        subtext="Add issues to start tracking."
                         icon={CircleAlert}
                     />
-                }
+                )}
             </Panel>
 
             <WarRoomFormModal
                 modal={formModal}
-                profile={userProfile}
                 onClose={() => setFormModal(null)}
                 onSaveIssue={handleSaveIssue}
             />

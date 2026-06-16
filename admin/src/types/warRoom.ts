@@ -1,32 +1,3 @@
-export type UserProfile = {
-    name: string;
-    role: string;
-    location: string;
-    age: string;
-    experience: string;
-    type: string;
-};
-
-export type SocialTrend = 'up' | 'down';
-
-export type SocialAnalytics = {
-    id: number;
-    platform: string;
-    textColor: string;
-    bgColor: string;
-    followers: number;
-    weeklyChange: number;
-    trend: SocialTrend;
-};
-
-export type VoteRegion = {
-    id: number;
-    region: string;
-    totalVoters: number;
-    candidatePercentage: number;
-    oppositionPercentage: number;
-};
-
 export type IssueStatus = 'High' | 'Medium' | 'Low';
 
 export type MajorIssue = {
@@ -34,7 +5,7 @@ export type MajorIssue = {
     title: string;
     description: string;
     percentage: number;
-    mentions: string;
+    mentions: number;
     status: IssueStatus;
 };
 
@@ -51,12 +22,6 @@ export type KeyStrategy = {
 };
 
 export type WarRoomFormModalState = | {
-    type: 'profile';
-} | {
-    type: 'social';
-    mode: 'add' | 'edit';
-    item?: SocialAnalytics;
-} | {
     type: 'issue';
     mode: 'add' | 'edit';
     item?: MajorIssue;

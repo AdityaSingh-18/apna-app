@@ -10,17 +10,17 @@ import { EmptyChart } from '../ui/EmptyChart';
 import type { ChartData } from '@/types';
 
 type VoterAnalyticsProps = {
-    voterCategoryData: ChartData[];
+    votersCategoryData: ChartData[];
     turnoutByRegionData: ChartData[];
 };
 
 export const VoterAnalytics = ({
-    voterCategoryData,
+    votersCategoryData,
     turnoutByRegionData,
 }: VoterAnalyticsProps) => {
     const navigate = useNavigate();
 
-    const hasCategoryData = voterCategoryData.some(
+    const hasCategoryData = votersCategoryData.some(
         item => item.value > 0,
     );
 
@@ -45,7 +45,7 @@ export const VoterAnalytics = ({
             <div className="grid gap-6 xl:grid-cols-2">
                 <ChartPanel title="Voter Category Distribution">
                     {hasCategoryData ? (
-                        <BarChart data={voterCategoryData} />
+                        <BarChart data={votersCategoryData} />
                     ) : (
                         <EmptyChart
                             text="No Voter Data Available"

@@ -8,9 +8,10 @@ import {
     Vote,
 } from 'lucide-react';
 
-import type { MetricItem } from '@/types/dashboard';
+import type { MetricItem, SentimentTopicItem } from '@/types/dashboard';
 
 import { dashboardApi } from '@/api/dashboardApi';
+import type { ChartData } from '@/types';
 
 export const useDashboard = () => {
     const [loading, setLoading] = useState(true);
@@ -50,18 +51,19 @@ export const useDashboard = () => {
         },
     ]);
 
-    const [voterCategoryData, setVoterCategoryData] = useState([]);
-    const [turnoutByRegionData, setTurnoutByRegionData] = useState([]);
+    const [votersCategoryData, setVotersCategoryData] = useState<ChartData[]>([]);
+    const [turnoutByRegionData, setTurnoutByRegionData] = useState<ChartData[]>([]);
 
     const [issues, setIssues] = useState<MetricItem[]>([]);
     const [strategies, setStrategies] = useState<MetricItem[]>([]);
 
     const [criticalBoothsData, setCriticalBoothsData] = useState([]);
-    const [boothStatusData, setBoothStatusData] = useState([]);
-    const [boothPerformanceData, setBoothPerformanceData] = useState([]);
+    const [boothStatusData, setBoothStatusData] = useState<ChartData[]>([]);
+    const [boothPerformanceData, setBoothPerformanceData] = useState<ChartData[]>([]);
 
-    const [sentimentData, setSentimentData] = useState([]);
-    const [trendingTopicsData, setTrendingTopicsData] = useState([]);
+    const [sentimentData, setSentimentData] = useState<ChartData[]>([]);
+
+    const [trendingTopicsData, setTrendingTopicsData] = useState<SentimentTopicItem[]>([]);
 
     useEffect(() => {
         fetchDashboard();
@@ -70,10 +72,10 @@ export const useDashboard = () => {
     const fetchDashboard = async () => {
         try {
             const [
-                voters,
-                booths,
-                criticalBooths,
-                publicMood,
+                votersCount,
+                boothsCount,
+                criticalBoothsCount,
+                publicMoodPercentage,
                 
                 categories,
                 turnout,
@@ -81,25 +83,25 @@ export const useDashboard = () => {
                 issuesData,
                 strategiesData,
                 
-                criticalBoothList,
+                criticalBooths,
                 boothStatus,
                 boothPerformance,
 
                 sentiment,
                 trending,
             ] = await Promise.all([
-                dashboardApi.getTotalVoters(),
-                dashboardApi.getTotalBooths(),
-                dashboardApi.getCriticalBooths(),
-                dashboardApi.getPublicMood(),
+                dashboardApi.getTotalVotersCount(),
+                dashboardApi.getTotalBoothsCount(),
+                dashboardApi.getCriticalBoothsCount(),
+                dashboardApi.getPublicMoodPercentage(),
                 
-                dashboardApi.getVoterCategoryData(),
+                dashboardApi.getVotersCategoryData(),
                 dashboardApi.getTurnoutByRegionData(),
                 
                 dashboardApi.getTopIssues(),
                 dashboardApi.getTopStrategies(),
 
-                dashboardApi.getCriticalBoothList(),
+                dashboardApi.getCriticalBooths(),
                 dashboardApi.getBoothStatusData(),
                 dashboardApi.getBoothPerformanceData(),
 
@@ -110,7 +112,7 @@ export const useDashboard = () => {
             setKpis([
                 {
                     title: 'Total Voters',
-                    value: String(voters.result),
+                    value: String(votersCount.result),
                     subtext: 'Voters database records',
                     icon: UsersRound,
                     textColor: 'text-indigo-600',
@@ -118,7 +120,7 @@ export const useDashboard = () => {
                 },
                 {
                     title: 'Total Booths',
-                    value: String(booths.result),
+                    value: String(boothsCount.result),
                     subtext: 'Booths under tracking',
                     icon: Vote,
                     textColor: 'text-emerald-600',
@@ -126,7 +128,7 @@ export const useDashboard = () => {
                 },
                 {
                     title: 'Critical Booths',
-                    value: String(criticalBooths.result),
+                    value: String(criticalBoothsCount.result),
                     subtext: 'Status marked critical',
                     icon: AlertTriangle,
                     textColor: 'text-red-600',
@@ -134,7 +136,7 @@ export const useDashboard = () => {
                 },
                 {
                     title: 'Public Mood',
-                    value: `${publicMood.result}%`,
+                    value: `${publicMoodPercentage.result}%`,
                     subtext: 'Overall sentiment score',
                     icon: TrendingUp,
                     textColor: 'text-amber-600',
@@ -142,8 +144,8 @@ export const useDashboard = () => {
                 },
             ]);
 
-            setVoterCategoryData(
-                categories.map(item => ({
+            setVotersCategoryData(
+                categories.map((item: any) => ({
                     ...item,
                     color: '',
                     bgColor:
@@ -166,7 +168,7 @@ export const useDashboard = () => {
             );
 
             setTurnoutByRegionData(
-                turnout.map(item => ({
+                turnout.map((item: any) => ({
                     ...item,
                     color: '',
                     bgColor: 'bg-blue-600',
@@ -177,7 +179,7 @@ export const useDashboard = () => {
             setIssues(
                 issuesData.map((item: any) => ({
                     title: item.title,
-                    value: item.severity,
+                    value: item.percentage,
                     icon: AlertTriangle,
                     textColor: 'text-red-600',
                     bgColor: 'bg-red-500',
@@ -194,12 +196,41 @@ export const useDashboard = () => {
                 }))
             );
 
-            setCriticalBoothsData(criticalBoothList.result);
+            setCriticalBoothsData(criticalBooths.result);
             setBoothStatusData(boothStatus.result);
             setBoothPerformanceData(boothPerformance.result);
 
-            setSentimentData(sentiment);
-            setTrendingTopicsData(trending);
+            setSentimentData([
+                {
+                    label: 'Positive',
+                    value: sentiment.positive ?? 0,
+                    color: '',
+                    bgColor: 'bg-green-500',
+                    hoverColor: 'hover:bg-green-600',
+                },
+                {
+                    label: 'Neutral',
+                    value: sentiment.neutral ?? 0,
+                    color: '',
+                    bgColor: 'bg-amber-500',
+                    hoverColor: 'hover:bg-amber-600',
+                },
+                {
+                    label: 'Negative',
+                    value: sentiment.negative ?? 0,
+                    color: '',
+                    bgColor: 'bg-red-500',
+                    hoverColor: 'hover:bg-red-600',
+                },
+            ]);
+
+            setTrendingTopicsData(
+                trending.map((item: SentimentTopicItem) => ({
+                    title: item.title,
+                    type: item.type,
+                    value: item.percentage,
+                }))
+            );
         }
         catch (error) {
             console.error(error);
@@ -213,7 +244,7 @@ export const useDashboard = () => {
         loading,
         kpis,
 
-        voterCategoryData,
+        votersCategoryData,
         turnoutByRegionData,
 
         issues,

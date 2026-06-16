@@ -31,7 +31,7 @@ export const Panel = ({
                 ) : null}
 
                 {action ? (
-                    <div className="group shrink-0 mb-2">
+                    <div className="group shrink-0 mb-4">
                         {action}
                     </div>
                 ) : null}

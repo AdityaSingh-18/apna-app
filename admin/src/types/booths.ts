@@ -1,5 +1,4 @@
 export type BoothPerformance = 'Strong' | 'Moderate' | 'Weak' | 'Unknown';
-
 export type BoothStatus = 'Active' | 'Critical' | 'Watch' | 'Pending';
 
 export type Booth = {
@@ -14,7 +13,6 @@ export type Booth = {
 };
 
 export type PerformanceFilter = 'All' | BoothPerformance;
-
 export type StatusFilter = 'All' | BoothStatus;
 
 export type BoothFormModalState = {

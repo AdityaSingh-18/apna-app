@@ -12,7 +12,7 @@ export const EmptyState = ({
     icon: Icon,
 }: EmptyStateProps) => {
     return (
-        <div className="min-h-100 flex flex-col items-center justify-center px-7 text-center">
+        <div className="min-h-80 flex flex-col items-center justify-center px-7 text-center">
             <div className="flex items-center justify-center rounded-2xl bg-orange-50 text-orange-500 p-4">
                 <Icon className="h-12 w-12" strokeWidth={2.5} />
             </div>

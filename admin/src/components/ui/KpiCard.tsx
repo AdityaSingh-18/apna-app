@@ -45,7 +45,7 @@ export const KpiCard = ({
                                     </p>
 
                                     {loading ? (
-                                        <div className="mt-2 h-9 w-20 animate-pulse rounded-md bg-slate-200" />
+                                        <div className="mt-2 h-9 w-16 animate-pulse rounded-md bg-slate-200" />
                                     ) : (
                                         <h3
                                             className={`mt-2 text-3xl font-semibold ${kpi.textColor}`}
