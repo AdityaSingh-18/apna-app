@@ -21,14 +21,11 @@ type MajorIssuesManagerProps = {
     onCreateIssue: (item: MajorIssue) => Promise<void>;
     onUpdateIssue: (id: number, item: MajorIssue) => Promise<void>;
     onDeleteIssue: (id: number) => Promise<void>;
-
-    onHighestIssueChange?: (value: number) => void;
 };
 
 export const MajorIssuesManager = ({
     issues,
     loading,
-
     onCreateIssue,
     onUpdateIssue,
     onDeleteIssue,
@@ -66,7 +63,7 @@ export const MajorIssuesManager = ({
         <>
             <SectionHeader
                 title="Major Issues Manager"
-                description="Track high-impact public concerns and campaign issues."
+                description="Track high-impact public concerns, monitor issue intensity, and manage topics that need campaign attention."
                 border="border-red-500"
                 action={
                     <Button
@@ -85,38 +82,40 @@ export const MajorIssuesManager = ({
 
             <Panel>
                 {loading ? (
-                    <p className="text-slate-500 p-6">Loading issues...</p>
-                ) : issues.length > 0 ? (
+                    <p className="p-6 text-slate-500">Loading issues...</p>
+                ) : issues.length > 0 ?  
                     <div className="min-h-[25rem] max-h-[40rem] overflow-y-auto">
-                        <div className="grid gap-6 lg:grid-cols-2">
+                        <div className="grid content-start items-start gap-6 lg:grid-cols-2">
                             {issues.map(issue => (
                                 <div
                                     key={issue.id}
-                                    className="rounded-lg border p-4 shadow-md"
+                                    className="h-fit self-start rounded-lg border border-slate-300 p-4 shadow-lg shadow-slate-200 sm:p-6"
                                 >
-                                    <div className="flex justify-between">
-                                        <div>
-                                            <p className="text-lg font-semibold">
-                                                {issue.title}
-                                            </p>
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="flex flex-col gap-2">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <p className="text-[17px] font-semibold text-slate-700">
+                                                    {issue.title}
+                                                </p>
 
-                                            <Badge
-                                                label={issue.status}
-                                                tone={
-                                                    issue.status === 'High'
-                                                        ? 'red'
-                                                        : issue.status === 'Medium'
-                                                        ? 'amber'
-                                                        : 'slate'
-                                                }
-                                            />
+                                                <Badge
+                                                    label={issue.status}
+                                                    tone={
+                                                        issue.status === 'High'
+                                                            ? 'red'
+                                                            : issue.status === 'Medium'
+                                                                ? 'amber'
+                                                                : 'slate'
+                                                    }
+                                                />
+                                            </div>
 
-                                            <p className="text-sm text-slate-500">
+                                            <p className="text-sm leading-4 text-slate-500">
                                                 {issue.description}
                                             </p>
 
-                                            <p className="text-xs text-slate-500">
-                                                {issue.mentions}
+                                            <p className="text-xs font-semibold text-slate-500">
+                                                Mentions: {issue.mentions}
                                             </p>
                                         </div>
 
@@ -138,15 +137,25 @@ export const MajorIssuesManager = ({
                                         />
                                     </div>
 
-                                    <div className="mt-4">
+                                    <div className="mt-6">
+                                        <div className="mb-2 flex items-center justify-between">
+                                            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                                Score
+                                            </span>
+
+                                            <span className="text-sm font-bold text-slate-900">
+                                                {issue.percentage}%
+                                            </span>
+                                        </div>
+
                                         <ProgressBar
                                             value={issue.percentage}
                                             bgColor={
                                                 issue.percentage >= 90
                                                     ? 'bg-red-500'
                                                     : issue.percentage >= 70
-                                                    ? 'bg-amber-500'
-                                                    : 'bg-blue-600'
+                                                        ? 'bg-amber-500'
+                                                        : 'bg-blue-500'
                                             }
                                         />
                                     </div>
@@ -154,13 +163,13 @@ export const MajorIssuesManager = ({
                             ))}
                         </div>
                     </div>
-                ) : (
+                    : 
                     <EmptyState
                         text="No Major Issues Found"
-                        subtext="Add issues to start tracking."
+                        subtext="Add major issues to start tracking severity, status, and public concern levels."
                         icon={CircleAlert}
                     />
-                )}
+                }
             </Panel>
 
             <WarRoomFormModal

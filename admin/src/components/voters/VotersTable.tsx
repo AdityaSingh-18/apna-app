@@ -1,9 +1,4 @@
-import { 
-    useEffect, 
-    useMemo, 
-    useState, 
-    type ReactNode 
-} from "react";
+import { type ReactNode } from "react";
 
 import { motion } from "framer-motion";
 
@@ -30,13 +25,29 @@ import { EmptyState } from "../ui/EmptyState";
 import { getInitials } from "@/utils/index";
 import type { CategoryFilter, GenderFilter, Voter } from "@/types/voters";
 
-const PAGE_SIZE = 10;
-const MIN_ALLOWED_AGE = 18;
-const MAX_ALLOWED_AGE = 100;
-
 type VotersTableProps = {
     voters: Voter[];
-    onFilteredVotersChange: (voters: Voter[]) => void;
+
+    page: number;
+    total: number;
+    totalPages: number;
+    onPageChange: (page: number) => void;
+
+    searchQuery: string;
+    onSearchChange: (value: string) => void;
+
+    genderFilter: GenderFilter;
+    onGenderChange: (value: GenderFilter) => void;
+
+    categoryFilter: CategoryFilter;
+    onCategoryChange: (value: CategoryFilter) => void;
+
+    minAge: string;
+    onMinAgeChange: (value: string) => void;
+
+    maxAge: string;
+    onMaxAgeChange: (value: string) => void;
+
     onAddVoter: () => void;
     onUploadXls: () => void;
     onEdit: (voter: Voter) => void;
@@ -48,116 +59,75 @@ const categoryOptions: CategoryFilter[] = ["All", "GEN", "OBC", "SC", "ST"];
 
 export const VotersTable = ({
     voters,
-    onFilteredVotersChange,
+
+    page,
+    total,
+    totalPages,
+    onPageChange,
+
+    searchQuery,
+    onSearchChange,
+
+    genderFilter,
+    onGenderChange,
+
+    categoryFilter,
+    onCategoryChange,
+
+    minAge,
+    onMinAgeChange,
+
+    maxAge,
+    onMaxAgeChange,
+
     onAddVoter,
     onUploadXls,
     onEdit,
     onDelete,
 }: VotersTableProps) => {
-    const [searchQuery, setSearchQuery] = useState("");
-    const [genderFilter, setGenderFilter] = useState<GenderFilter>("All");
-    const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("All");
-    const [minAge, setMinAge] = useState("");
-    const [maxAge, setMaxAge] = useState("");
-    const [currentPage, setCurrentPage] = useState(1);
-
-    const filteredVoters = useMemo(() => {
-        const normalizedSearch = searchQuery.trim().toLowerCase();
-
-        return voters.filter((voter) => {
-            const matchesSearch =
-                !normalizedSearch ||
-                voter.name.toLowerCase().includes(normalizedSearch) ||
-                voter.contact.toLowerCase().includes(normalizedSearch) ||
-                voter.address.toLowerCase().includes(normalizedSearch) ||
-                voter.category.toLowerCase().includes(normalizedSearch);
-
-            const matchesGender =
-                genderFilter === "All" || voter.gender === genderFilter;
-
-            const matchesCategory =
-                categoryFilter === "All" || voter.category === categoryFilter;
-
-            const matchesAge = matchesAgeRange(voter.age, minAge, maxAge);
-
-            return (
-                matchesSearch && matchesGender && matchesCategory && matchesAge
-            );
-        });
-    }, [categoryFilter, genderFilter, maxAge, minAge, searchQuery, voters]);
-
-    const totalPages = Math.max(
-        1,
-        Math.ceil(filteredVoters.length / PAGE_SIZE),
-    );
-
-    const paginatedVoters = useMemo(() => {
-        const startIndex = (currentPage - 1) * PAGE_SIZE;
-        return filteredVoters.slice(startIndex, startIndex + PAGE_SIZE);
-    }, [currentPage, filteredVoters]);
 
     const hasFilters =
         genderFilter !== "All" ||
         categoryFilter !== "All" ||
         Boolean(minAge || maxAge);
 
-    useEffect(() => {
-        onFilteredVotersChange(filteredVoters);
-    }, [filteredVoters, onFilteredVotersChange]);
-
-    useEffect(() => {
-        if (currentPage > totalPages) {
-            setCurrentPage(totalPages);
-        }
-    }, [currentPage, totalPages]);
-
-    function resetPage() {
-        setCurrentPage(1);
-    }
-
     function handleSearchChange(value: string) {
-        setSearchQuery(value);
+        onSearchChange(value);
         resetPage();
     }
 
-    function handleGenderChange(value: GenderFilter) {
-        setGenderFilter(value);
+    function handleGenderFilterChange(value: GenderFilter) {
+        onGenderChange(value);
         resetPage();
     }
 
-    function handleCategoryChange(value: CategoryFilter) {
-        setCategoryFilter(value);
+    function handleCategoryFilterChange(value: CategoryFilter) {
+        onCategoryChange(value);
         resetPage();
     }
 
-    function handleMinAgeChange(value: string) {
-        setMinAge(value.replace(/[^0-9]/g, ""));
+    function handleMinAgeFilterChange(value: string) {
+        onMinAgeChange(value.replace(/[^0-9]/g, ""));
         resetPage();
     }
 
-    function handleMaxAgeChange(value: string) {
-        setMaxAge(value.replace(/[^0-9]/g, ""));
+    function handleMaxAgeFilterChange(value: string) {
+        onMaxAgeChange(value.replace(/[^0-9]/g, ""));
         resetPage();
+    }
+    
+    function resetPage() {
+        onPageChange(1);
     }
 
     function handleClearFilters() {
-        setGenderFilter("All");
-        setCategoryFilter("All");
-        setMinAge("");
-        setMaxAge("");
+        onSearchChange("");
+        onGenderChange("All");
+        onCategoryChange("All");
+        onMinAgeChange("");
+        onMaxAgeChange("");
+
         resetPage();
-    }
-
-    function goToPage(page: number) {
-        setCurrentPage(page);
-    }
-
-    function goToPreviousPage() {
-        setCurrentPage((page) => Math.max(1, page - 1));
-    }
-
-    function goToNextPage() {
-        setCurrentPage((page) => Math.min(totalPages, page + 1));
     }
 
     return (
@@ -214,7 +184,9 @@ export const VotersTable = ({
                             value={genderFilter}
                             options={genderOptions}
                             onChange={(value) =>
-                                handleGenderChange(value as GenderFilter)
+                                handleGenderFilterChange(
+                                    value as GenderFilter
+                                )
                             }
                         />
 
@@ -223,7 +195,9 @@ export const VotersTable = ({
                             value={categoryFilter}
                             options={categoryOptions}
                             onChange={(value) =>
-                                handleCategoryChange(value as CategoryFilter)
+                                handleCategoryFilterChange(
+                                    value as CategoryFilter
+                                )
                             }
                         />
                     </div>
@@ -233,21 +207,21 @@ export const VotersTable = ({
                             label="Min Age"
                             value={minAge}
                             placeholder="18"
-                            onChange={handleMinAgeChange}
+                            onChange={handleMinAgeFilterChange}
                         />
 
                         <FilterInput
                             label="Max Age"
                             value={maxAge}
                             placeholder="100"
-                            onChange={handleMaxAgeChange}
+                            onChange={handleMaxAgeFilterChange}
                         />
                     </div>
                 </div>
 
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <p className="text-sm font-semibold text-slate-700">
-                        {filteredVoters.length} records found
+                        {total} records found
                     </p>
 
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -264,18 +238,18 @@ export const VotersTable = ({
                         ) : null}
 
                         <Pagination
-                            currentPage={currentPage}
+                            currentPage={page}
                             totalPages={totalPages}
-                            onPreviousPage={goToPreviousPage}
-                            onNextPage={goToNextPage}
-                            onPageChange={goToPage}
+                            onPreviousPage={() => onPageChange(page - 1)}
+                            onNextPage={() => onPageChange(page + 1)}
+                            onPageChange={onPageChange}
                         />
                     </div>
                 </div>
 
                 <div className="block divide-y divide-slate-300 md:hidden">
-                    {paginatedVoters.length > 0 ? (
-                        paginatedVoters.map((voter) => (
+                    {total > 0 ? (
+                        voters.map((voter) => (
                             <MobileVoterCard
                                 key={voter.id}
                                 voter={voter}
@@ -293,7 +267,7 @@ export const VotersTable = ({
                 </div>
 
                 <div className="hidden md:block">
-                    <div className="overflow-x-auto border border-slate-200 my-4 rounded-lg">
+                    <div className="overflow-x-auto border border-slate-200 my-4 min-h-100 rounded-lg">
                         <table className="w-full min-w-[860px] text-center py-4">
                             <colgroup>
                                 <col className="w-[8%]" />
@@ -317,10 +291,10 @@ export const VotersTable = ({
                                     <th className="py-4">Actions</th>
                                 </tr>
                             </thead>
-                            {voters.length > 0 ?
-                                <tbody className="h-full text-sm">
-                                    {paginatedVoters.length > 0 ? (
-                                        paginatedVoters.map((voter, i) => (
+                            {total > 0 ?
+                                <tbody className="text-sm">
+                                    {voters.length > 0 ? (
+                                        voters.map((voter, i) => (
                                             <tr
                                                 key={voter.id}
                                                 className="group transition-colors hover:bg-slate-50"
@@ -411,11 +385,11 @@ export const VotersTable = ({
                 </div>
 
                 <Pagination
-                    currentPage={currentPage}
+                    currentPage={page}
                     totalPages={totalPages}
-                    onPreviousPage={goToPreviousPage}
-                    onNextPage={goToNextPage}
-                    onPageChange={goToPage}
+                    onPreviousPage={() => onPageChange(page - 1)}
+                    onNextPage={() => onPageChange(page + 1)}
+                    onPageChange={onPageChange}
                 />
             </Panel>
         </section>
@@ -505,17 +479,4 @@ function SmallMetric({
             </div>
         </div>
     );
-}
-
-function matchesAgeRange(age: number, minAge: string, maxAge: string) {
-    const rawMin = minAge ? Number(minAge) : MIN_ALLOWED_AGE;
-    const rawMax = maxAge ? Number(maxAge) : MAX_ALLOWED_AGE;
-
-    const min = Math.max(rawMin, MIN_ALLOWED_AGE);
-    const max = Math.min(rawMax, MAX_ALLOWED_AGE);
-
-    const lower = Math.min(min, max);
-    const upper = Math.max(min, max);
-
-    return age >= lower && age <= upper;
 }

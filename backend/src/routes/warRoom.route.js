@@ -1,8 +1,5 @@
 import {
-    topIssueController,
-    highPriorityIssueController,
-    activeStrategyController,
-    avgProgressController,
+    warRoomStatsController,
 
     getIssuesController,
     createIssueController,
@@ -16,10 +13,7 @@ import {
 } from "../controllers/warRoom.controller.js";
 
 export const warRoomRoute = async (fastify) => {
-    fastify.get("/war-room/top-issue-percentage", topIssueController);
-    fastify.get("/war-room/high-priority-issues-count", highPriorityIssueController);
-    fastify.get("/war-room/active-strategies-count", activeStrategyController);
-    fastify.get("/war-room/avg-progress-percentage", avgProgressController);
+    fastify.get("/war-room/stats", warRoomStatsController);
 
     fastify.get("/war-room/issues", getIssuesController);
     fastify.post("/war-room/issues", createIssueController);

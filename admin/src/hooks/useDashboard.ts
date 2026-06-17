@@ -13,43 +13,45 @@ import type { MetricItem, SentimentTopicItem } from '@/types/dashboard';
 import { dashboardApi } from '@/api/dashboardApi';
 import type { ChartData } from '@/types';
 
+const defaultDashboardStats = [
+    {
+        title: 'Total Voters',
+        value: '0',
+        subtext: 'Voters database records',
+        icon: UsersRound,
+        textColor: 'text-indigo-600',
+        borderColor: 'border-indigo-600',
+    },
+    {
+        title: 'Total Booths',
+        value: '0',
+        subtext: 'Booths under tracking',
+        icon: Vote,
+        textColor: 'text-emerald-600',
+        borderColor: 'border-emerald-600',
+    },
+    {
+        title: 'Critical Booths',
+        value: '0',
+        subtext: 'Status marked critical',
+        icon: AlertTriangle,
+        textColor: 'text-red-600',
+        borderColor: 'border-red-600',
+    },
+    {
+        title: 'Public Mood',
+        value: '0%',
+        subtext: 'Overall sentiment score',
+        icon: TrendingUp,
+        textColor: 'text-amber-600',
+        borderColor: 'border-amber-600',
+    },
+];
+
 export const useDashboard = () => {
     const [loading, setLoading] = useState(true);
 
-    const [kpis, setKpis] = useState([
-        {
-            title: 'Total Voters',
-            value: '0',
-            subtext: 'Voters database records',
-            icon: UsersRound,
-            textColor: 'text-indigo-600',
-            borderColor: 'border-indigo-600',
-        },
-        {
-            title: 'Total Booths',
-            value: '0',
-            subtext: 'Booths under tracking',
-            icon: Vote,
-            textColor: 'text-emerald-600',
-            borderColor: 'border-emerald-600',
-        },
-        {
-            title: 'Critical Booths',
-            value: '0',
-            subtext: 'Status marked critical',
-            icon: AlertTriangle,
-            textColor: 'text-red-600',
-            borderColor: 'border-red-600',
-        },
-        {
-            title: 'Public Mood',
-            value: '0%',
-            subtext: 'Overall sentiment score',
-            icon: TrendingUp,
-            textColor: 'text-amber-600',
-            borderColor: 'border-amber-600',
-        },
-    ]);
+    const [stats, setStats] = useState(defaultDashboardStats);
 
     const [votersCategoryData, setVotersCategoryData] = useState<ChartData[]>([]);
     const [turnoutByRegionData, setTurnoutByRegionData] = useState<ChartData[]>([]);
@@ -72,10 +74,7 @@ export const useDashboard = () => {
     const fetchDashboard = async () => {
         try {
             const [
-                votersCount,
-                boothsCount,
-                criticalBoothsCount,
-                publicMoodPercentage,
+                dashboardStats,
                 
                 categories,
                 turnout,
@@ -83,17 +82,14 @@ export const useDashboard = () => {
                 issuesData,
                 strategiesData,
                 
-                criticalBooths,
+                criticalBoothsData,
                 boothStatus,
                 boothPerformance,
 
                 sentiment,
                 trending,
             ] = await Promise.all([
-                dashboardApi.getTotalVotersCount(),
-                dashboardApi.getTotalBoothsCount(),
-                dashboardApi.getCriticalBoothsCount(),
-                dashboardApi.getPublicMoodPercentage(),
+                dashboardApi.getDashboardStats(),
                 
                 dashboardApi.getVotersCategoryData(),
                 dashboardApi.getTurnoutByRegionData(),
@@ -101,18 +97,25 @@ export const useDashboard = () => {
                 dashboardApi.getTopIssues(),
                 dashboardApi.getTopStrategies(),
 
-                dashboardApi.getCriticalBooths(),
                 dashboardApi.getBoothStatusData(),
                 dashboardApi.getBoothPerformanceData(),
+                dashboardApi.getCriticalBoothsData(),
 
                 dashboardApi.getSentimentBreakdown(),
                 dashboardApi.getTrendingTopics(),
             ]);
 
-            setKpis([
+            const {
+                totalVoters,
+                totalBooths,
+                criticalBooths,
+                publicMood,
+            } = dashboardStats.result;
+
+            setStats([
                 {
                     title: 'Total Voters',
-                    value: String(votersCount.result),
+                    value: String(totalVoters),
                     subtext: 'Voters database records',
                     icon: UsersRound,
                     textColor: 'text-indigo-600',
@@ -120,7 +123,7 @@ export const useDashboard = () => {
                 },
                 {
                     title: 'Total Booths',
-                    value: String(boothsCount.result),
+                    value: String(totalBooths),
                     subtext: 'Booths under tracking',
                     icon: Vote,
                     textColor: 'text-emerald-600',
@@ -128,7 +131,7 @@ export const useDashboard = () => {
                 },
                 {
                     title: 'Critical Booths',
-                    value: String(criticalBoothsCount.result),
+                    value: String(criticalBooths),
                     subtext: 'Status marked critical',
                     icon: AlertTriangle,
                     textColor: 'text-red-600',
@@ -136,7 +139,7 @@ export const useDashboard = () => {
                 },
                 {
                     title: 'Public Mood',
-                    value: `${publicMoodPercentage.result}%`,
+                    value: `${publicMood}%`,
                     subtext: 'Overall sentiment score',
                     icon: TrendingUp,
                     textColor: 'text-amber-600',
@@ -196,7 +199,7 @@ export const useDashboard = () => {
                 }))
             );
 
-            setCriticalBoothsData(criticalBooths.result);
+            setCriticalBoothsData(criticalBoothsData.result);
             setBoothStatusData(boothStatus.result);
             setBoothPerformanceData(boothPerformance.result);
 
@@ -242,7 +245,7 @@ export const useDashboard = () => {
 
     return {
         loading,
-        kpis,
+        stats,
 
         votersCategoryData,
         turnoutByRegionData,

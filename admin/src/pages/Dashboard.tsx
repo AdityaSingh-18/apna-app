@@ -5,7 +5,7 @@ import {
 } from '@/lib/animation';
 
 import { PageHeader } from '@/components/ui/PageHeader';
-import { KpiCard } from '@/components/ui/KpiCard';
+import { StatsCard } from '@/components/ui/StatsCard';
 import { VoterAnalytics } from '@/components/dashboard/VoterAnalytics';
 import { BoothMonitoring } from '@/components/dashboard/BoothMonitoring';
 import { IssuesAndStrategies } from '@/components/dashboard/IssuesAndStrategies';
@@ -15,7 +15,7 @@ import { useDashboard } from '@/hooks/useDashboard';
 
 export const Dashboard = () => {
     const {
-        kpis,
+        stats,
         loading,
 
         votersCategoryData,
@@ -46,8 +46,8 @@ export const Dashboard = () => {
                     description="Monitor voters, booths, public sentiment, campaign activity and urgent field updates from one place."
                 />
 
-                <KpiCard
-                    kpiData={kpis}
+                <StatsCard
+                    statsData={stats}
                     loading={loading}
                 />
             </motion.div>

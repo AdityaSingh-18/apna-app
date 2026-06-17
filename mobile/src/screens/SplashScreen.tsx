@@ -274,7 +274,7 @@ export const SplashScreen = () => {
 
                 <Animated.View style={[styles.logoWrap, logoStyle]}>
                     <Image
-                        source={require('../assets/apna-logo-icon.svg')}
+                        source={require('../assets/apna-logo-icon.png')}
                         style={styles.logoImage}
                         contentFit="contain"
                     />

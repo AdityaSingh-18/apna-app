@@ -11,8 +11,6 @@ import { DeleteModal } from '../ui/DeleteModal';
 import { WarRoomFormModal } from './WarRoomFormModal';
 import { EmptyState } from '../ui/EmptyState';
 
-import { userProfile } from '@/data/warRoomData';
-
 import type {
     KeyStrategy,
     WarRoomFormModalState,
@@ -48,8 +46,8 @@ export const KeyStrategiesManager = ({
         } catch (err) {
             console.error('Save strategy failed', err);
         }
-
         setFormModal(null);
+
     }
 
     async function handleDeleteStrategy() {
@@ -96,7 +94,7 @@ export const KeyStrategiesManager = ({
                             {strategies.map(strategy => (
                                 <div
                                     key={strategy.id}
-                                    className="h-fit self-start rounded-lg border border-slate-200 p-4 shadow-lg shadow-slate-200 sm:p-6"
+                                    className="h-fit self-start rounded-lg border border-slate-300 p-4 shadow-lg shadow-slate-200 sm:p-6"
                                 >
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="flex flex-col gap-2">
@@ -170,7 +168,7 @@ export const KeyStrategiesManager = ({
                                                 strategy.progress >= 80
                                                     ? 'bg-green-500'
                                                     : strategy.progress >= 60
-                                                        ? 'bg-blue-600'
+                                                        ? 'bg-blue-500'
                                                         : 'bg-amber-500'
                                             }
                                         />
@@ -190,7 +188,6 @@ export const KeyStrategiesManager = ({
 
             <WarRoomFormModal
                 modal={formModal}
-                profile={userProfile}
                 onClose={() => setFormModal(null)}
                 onSaveStrategy={handleSaveStrategy}
             />

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { fadeUpAnimation, staggerAnimation } from '@/lib/animation';
 
 import { PageHeader } from '@/components/ui/PageHeader';
-import { KpiCard } from '@/components/ui/KpiCard';
+import { StatsCard } from '@/components/ui/StatsCard';
 import { KeyStrategiesManager } from '@/components/war-room/KeyStrategiesManager';
 import { MajorIssuesManager } from '@/components/war-room/MajorIssuesManager';
 
@@ -10,12 +10,14 @@ import { useWarRoom } from '@/hooks/useWarRoom';
 
 export const WarRoom = () => {
     const {
+        stats,
         loading,
-        kpis,
+
         issues,
         createIssue,
         updateIssue,
         deleteIssue,
+        
         strategies,
         createStrategy,
         updateStrategy,
@@ -36,7 +38,7 @@ export const WarRoom = () => {
                     description="Review major issues, organize campaign priorities, and monitor strategy progress."
                 />
 
-                <KpiCard kpiData={kpis} loading={loading} />
+                <StatsCard statsData={stats} loading={loading} />
             </motion.div>
 
             <motion.section variants={fadeUpAnimation}>
@@ -58,6 +60,7 @@ export const WarRoom = () => {
                     onDeleteStrategy={deleteStrategy}
                 />
             </motion.section>
+            
         </motion.div>
     );
 };

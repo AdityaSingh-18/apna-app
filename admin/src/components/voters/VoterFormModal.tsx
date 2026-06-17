@@ -27,7 +27,6 @@ export const VoterFormModal = ({
 
     const [form, setForm] = useState<Voter>(
         modal.voter ?? {
-            id: Date.now(),
             name: '',
             age: 18,
             gender: 'M',

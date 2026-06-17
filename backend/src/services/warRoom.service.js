@@ -1,44 +1,51 @@
 import { pool } from "../db/pool.js";
 
-export const getTopIssue = async () => {
-    const result = await pool.query(`
-        SELECT COALESCE(MAX(percentage), 0) AS result
-        FROM major_issues
-    `);
+export const getWarRoomStats = async () => {
+    const [
+        topIssue,
+        highPriority,
+        activeStrategy,
+        avgProgress,
+    ] = await Promise.all([
+        pool.query(`
+            SELECT COALESCE(MAX(percentage), 0) AS result
+            FROM major_issues
+        `),
 
-    return Number(result.rows[0]?.result ?? 0);
-};
+        pool.query(`
+            SELECT COUNT(*) AS result
+            FROM major_issues
+            WHERE status = 'High'
+        `),
 
-export const getHighPriority = async () => {
-    const result = await pool.query(`
-        SELECT COUNT(*) AS result
-        FROM major_issues
-        WHERE status = 'High'
-    `);
+        pool.query(`
+            SELECT COUNT(*) AS result
+            FROM key_strategies
+            WHERE status = 'Active'
+        `),
 
-    return Number(result.rows[0]?.result ?? 0);
-};
+        pool.query(`
+           SELECT COALESCE(
+                ROUND(AVG(progress)),
+                0
+            ) AS result
+            FROM key_strategies
+        `),
+    ]);
 
-export const getActiveStrategy = async () => {
-    const result = await pool.query(`
-        SELECT COUNT(*) AS result
-        FROM key_strategies
-        WHERE status = 'Active'
-    `);
+    return {
+        topIssue:
+            topIssue.rows[0]?.result ?? 0,
 
-    return Number(result.rows[0]?.result ?? 0);
-};
+        highPriorityIssues:
+            highPriority.rows[0]?.result ?? 0,
 
-export const getAvgProgress = async () => {
-    const result = await pool.query(`
-        SELECT COALESCE(
-            ROUND(AVG(progress)),
-            0
-        ) AS result
-        FROM key_strategies
-    `);
+        activeStrategies:
+            activeStrategy.rows[0]?.result ?? 0,
 
-    return Number(result.rows[0]?.result ?? 0);
+        avgStrategyProgress:
+            avgProgress.rows[0]?.result ?? 0,
+    };
 };
 
 export const getMajorIssues = async () => {

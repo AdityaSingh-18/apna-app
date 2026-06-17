@@ -5,17 +5,31 @@ import { initDB } from "./db/initDb.js";
 
 import { dashboardRoute } from "./routes/dashboard.route.js";
 import { warRoomRoute } from "./routes/warRoom.route.js";
+import { votersRoute } from "./routes/voters.route.js";
 
 const fastify = Fastify({
-    logger: true,
+    logger: false,
 });
 
 await fastify.register(cors, {
     origin: true,
+    methods: [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS",
+    ],
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization",
+    ],
 });
 
 fastify.register(dashboardRoute, { prefix: "/api" });
 fastify.register(warRoomRoute, { prefix: "/api" });
+fastify.register(votersRoute, { prefix: "/api" });
 
 const start = async () => {
     try {
@@ -34,3 +48,4 @@ const start = async () => {
 };
 
 start();
+

@@ -12,7 +12,7 @@ import {
     TrendingUp,
 } from 'lucide-react';
 
-import { KpiCard } from '@/components/ui/KpiCard';
+import { StatsCard } from '@/components/ui/StatsCard';
 import { SentimentTopicsManager } from '@/components/sentiment/SentimentTopicsManager';
 import { SentimentOverviewPanel } from '@/components/sentiment/SentimentOverviewPanel';
 import { DeleteModal } from '@/components/ui/DeleteModal';
@@ -212,7 +212,7 @@ export const Sentiments = () => {
                         description="Mood score, sentiment breakdown, and trending public topics."
                     />
 
-                    <KpiCard kpiData={SentimentKpiData} />
+                    <StatsCard statsData={SentimentKpiData} />
                 </motion.div>
 
                 <motion.section variants={fadeUpAnimation}>

@@ -14,7 +14,7 @@ import { BoothFormModal } from '@/components/booths/BoothFormModal';
 import { BoothsCards } from '@/components/booths/BoothsCards';
 import { BoothsCharts } from '@/components/booths/BoothsCharts';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { KpiCard } from '@/components/ui/KpiCard';
+import { StatsCard } from '@/components/ui/StatsCard';
 import { fadeUpAnimation, staggerAnimation } from '@/lib/animation';
 
 import type {
@@ -127,7 +127,7 @@ export function Booths() {
                         description="Booth records, turnout, performance and status tracking."
                     />
 
-                    <KpiCard kpiData={BoothKpiData} />
+                    <StatsCard statsData={BoothKpiData} />
                 </motion.div>
 
                 <motion.section variants={fadeUpAnimation}>

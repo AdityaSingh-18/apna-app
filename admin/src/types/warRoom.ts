@@ -1,7 +1,7 @@
 export type IssueStatus = 'High' | 'Medium' | 'Low';
 
 export type MajorIssue = {
-    id: number;
+    id?: number;
     title: string;
     description: string;
     percentage: number;
@@ -13,7 +13,7 @@ export type StrategyPriority = 'High' | 'Medium' | 'Low';
 export type StrategyStatus = 'Active' | 'Pending' | 'Completed';
 
 export type KeyStrategy = {
-    id: number;
+    id?: number;
     title: string;
     description: string;
     progress: number;

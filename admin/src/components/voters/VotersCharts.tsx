@@ -10,17 +10,17 @@ import { PieChart } from '../charts/PieChart';
 import { LegendRow } from '../charts/LegendRow';
 import { EmptyChart } from '../ui/EmptyChart';
 
-import type { Voter } from '@/types/voters';
+import type { ChartData } from '@/types';
 
 type VotersChartsProps = {
-    voters: Voter[];
+    categoryData: ChartData[];
+    ageGroupData: ChartData[];
 };
 
 export const VotersCharts = ({
-    voters,
+    categoryData,
+    ageGroupData,
 }: VotersChartsProps) => {
-    const categoryData = getCategoryData(voters);
-    const ageGroupData = getAgeGroupData(voters);
 
     return (
         <section className="space-y-6" >
@@ -32,7 +32,7 @@ export const VotersCharts = ({
             
             <div className="grid gap-6 xl:grid-cols-2">
                 <ChartPanel title="Category Distribution">
-                    {voters.length > 0 
+                    {categoryData.length > 0 
                         ?
                             <BarChart data={categoryData} />
                         :
@@ -45,7 +45,7 @@ export const VotersCharts = ({
                 </ChartPanel>
 
                 <ChartPanel title="Age Groups">
-                    {voters.length > 0 ?
+                    {ageGroupData.length > 0 ?
                         <>
                             <div className="h-60">
                                 <PieChart data={ageGroupData} />
@@ -64,61 +64,4 @@ export const VotersCharts = ({
             </div>
         </section>
     );
-}
-
-function getCategoryData(voters: Voter[]) {
-    const categoryColors = {
-        GEN: 'bg-blue-500',
-        OBC: 'bg-green-500',
-        SC: 'bg-amber-500',
-        ST: 'bg-red-500',
-    };
-
-    const categoryHoverColors = {
-        GEN: 'hover:bg-blue-600',
-        OBC: 'hover:bg-green-600',
-        SC: 'hover:bg-amber-600',
-        ST: 'hover:bg-red-600',
-    };
-
-    return ['GEN', 'OBC', 'SC', 'ST'].map(category => ({
-        label: category,
-        value: voters.filter(voter => voter.category === category).length,
-        color: "",
-        bgColor: categoryColors[category],
-        hoverColor: categoryHoverColors[category],
-    }));
-}
-
-function getAgeGroupData(voters: Voter[]) {
-    return [
-        {
-            label: '18-25',
-            value: voters.filter(voter => voter.age >= 18 && voter.age <= 25).length,
-            color: '#3b82f6',
-            bgColor: 'bg-blue-500',
-            hoverColor: 'hover:bg-blue-600',
-        },
-        {
-            label: '26-40',
-            value: voters.filter(voter => voter.age >= 26 && voter.age <= 40).length,
-            color: '#22C55E',
-            bgColor: 'bg-green-500',
-            hoverColor: 'hover:bg-green-600',
-        },
-        {
-            label: '41-60',
-            value: voters.filter(voter => voter.age >= 41 && voter.age <= 60).length,
-            color: '#f59e0b',
-            bgColor: 'bg-amber-500',
-            hoverColor: 'hover:bg-amber-600',
-        },
-        {
-            label: '60+',
-            value: voters.filter(voter => voter.age > 60).length,
-            color: '#ef4444',
-            bgColor: 'bg-red-500',
-            hoverColor: 'hover:bg-red-600'
-        },
-    ];
 }

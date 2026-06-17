@@ -3,39 +3,14 @@ import axios from 'axios';
 const API_URL = 'http://localhost:3000/api';
 
 export const warRoomApi = {
-    getTopIssue: async () => {
+    getWarRoomStats: async () => {
         const { data } = await axios.get(
-            `${API_URL}/war-room/top-issue-percentage`,
+            `${API_URL}/war-room/stats`,
         );
 
         return data;
     },
 
-    getHighPriorityIssues: async () => {
-        const { data } = await axios.get(
-            `${API_URL}/war-room/high-priority-issues-count`,
-        );
-
-        return data;
-    },
-    
-    getActiveStrategy: async () => {
-        const { data } = await axios.get(
-            `${API_URL}/war-room/active-strategies-count`,
-        );
-
-        return data;
-    },
-
-    getAvgProgress: async () => {
-        const { data } = await axios.get(
-            `${API_URL}/war-room/avg-progress-percentage`,
-        );
-
-        return data;
-    },
-
-    
     getIssues: async () => {
         const { data } = await axios.get(
             `${API_URL}/war-room/issues`,

@@ -19,7 +19,7 @@ export function AppHeader({
     return (
         <View style={styles.header}>
             <Image
-                source={require('../../assets/apna-logo-icon.svg')}
+                source={require('../../assets/apna-logo-icon.png')}
                 style={styles.logo}
                 contentFit="contain"
             />

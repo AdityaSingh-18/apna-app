@@ -1,8 +1,5 @@
 import {
-    totalVotersController,
-    totalBoothsController,
-    criticalBoothsCountController,
-    publicMoodController,
+    dashboardStatsController,
     
     votersCategoryDistributionController,
     turnoutByRegionController,
@@ -19,10 +16,7 @@ import {
 } from "../controllers/dashboard.controller.js";
 
 export const dashboardRoute = async (fastify) => {
-    fastify.get("/dashboard/total-voters-count", totalVotersController);
-    fastify.get("/dashboard/total-booths-count", totalBoothsController);
-    fastify.get("/dashboard/critical-booths-count", criticalBoothsCountController);
-    fastify.get("/dashboard/public-mood-percentage", publicMoodController);
+    fastify.get("/dashboard/stats", dashboardStatsController);
 
     fastify.get("/dashboard/voters-category", votersCategoryDistributionController);
     fastify.get("/dashboard/turnout-region", turnoutByRegionController);

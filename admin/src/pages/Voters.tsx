@@ -2,96 +2,101 @@ import { useState } from "react";
 
 import { motion } from "framer-motion";
 
-import { BadgeCheck, Mars, UsersRound, Venus } from "lucide-react";
-
 import { PageHeader } from "@/components/ui/PageHeader";
-import { KpiCard } from "@/components/ui/KpiCard";
+import { StatsCard } from "@/components/ui/StatsCard";
 import { VotersTable } from "@/components/voters/VotersTable";
 import { VoterUploadModal } from "@/components/voters/VoterUploadModal";
 import { VoterFormModal } from "@/components/voters/VoterFormModal";
 import { DeleteModal } from "@/components/ui/DeleteModal";
 import { VotersCharts } from "@/components/voters/VotersCharts";
 
-import { votersData } from "@/data/votersData";
 import { fadeUpAnimation, staggerAnimation } from "@/lib/animation";
 
-import type { Voter, VoterFormModalState } from "../types/voters";
-import type { DeleteModalState } from "../types/index";
+import type { Voter, VoterFormModalState } from "@/types/voters";
+import type { DeleteModalState } from "@/types";
+
+import { useVoters } from "@/hooks/useVoters";
 
 export function Voters() {
-    const [voters, setVoters] = useState<Voter[]>(votersData);
-    const [chartVoters, setChartVoters] = useState<Voter[]>(votersData);
-    const [formModal, setFormModal] = useState<VoterFormModalState>(null);
-    const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
-    const [showUploadModal, setShowUploadModal] = useState(false);
+    const {
+        loading,
+        stats,
 
-    const maleCount = voters.filter((voter) => voter.gender === "M").length;
-    const femaleCount = voters.filter((voter) => voter.gender === "F").length;
-    const largestCategory = getLargestCategory(voters);
+        voters,
+        charts,
 
-    function handleSaveVoter(voter: Voter) {
-        if (formModal?.mode === "edit") {
-            setVoters((current) =>
-                current.map((item) => (item.id === voter.id ? voter : item)),
+        page,
+        total,
+        totalPages,
+        setPage,
+
+        searchInput,
+        setSearchInput,
+
+        gender,
+        setGender,
+
+        category,
+        setCategory,
+
+        minAge,
+        setMinAge,
+
+        maxAge,
+        setMaxAge,
+
+        createVoter,
+        updateVoter,
+        deleteVoter,
+    } = useVoters();
+
+    const [formModal, setFormModal] =
+        useState<VoterFormModalState>(null);
+
+    const [deleteModal, setDeleteModal] =
+        useState<DeleteModalState>(null);
+
+    const [showUploadModal, setShowUploadModal] =
+        useState(false);
+
+    async function handleSaveVoter(voter: Voter) {
+        try {
+            if (formModal?.mode === "edit" && voter.id) {
+                await updateVoter(
+                    voter.id,
+                    voter
+                );
+            } 
+            else {
+                await createVoter(voter);
+            }
+        } catch (err) {
+            console.error(
+                "Save voter failed",
+                err
             );
-        } else {
-            setVoters((current) => [
-                {
-                    ...voter,
-                    id: Date.now(),
-                },
-                ...current,
-            ]);
         }
 
         setFormModal(null);
     }
 
-    function handleDeleteVoter() {
-        if (!deleteModal) {
-            return;
+    async function handleDeleteVoter() {
+        if (!deleteModal)   return;
+
+        try {
+            await deleteVoter(
+                deleteModal.id
+            );
+        } 
+        catch (err) {
+            console.error(
+                "Delete voter failed",
+                err
+            );
         }
 
-        setVoters((current) =>
-            current.filter((voter) => voter.id !== deleteModal.id),
-        );
         setDeleteModal(null);
     }
-
-    const VoterKpiData = [
-        {
-            title: "Total Voters",
-            value: String(voters.length),
-            subtext: "Current voters count",
-            icon: UsersRound,
-            textColor: "text-indigo-600",
-            borderColor: "border-indigo-500",
-        },
-        {
-            title: "Male Voters",
-            value: String(maleCount),
-            subtext: "Total male voters",
-            icon: Mars,
-            textColor: "text-blue-600",
-            borderColor: "border-blue-500",
-        },
-        {
-            title: "Female Voters",
-            value: String(femaleCount),
-            subtext: "Total female voters",
-            icon: Venus,
-            textColor: "text-pink-600",
-            borderColor: "border-pink-500",
-        },
-        {
-            title: "Largest Category",
-            value: largestCategory,
-            subtext: "Most common category",
-            icon: BadgeCheck,
-            textColor: "text-green-600",
-            borderColor: "border-green-500",
-        },
-    ];
 
     return (
         <>
@@ -108,15 +113,44 @@ export function Voters() {
                         description="Voter records, filters, categories and booth mapping."
                     />
 
-                    <KpiCard KpiData={VoterKpiData} />
+                    <StatsCard
+                        statsData={stats}
+                        loading={loading}
+                    />
                 </motion.div>
 
                 <motion.section variants={fadeUpAnimation}>
                     <VotersTable
                         voters={voters}
-                        onFilteredVotersChange={setChartVoters}
-                        onAddVoter={() => setFormModal({ mode: "add" })}
-                        onUploadXls={() => setShowUploadModal(true)}
+
+                        page={page}
+                        total={total}
+                        totalPages={totalPages}
+                        onPageChange={setPage}
+
+                        searchQuery={searchInput}
+                        onSearchChange={setSearchInput}
+
+                        genderFilter={gender}
+                        onGenderChange={setGender}
+
+                        categoryFilter={category}
+                        onCategoryChange={setCategory}
+
+                        minAge={minAge}
+                        onMinAgeChange={setMinAge}
+
+                        maxAge={maxAge}
+                        onMaxAgeChange={setMaxAge}
+
+                        onAddVoter={() =>
+                            setFormModal({
+                                mode: "add",
+                            })
+                        }
+                        onUploadXls={() =>
+                            setShowUploadModal(true)
+                        }
                         onEdit={(voter) =>
                             setFormModal({
                                 mode: "edit",
@@ -133,7 +167,10 @@ export function Voters() {
                 </motion.section>
 
                 <motion.section variants={fadeUpAnimation}>
-                    <VotersCharts voters={chartVoters} />
+                    <VotersCharts
+                        categoryData={charts.categoryData}
+                        ageGroupData={charts.ageGroupData}
+                    />
                 </motion.section>
             </motion.div>
 
@@ -156,13 +193,4 @@ export function Voters() {
             />
         </>
     );
-}
-
-function getLargestCategory(voters: Voter[]) {
-    const counts = voters.reduce<Record<string, number>>((result, voter) => {
-        result[voter.category] = (result[voter.category] || 0) + 1;
-        return result;
-    }, {});
-
-    return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "-";
 }

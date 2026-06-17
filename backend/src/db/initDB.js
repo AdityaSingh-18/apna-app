@@ -53,9 +53,10 @@ export const initDB = async () => {
             name VARCHAR(255) NOT NULL,
             age INTEGER NOT NULL,
             gender VARCHAR(20),
-
+            contact VARCHAR(13) NOT NULL CHECK (contact ~ '^([+]91)?[0-9]{10}$'),
+            
+            address TEXT NOT NULL,
             category VARCHAR(20),
-            location TEXT NOT NULL,
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()

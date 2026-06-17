@@ -88,7 +88,7 @@ function SidebarContent({
             <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
                 <div>
                     <h1 className="text-base font-bold tracking-tight text-white">
-                        Apna App
+                        Apna Yath
                     </h1>
 
                     <p className="text-xs font-medium text-slate-400">

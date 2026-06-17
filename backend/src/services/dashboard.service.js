@@ -1,58 +1,65 @@
 import { pool } from "../db/pool.js";
 
-export const getTotalVoters = async () => {
-    const result = await pool.query(`
-        SELECT COUNT(*) as result
-        FROM voters
-    `);
+export const getDashboardStats = async () => {
+    const [
+        totalVoters,
+        totalBooths,
+        criticalBooths,
+        publicMood,
+    ] = await Promise.all([
+        pool.query(`
+            SELECT COUNT(*)::INT AS result
+            FROM voters
+        `),
 
-    return Number(result.rows[0]?.result ?? 0);
-};
+        pool.query(`
+            SELECT COUNT(*)::INT as result
+            FROM booths
+        `),
 
-export const getTotalBooths = async () => {
-    const result = await pool.query(`
-        SELECT COUNT(*) as result
-        FROM booths
-    `);
+        pool.query(`
+            SELECT COUNT(*)::INT as result
+            FROM booths
+            WHERE status = 'Critical'
+        `),
 
-    return Number(result.rows[0]?.result ?? 0);
-};
+        pool.query(`
+            SELECT COALESCE(
+                ROUND(
+                    AVG(
+                        (
+                            positive +
+                            neutral +
+                            negative
+                        ) / 3.0
+                    )
+                ),
+                0
+            ) as result
+            FROM sentiment_overview
+        `),
+    ]);
 
-export const getCriticalBoothsCount = async () => {
-    const result = await pool.query(`
-        SELECT COUNT(*) as result
-        FROM booths
-        WHERE status = 'Critical'
-    `);
+    return {
+        totalVoters:
+            totalVoters.rows[0]?.result ?? 0,
 
-    return Number(result.rows[0]?.result ?? 0);
-};
+        totalBooths:
+            totalBooths.rows[0]?.result ?? 0,
 
-export const getPublicMood = async () => {
-    const result = await pool.query(`
-        SELECT COALESCE(
-            ROUND(
-                AVG(
-                    (
-                        positive +
-                        neutral +
-                        negative
-                    ) / 3.0
-                )
-            ),
-            0
-        ) as result
-        FROM sentiment_overview
-    `);
+        criticalBooths:
+            criticalBooths.rows[0]?.result ?? 0,
 
-    return Number(result.rows[0]?.result ?? 0);
+        publicMood:
+            publicMood.rows[0]?.category ?? '-',
+    };
 };
 
 export const getVotersCategoryDistribution = async () => {
     const result = await pool.query(`
         SELECT
             category as label,
-            COUNT(*)::INTEGER as value
+            COUNT(*)::INT as value
         FROM voters
         GROUP BY category
     `);
@@ -64,7 +71,7 @@ export const getTurnoutByRegion = async () => {
     const result = await pool.query(`
         SELECT
             region as label,
-            ROUND(AVG(turnout))::INTEGER as value
+            ROUND(AVG(turnout))::INT as value
         FROM booths
         GROUP BY region
     `);
@@ -102,7 +109,7 @@ export const getBoothStatusData = async () => {
     const result = await pool.query(`
         SELECT
             status as label,
-            COUNT(*)::INTEGER as value
+            COUNT(*)::INT as value
         FROM booths
         GROUP BY status
     `);
@@ -114,7 +121,7 @@ export const getBoothPerformanceData = async () => {
     const result = await pool.query(`
         SELECT
             region as label,
-            ROUND(AVG(turnout))::INTEGER as value
+            ROUND(AVG(turnout))::INT as value
         FROM booths
         GROUP BY region
         ORDER BY ROUND(AVG(turnout)) DESC

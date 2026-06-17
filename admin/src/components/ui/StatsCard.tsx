@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import type { Icon } from '@/types/index';
 
-type KpiCardItem = {
+type StatsCardItem = {
     title: string;
     value: string;
     subtext: string;
@@ -10,19 +10,19 @@ type KpiCardItem = {
     borderColor: string;
 };
 
-type KpiCardProps = {
-    kpiData: KpiCardItem[];
+type StatsCardProps = {
+    statsData: StatsCardItem[];
     loading?: boolean;
 };
 
-export const KpiCard = ({
-    kpiData,
+export const StatsCard = ({
+    statsData,
     loading = false,
-}: KpiCardProps) => {
+}: StatsCardProps) => {
     return (
         <section className="mb-6">
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                {kpiData.map(kpi => {
+                {statsData.map(kpi => {
                     const Icon = kpi.icon;
 
                     return (
@@ -45,7 +45,7 @@ export const KpiCard = ({
                                     </p>
 
                                     {loading ? (
-                                        <div className="mt-2 h-9 w-16 animate-pulse rounded-md bg-slate-200" />
+                                        <div className="mt-2 h-9 w-12 animate-pulse rounded-md bg-slate-200" />
                                     ) : (
                                         <h3
                                             className={`mt-2 text-3xl font-semibold ${kpi.textColor}`}

@@ -33,7 +33,7 @@ export const IssuesAndStrategies = ({
                 }
             />
 
-            <div className="grid gap-6 xl:grid-cols-2">
+            <div className="grid gap-6 xl:grid-cols-2 min-h-100">
                 <Panel
                     title="Major Issues"
                     description="Issue severity from active field and sentiment data."

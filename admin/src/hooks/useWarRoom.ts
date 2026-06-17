@@ -4,43 +4,45 @@ import { AlertTriangle, CircleAlert, Target, TrendingUp } from 'lucide-react';
 import { warRoomApi } from '@/api/warRoomApi';
 import type { MajorIssue, KeyStrategy } from '@/types/warRoom';
 
+const defaultWarRoomStats = [
+    {
+        title: 'Top Issue',
+        value: '0%',
+        subtext: 'Highest issue score',
+        icon: AlertTriangle,
+        textColor: 'text-red-600',
+        borderColor: 'border-red-500',
+    },
+    {
+        title: 'High Priority Issues',
+        value: '0%',
+        subtext: 'Marked high priority',
+        icon: CircleAlert,
+        textColor: 'text-purple-600',
+        borderColor: 'border-purple-500',
+    },
+    {
+        title: 'Strategies',
+        value: '0',
+        subtext: 'Active strategies',
+        icon: Target,
+        textColor: 'text-emerald-600',
+        borderColor: 'border-emerald-500',
+    },
+    {
+        title: 'Progress',
+        value: '0%',
+        subtext: 'Avg. strategy progress',
+        icon: TrendingUp,
+        textColor: 'text-amber-600',
+        borderColor: 'border-amber-500',
+    },
+];
+
 export const useWarRoom = () => {
     const [loading, setLoading] = useState(true);
 
-    const [kpis, setKpis] = useState([
-        {
-            title: 'Top Issue',
-            value: '0%',
-            subtext: 'Highest issue score',
-            icon: AlertTriangle,
-            textColor: 'text-red-600',
-            borderColor: 'border-red-500',
-        },
-        {
-            title: 'High Priority Issues',
-            value: '0%',
-            subtext: 'Marked high priority',
-            icon: CircleAlert,
-            textColor: 'text-purple-600',
-            borderColor: 'border-purple-500',
-        },
-        {
-            title: 'Strategies',
-            value: '0',
-            subtext: 'Active strategies',
-            icon: Target,
-            textColor: 'text-emerald-600',
-            borderColor: 'border-emerald-500',
-        },
-        {
-            title: 'Progress',
-            value: '0%',
-            subtext: 'Avg. strategy progress',
-            icon: TrendingUp,
-            textColor: 'text-amber-600',
-            borderColor: 'border-amber-500',
-        },
-    ]);
+    const [stats, setStats] = useState(defaultWarRoomStats);
 
     const [issues, setIssues] = useState<MajorIssue[]>([]);
     const [strategies, setStrategies] = useState<KeyStrategy[]>([]);
@@ -50,26 +52,26 @@ export const useWarRoom = () => {
             setLoading(true);
 
             const [
-                topIssue,
-                highPriorityIssues,
-                activeStrategies,
-                avgStrategyProgress,
+                warRoomStats,
                 issuesRes,
                 strategiesRes,
             ] = await Promise.all([
-                warRoomApi.getTopIssue(),
-                warRoomApi.getHighPriorityIssues(),
-                warRoomApi.getActiveStrategy(),
-                warRoomApi.getAvgProgress(),
+                warRoomApi.getWarRoomStats(),
                 warRoomApi.getIssues(),
                 warRoomApi.getStrategies(),
             ]);
 
+            const {
+                topIssue,
+                highPriorityIssues,
+                activeStrategies,
+                avgStrategyProgress
+            } = warRoomStats.result;
 
-            setKpis([
+            setStats([
                 {
                     title: 'Top Issue',
-                    value: `${topIssue.result}%`,
+                    value: `${topIssue}%`,
                     subtext: 'Highest issue score',
                     icon: AlertTriangle,
                     textColor: 'text-red-600',
@@ -77,7 +79,7 @@ export const useWarRoom = () => {
                 },
                 {
                     title: 'High Priority Issues',
-                    value: String(highPriorityIssues.result),
+                    value: String(highPriorityIssues),
                     subtext: 'Marked high priority',
                     icon: AlertTriangle,
                     textColor: 'text-purple-600',
@@ -85,7 +87,7 @@ export const useWarRoom = () => {
                 },
                 {
                     title: 'Strategies',
-                    value: String(activeStrategies.result),
+                    value: String(activeStrategies),
                     subtext: 'Active strategies',
                     icon: Target,
                     textColor: 'text-emerald-600',
@@ -93,7 +95,7 @@ export const useWarRoom = () => {
                 },
                 {
                     title: 'Progress',
-                    value: `${avgStrategyProgress.result}%`,
+                    value: `${avgStrategyProgress}%`,
                     subtext: 'Avg. strategy progress',
                     icon: TrendingUp,
                     textColor: 'text-amber-600',
@@ -148,7 +150,7 @@ export const useWarRoom = () => {
 
     return {
         loading,
-        kpis,
+        stats,
 
         issues,
         strategies,
