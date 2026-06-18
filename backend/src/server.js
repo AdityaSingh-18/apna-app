@@ -6,6 +6,7 @@ import { initDB } from "./db/initDb.js";
 import { dashboardRoute } from "./routes/dashboard.route.js";
 import { warRoomRoute } from "./routes/warRoom.route.js";
 import { votersRoute } from "./routes/voters.route.js";
+import { boothsRoute } from "./routes/booths.route.js";
 
 const fastify = Fastify({
     logger: false,
@@ -30,6 +31,7 @@ await fastify.register(cors, {
 fastify.register(dashboardRoute, { prefix: "/api" });
 fastify.register(warRoomRoute, { prefix: "/api" });
 fastify.register(votersRoute, { prefix: "/api" });
+fastify.register(boothsRoute, { prefix: "/api" });
 
 const start = async () => {
     try {

@@ -18,18 +18,12 @@ type BoothFormModalProps = {
     onSave: (booth: Booth) => void;
 };
 
-type BoothFormProps = {
-    booth?: Booth;
-    onClose: () => void;
-    onSave: (booth: Booth) => void;
-}
-
 export const BoothFormModal = ({
     modal,
     onClose,
     onSave,
 }: BoothFormModalProps) => {
-    if (!modal)     return null;
+    if (!modal) return null;
 
     return (
         <Modal
@@ -44,25 +38,56 @@ export const BoothFormModal = ({
             />
         </Modal>
     );
-}
+};
 
 function BoothForm({
     booth,
     onClose,
     onSave,
-}: BoothFormProps) {
-    const [form, setForm] = useState<Booth>(
-        booth ?? {
-            id: Date.now(),
-            boothNumber: '',
-            location: '',
-            area: 'North',
-            totalVoters: 0,
-            votedCount: 0,
-            performance: 'Unknown',
-            status: 'Pending',
-        }
-    );
+}: {
+    booth?: Booth;
+    onClose: () => void;
+    onSave: (booth: Booth) => void;
+}) {
+    const [form, setForm] = useState({
+        id: booth?.id ?? Date.now(),
+        boothNumber: booth?.boothNumber ?? '',
+        location: booth?.location ?? '',
+        region: booth?.region ?? 'North',
+        totalVoters: booth?.totalVoters?.toString() ?? '',
+        votedCount: booth?.votedCount?.toString() ?? '',
+        performance: booth?.performance ?? 'Unknown',
+        status: booth?.status ?? 'Pending',
+    });
+
+    const handleNumberChange = (
+        key: 'totalVoters' | 'votedCount',
+        value: string
+    ) => {
+        const cleaned = value.replace(/[^0-9]/g, '');
+
+        setForm(prev => ({
+            ...prev,
+            [key]: cleaned,
+        }));
+    };
+
+    const handleSave = () => {
+        const payload: Booth = {
+            id: form.id,
+            boothNumber: form.boothNumber,
+            location: form.location,
+            region: form.region,
+            totalVoters: Number(form.totalVoters) || 0,
+            votedCount: Number(form.votedCount) || 0,
+            performance: form.performance as BoothPerformance,
+            status: form.status as BoothStatus,
+            turnout: 0, // backend will calculate
+        };
+
+        onSave(payload);
+        onClose();
+    };
 
     return (
         <form className="space-y-4">
@@ -71,21 +96,21 @@ function BoothForm({
                     label="Booth Number"
                     value={form.boothNumber}
                     onChange={value =>
-                        setForm({
-                            ...form,
+                        setForm(prev => ({
+                            ...prev,
                             boothNumber: value,
-                        })
+                        }))
                     }
                 />
 
                 <FormInput
                     label="Area"
-                    value={form.area}
+                    value={form.region}
                     onChange={value =>
-                        setForm({
-                            ...form,
-                            area: value,
-                        })
+                        setForm(prev => ({
+                            ...prev,
+                            region: value,
+                        }))
                     }
                 />
             </div>
@@ -94,33 +119,27 @@ function BoothForm({
                 label="Location"
                 value={form.location}
                 onChange={value =>
-                    setForm({
-                        ...form,
+                    setForm(prev => ({
+                        ...prev,
                         location: value,
-                    })
+                    }))
                 }
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormInput
                     label="Total Voters"
-                    value={String(form.totalVoters)}
+                    value={form.totalVoters}
                     onChange={value =>
-                        setForm({
-                            ...form,
-                            totalVoters: Number(value) || 0,
-                        })
+                        handleNumberChange('totalVoters', value)
                     }
                 />
 
                 <FormInput
                     label="Voted Count"
-                    value={String(form.votedCount)}
+                    value={form.votedCount}
                     onChange={value =>
-                        setForm({
-                            ...form,
-                            votedCount: Number(value) || 0,
-                        })
+                        handleNumberChange('votedCount', value)
                     }
                 />
             </div>
@@ -131,10 +150,10 @@ function BoothForm({
                     value={form.performance}
                     options={['Strong', 'Moderate', 'Weak', 'Unknown']}
                     onChange={value =>
-                        setForm({
-                            ...form,
+                        setForm(prev => ({
+                            ...prev,
                             performance: value as BoothPerformance,
-                        })
+                        }))
                     }
                 />
 
@@ -143,15 +162,15 @@ function BoothForm({
                     value={form.status}
                     options={['Active', 'Critical', 'Watch', 'Pending']}
                     onChange={value =>
-                        setForm({
-                            ...form,
+                        setForm(prev => ({
+                            ...prev,
                             status: value as BoothStatus,
-                        })
+                        }))
                     }
                 />
             </div>
 
-            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
+            <ModalActions onClose={onClose} onSave={handleSave} />
         </form>
     );
 }

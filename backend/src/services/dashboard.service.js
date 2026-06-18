@@ -57,11 +57,32 @@ export const getDashboardStats = async () => {
 
 export const getVotersCategoryDistribution = async () => {
     const result = await pool.query(`
+        WITH categories AS (
+            SELECT 'GEN' AS label
+            UNION ALL
+            SELECT 'OBC'
+            UNION ALL
+            SELECT 'SC'
+            UNION ALL
+            SELECT 'ST'
+        )
         SELECT
-            category as label,
-            COUNT(*)::INT as value
-        FROM voters
-        GROUP BY category
+            c.label,
+            COALESCE(v.value, 0)::INT AS value
+        FROM categories c
+        LEFT JOIN (
+            SELECT
+                category AS label,
+                COUNT(*) AS value
+            FROM voters
+            GROUP BY category
+        ) v ON c.label = v.label
+        ORDER BY CASE c.label
+            WHEN 'GEN' THEN 1
+            WHEN 'OBC' THEN 2
+            WHEN 'SC' THEN 3
+            WHEN 'ST' THEN 4
+        END
     `);
 
     return result.rows;
@@ -70,10 +91,23 @@ export const getVotersCategoryDistribution = async () => {
 export const getTurnoutByRegion = async () => {
     const result = await pool.query(`
         SELECT
-            region as label,
-            ROUND(AVG(turnout))::INT as value
-        FROM booths
-        GROUP BY region
+            regions.label,
+            COALESCE(ROUND(AVG(b.turnout)), 0)::INT AS value
+        FROM (
+            VALUES
+                ('North'),
+                ('Central'),
+                ('South')
+        ) AS regions(label)
+        LEFT JOIN booths b
+            ON b.region = regions.label
+        GROUP BY regions.label
+        ORDER BY
+            CASE regions.label
+                WHEN 'North' THEN 1
+                WHEN 'Central' THEN 2
+                WHEN 'South' THEN 3
+            END
     `);
 
     return result.rows;
@@ -107,11 +141,26 @@ export const getTopStrategies = async () => {
 
 export const getBoothStatusData = async () => {
     const result = await pool.query(`
-        SELECT
-            status as label,
-            COUNT(*)::INT as value
-        FROM booths
-        GROUP BY status
+       SELECT
+            statuses.label,
+            COALESCE(COUNT(b.status), 0)::INT AS value
+        FROM (
+            VALUES
+                ('Active'),
+                ('Critical'),
+                ('Watch'),
+                ('Pending')
+        ) AS statuses(label)
+        LEFT JOIN booths b
+            ON b.status = statuses.label
+        GROUP BY statuses.label
+        ORDER BY
+            CASE statuses.label
+                WHEN 'Active' THEN 1
+                WHEN 'Critical' THEN 2
+                WHEN 'Watch' THEN 3
+                WHEN 'Pending' THEN 4
+            END;
     `);
 
     return result.rows;
@@ -120,11 +169,25 @@ export const getBoothStatusData = async () => {
 export const getBoothPerformanceData = async () => {
     const result = await pool.query(`
         SELECT
-            region as label,
-            ROUND(AVG(turnout))::INT as value
-        FROM booths
-        GROUP BY region
-        ORDER BY ROUND(AVG(turnout)) DESC
+            performances.label,
+            COALESCE(COUNT(b.performance), 0)::INT AS value
+        FROM (
+            VALUES
+                ('Strong'),
+                ('Moderate'),
+                ('Weak'),
+                ('Unknown')
+        ) AS performances(label)
+        LEFT JOIN booths b
+            ON b.performance = performances.label
+        GROUP BY performances.label
+        ORDER BY
+            CASE performances.label
+                WHEN 'Strong' THEN 1
+                WHEN 'Moderate' THEN 2
+                WHEN 'Weak' THEN 3
+                WHEN 'Unknown' THEN 4
+            END;
     `);
     
     return result.rows;
@@ -136,8 +199,7 @@ export const getCriticalBoothsData = async () => {
             booth_number AS booth,
             location,
             turnout,
-            status,
-            weekly_change AS change
+            status
         FROM booths
         WHERE status IN ('Critical', 'Pending')
         ORDER BY turnout ASC
@@ -148,16 +210,25 @@ export const getCriticalBoothsData = async () => {
     
 export const getSentimentBreakdown = async () => {
     const result = await pool.query(`
-        SELECT
-            positive,
-            neutral,
-            negative
+        SELECT 'Positive' AS label, positive AS value
         FROM sentiment_overview
+
+        UNION ALL
+
+        SELECT 'Neutral' AS label, neutral AS value
+        FROM sentiment_overview
+
+        UNION ALL
+
+        SELECT 'Negative' AS label, negative AS value
+        FROM sentiment_overview
+
         ORDER BY
-            positive DESC,
-            neutral DESC,
-            negative DESC
-        LIMIT 1
+            CASE label
+                WHEN 'Positive' THEN 1
+                WHEN 'Neutral' THEN 2
+                WHEN 'Negative' THEN 3
+            END;
     `);
 
     return result.rows[0] ?? {

@@ -14,11 +14,11 @@ export const Topbar = ({
     onMenuPress,
 }: TopbarProps) => {
     return (
-        <header className="flex items-center border-b border-slate-200 bg-white p-4 sm:px-6">
+        <header className="sticky top-0 z-50 flex items-center border-b border-slate-200 bg-white p-4 sm:px-6">
             <button
                 type="button"
                 onClick={onMenuPress}
-                className="mr-3 rounded-lg p-2 text-slate-700 hover:bg-slate-100 transition-colors lg:hidden"
+                className="mr-3 cursor-pointer rounded-lg p-2 text-slate-700 hover:bg-slate-100 transition-colors lg:hidden"
             >
                 <Menu
                     size={22}

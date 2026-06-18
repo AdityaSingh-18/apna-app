@@ -17,7 +17,7 @@ import type { DeleteModalState } from "@/types";
 
 import { useVoters } from "@/hooks/useVoters";
 
-export function Voters() {
+export const Voters = () => {
     const {
         loading,
         stats,
@@ -26,6 +26,7 @@ export function Voters() {
         charts,
 
         page,
+        found,
         total,
         totalPages,
         setPage,
@@ -50,31 +51,20 @@ export function Voters() {
         deleteVoter,
     } = useVoters();
 
-    const [formModal, setFormModal] =
-        useState<VoterFormModalState>(null);
-
-    const [deleteModal, setDeleteModal] =
-        useState<DeleteModalState>(null);
-
-    const [showUploadModal, setShowUploadModal] =
-        useState(false);
+    const [formModal, setFormModal] = useState<VoterFormModalState>(null);
+    const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
+    const [showUploadModal, setShowUploadModal] = useState(false);
 
     async function handleSaveVoter(voter: Voter) {
         try {
             if (formModal?.mode === "edit" && voter.id) {
-                await updateVoter(
-                    voter.id,
-                    voter
-                );
+                await updateVoter(voter.id, voter);
             } 
             else {
                 await createVoter(voter);
             }
         } catch (err) {
-            console.error(
-                "Save voter failed",
-                err
-            );
+            console.error("Save voter failed", err);
         }
 
         setFormModal(null);
@@ -84,15 +74,10 @@ export function Voters() {
         if (!deleteModal)   return;
 
         try {
-            await deleteVoter(
-                deleteModal.id
-            );
+            await deleteVoter(deleteModal.id);
         } 
         catch (err) {
-            console.error(
-                "Delete voter failed",
-                err
-            );
+            console.error("Delete voter failed", err);
         }
 
         setDeleteModal(null);
@@ -124,9 +109,10 @@ export function Voters() {
                         voters={voters}
 
                         page={page}
+                        found={found}
                         total={total}
                         totalPages={totalPages}
-                        onPageChange={setPage}
+                        setPage={setPage}
 
                         searchQuery={searchInput}
                         onSearchChange={setSearchInput}

@@ -20,15 +20,15 @@ import type { ChartData } from '@/types';
 import { EmptyState } from '../ui/EmptyState';
 
 type BoothMonitoringProps = {
-    criticalBoothsData: any[];
     boothStatusData: ChartData[];
     boothPerformanceData: ChartData[];
+    criticalBoothsData: any[];
 };
 
 export const BoothMonitoring = ({
-    criticalBoothsData,
     boothStatusData,
     boothPerformanceData,
+    criticalBoothsData,
 }: BoothMonitoringProps) => {
     const navigate = useNavigate();
 
@@ -95,7 +95,7 @@ export const BoothMonitoring = ({
                             icon={AlertTriangle}
                         />
                     ) : (
-                        <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-md shadow-slate-300">
+                        <div className="overflow-hidden rounded-2xl h-100 overflow-y-auto border border-slate-200 shadow-md shadow-slate-300">
                             <div className="overflow-x-auto">
 
                                 <table className="w-full min-w-[780px] table-fixed text-center">

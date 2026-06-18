@@ -27,8 +27,8 @@ const defaultDashboardStats = [
         value: '0',
         subtext: 'Booths under tracking',
         icon: Vote,
-        textColor: 'text-emerald-600',
-        borderColor: 'border-emerald-600',
+        textColor: 'text-green-600',
+        borderColor: 'border-green-600',
     },
     {
         title: 'Critical Booths',
@@ -71,38 +71,66 @@ export const useDashboard = () => {
         fetchDashboard();
     }, []);
 
+    const safe = async <T>(promise: Promise<T>, fallback: T): Promise<T> => {
+        try {
+            return await promise;
+        }
+        catch (error) {
+            console.error(error);
+            return fallback;
+        }
+    };
+
     const fetchDashboard = async () => {
         try {
             const [
-                dashboardStats,
-                
+                statsRes,
+
                 categories,
                 turnout,
-                
+
                 issuesData,
                 strategiesData,
-                
-                criticalBoothsData,
+
                 boothStatus,
                 boothPerformance,
+                criticalBoothsData,
 
                 sentiment,
                 trending,
             ] = await Promise.all([
-                dashboardApi.getDashboardStats(),
-                
-                dashboardApi.getVotersCategoryData(),
-                dashboardApi.getTurnoutByRegionData(),
-                
-                dashboardApi.getTopIssues(),
-                dashboardApi.getTopStrategies(),
+                safe(
+                    dashboardApi.getDashboardStats(), {
+                        result: {
+                            totalVoters: 0,
+                            totalBooths: 0,
+                            criticalBooths: 0,
+                            publicMood: 0,
+                        },
+                    }
+                ),
 
-                dashboardApi.getBoothStatusData(),
-                dashboardApi.getBoothPerformanceData(),
-                dashboardApi.getCriticalBoothsData(),
+                safe(dashboardApi.getVotersCategoryData(), []),
+                safe(dashboardApi.getTurnoutByRegionData(), []),
 
-                dashboardApi.getSentimentBreakdown(),
-                dashboardApi.getTrendingTopics(),
+                safe(dashboardApi.getTopIssues(), []),
+                safe(dashboardApi.getTopStrategies(), []),
+
+                safe(dashboardApi.getBoothStatusData(), []),
+                safe(dashboardApi.getBoothPerformanceData(), []),
+                safe(dashboardApi.getCriticalBoothsData(), { 
+                    result: [] 
+                }),
+
+                safe(
+                    dashboardApi.getSentimentBreakdown(), {
+                        positive: 0,
+                        neutral: 0,
+                        negative: 0,
+                    }
+                ),
+
+                safe(dashboardApi.getTrendingTopics(), []),
             ]);
 
             const {
@@ -110,7 +138,7 @@ export const useDashboard = () => {
                 totalBooths,
                 criticalBooths,
                 publicMood,
-            } = dashboardStats.result;
+            } = statsRes.result;
 
             setStats([
                 {
@@ -126,8 +154,8 @@ export const useDashboard = () => {
                     value: String(totalBooths),
                     subtext: 'Booths under tracking',
                     icon: Vote,
-                    textColor: 'text-emerald-600',
-                    borderColor: 'border-emerald-600',
+                    textColor: 'text-green-600',
+                    borderColor: 'border-green-600',
                 },
                 {
                     title: 'Critical Booths',
@@ -171,11 +199,29 @@ export const useDashboard = () => {
             );
 
             setTurnoutByRegionData(
-                turnout.map((item: any) => ({
+                turnout.map((item: ChartData) => ({
                     ...item,
-                    color: '',
-                    bgColor: 'bg-blue-600',
-                    hoverColor: 'hover:bg-blue-700',
+
+                    color:
+                        item.label === 'North'
+                            ? '#22C55E'
+                            : item.label === 'Central'
+                            ? '#2563EB'
+                            : '#F59E0B',
+
+                    bgColor:
+                        item.label === 'North'
+                            ? 'bg-green-500'
+                            : item.label === 'Central'
+                            ? 'bg-blue-500'
+                            : 'bg-amber-500',
+
+                    hoverColor:
+                        item.label === 'North'
+                            ? 'hover:bg-green-600'
+                            : item.label === 'Central'
+                            ? 'hover:bg-blue-600'
+                            : 'hover:bg-amber-600',
                 }))
             );
 
@@ -194,14 +240,94 @@ export const useDashboard = () => {
                     title: item.title,
                     value: item.progress,
                     icon: Target,
-                    textColor: 'text-emerald-600',
-                    bgColor: 'bg-emerald-500',
+                    textColor: 'text-green-600',
+                    bgColor: 'bg-green-500',
                 }))
             );
 
-            setCriticalBoothsData(criticalBoothsData.result);
-            setBoothStatusData(boothStatus.result);
-            setBoothPerformanceData(boothPerformance.result);
+            setBoothStatusData(
+                boothStatus.result.map((item: ChartData) => ({
+                    ...item,
+
+                    color: '',
+
+                    bgColor:
+                        item.label === 'Active'
+                            ? 'bg-green-500'
+                            : item.label === 'Critical'
+                            ? 'bg-red-500'
+                            : item.label === 'Watch'
+                            ? 'bg-amber-500'
+                            : 'bg-slate-400',
+
+                    hoverColor:
+                        item.label === 'Active'
+                            ? 'hover:bg-green-600'
+                            : item.label === 'Critical'
+                            ? 'hover:bg-red-600'
+                            : item.label === 'Watch'
+                            ? 'hover:bg-amber-600'
+                            : 'hover:bg-slate-500',
+                }))
+            );
+
+            setBoothPerformanceData(
+                boothPerformance.result.map((item: ChartData) => ({
+                    ...item,
+
+                    color:
+                        item.label === 'Strong'
+                            ? '#22C55E'
+                            : item.label === 'Moderate'
+                            ? '#2563EB'
+                            : item.label === 'Weak'
+                            ? '#EF4444'
+                            : '#94A3B8',
+
+                    bgColor:
+                        item.label === 'Strong'
+                            ? 'bg-green-500'
+                            : item.label === 'Moderate'
+                            ? 'bg-blue-600'
+                            : item.label === 'Weak'
+                            ? 'bg-red-500'
+                            : 'bg-slate-400',
+
+                    hoverColor:
+                        item.label === 'Strong'
+                            ? 'hover:bg-green-600'
+                            : item.label === 'Moderate'
+                            ? 'hover:bg-blue-700'
+                            : item.label === 'Weak'
+                            ? 'hover:bg-red-600'
+                            : 'hover:bg-slate-500',
+                }))
+            );
+            
+            setCriticalBoothsData(
+                criticalBoothsData.result.map(
+                    (item: any) => ({
+                        ...item,
+                        bgColor:
+                            item.label === 'Active'
+                                ? 'bg-green-500'
+                                : item.label === 'Critical'
+                                ? 'bg-red-500'
+                                : item.label === 'Watch'
+                                ? 'bg-amber-500'
+                                : 'bg-slate-400',
+
+                        hoverColor:
+                            item.label === 'Active'
+                                ? 'hover:bg-green-600'
+                                : item.label === 'Critical'
+                                ? 'hover:bg-red-600'
+                                : item.label === 'Watch'
+                                ? 'hover:bg-amber-600'
+                                : 'hover:bg-slate-500',
+                    })
+                )
+            );
 
             setSentimentData([
                 {
@@ -253,9 +379,9 @@ export const useDashboard = () => {
         issues,
         strategies,
 
-        criticalBoothsData,
         boothStatusData,
         boothPerformanceData,
+        criticalBoothsData,
 
         sentimentData,
         trendingTopicsData,

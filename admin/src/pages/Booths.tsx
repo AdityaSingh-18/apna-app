@@ -1,14 +1,9 @@
 import { useState } from 'react';
 
 import { motion } from 'framer-motion';
-import {
-    AlertTriangle,
-    CheckCircle2,
-    Landmark,
-    TrendingUp,
-} from 'lucide-react';
 
-import { boothsData } from '@/data/boothsData';
+import { useBooths } from '@/hooks/useBooths';
+
 import { DeleteModal } from '@/components/ui/DeleteModal';
 import { BoothFormModal } from '@/components/booths/BoothFormModal';
 import { BoothsCards } from '@/components/booths/BoothsCards';
@@ -23,94 +18,74 @@ import type {
 } from '../types/booths';
 import type { DeleteModalState } from '../types/index';
 
-export function Booths() {
-    const [booths, setBooths] = useState<Booth[]>(boothsData);
-    const [chartBooths, setChartBooths] = useState<Booth[]>(boothsData);
+export const Booths = () => {
+    const {
+        loading,
+        stats,
+
+        booths,
+        charts,
+
+        page,
+        found,
+        total,
+        totalPages,
+        setPage,
+
+        searchInput,
+        setSearchInput,
+
+        status,
+        setStatus,
+
+        performance,
+        setPerformance,
+
+        minTurnout,
+        setMinTurnout,
+
+        maxTurnout,
+        setMaxTurnout,
+
+        createBooth,
+        updateBooth,
+        deleteBooth,
+    } = useBooths();
+
     const [formModal, setFormModal] = useState<BoothFormModalState>(null);
     const [deleteModal, setDeleteModal] = useState<DeleteModalState>(null);
 
-    const activeBooths = booths.filter(
-        booth => booth.status === 'Active'
-    ).length;
-
-    const criticalBooths = booths.filter(
-        booth => booth.status === 'Critical'
-    ).length;
-
-    const averageTurnout =
-        booths.length > 0
-            ? Math.round(
-                  booths.reduce(
-                      (total, booth) => total + getTurnoutPercentage(booth),
-                      0
-                  ) / booths.length
-              )
-            : 0;
-
-    function handleSaveBooth(booth: Booth) {
-        if (formModal?.mode === 'edit') {
-            setBooths(current =>
-                current.map(item => (item.id === booth.id ? booth : item))
+    async function handleSaveBooth(booth: Booth) {
+        try{
+            if (formModal?.mode === 'edit' && booth.id) {
+                await updateBooth(booth.id, booth);
+            } 
+            else {
+                await createBooth(booth);
+            }
+        }
+        catch (err) {
+            console.error(
+                "Save voter failed",
+                err
             );
-        } else {
-            setBooths(current => [
-                {
-                    ...booth,
-                    id: Date.now(),
-                },
-                ...current,
-            ]);
         }
 
         setFormModal(null);
     }
 
-    function handleDeleteBooth() {
-        if (!deleteModal) {
-            return;
+    async function handleDeleteBooth() {
+        if (!deleteModal)   return;
+
+        try{
+            await deleteBooth(deleteModal.id);
         }
-
-        setBooths(current =>
-            current.filter(booth => booth.id !== deleteModal.id)
-        );
-
+        catch (err) {
+            console.error("Delete booth failed", err);
+        }
+            
         setDeleteModal(null);
     }
-
-    const BoothKpiData = [
-        {
-            title: 'Total Booths',
-            value: String(booths.length),
-            subtext: 'Booths under tracking',
-            icon: Landmark,
-            textColor: 'text-blue-600',
-            borderColor: 'border-blue-500',
-        },
-        {
-            title: 'Active Booths',
-            value: String(activeBooths),
-            subtext: 'Status marked active',
-            icon: CheckCircle2,
-            textColor: 'text-emerald-600',
-            borderColor: 'border-emerald-500',
-        },
-        {
-            title: 'Critical Booths',
-            value: String(criticalBooths),
-            subtext: 'Urgent booth attention',
-            icon: AlertTriangle,
-            textColor: 'text-red-600',
-            borderColor: 'border-red-500',
-        },
-        {
-            title: 'Avg. Turnout',
-            value: `${averageTurnout}%`,
-            subtext: 'Average voted count',
-            icon: TrendingUp,
-            textColor: 'text-amber-600',
-            borderColor: 'border-amber-500',
-        },
-    ];
 
     return (
         <>
@@ -127,16 +102,40 @@ export function Booths() {
                         description="Booth records, turnout, performance and status tracking."
                     />
 
-                    <StatsCard statsData={BoothKpiData} />
+                    <StatsCard 
+                        statsData={stats} 
+                        loading={loading} 
+                    />
                 </motion.div>
 
                 <motion.section variants={fadeUpAnimation}>
                     <BoothsCards
                         booths={booths}
-                        onFilteredBoothsChange={setChartBooths}
+                        
+                        page={page}
+                        found={found}
+                        total={total}
+                        totalPages={totalPages}
+                        setPage={setPage}
+
+                        searchQuery={searchInput}
+                        onSearchChange={setSearchInput}
+
+                        status={status}
+                        setStatus={setStatus}
+
+                        performance={performance}
+                        setPerformance={setPerformance}
+
+                        minTurnout={minTurnout}
+                        setMinTurnout={setMinTurnout}
+
+                        maxTurnout={maxTurnout}
+                        setMaxTurnout={setMaxTurnout}
+
                         onAddBooth={() =>
-                            setFormModal({
-                                mode: 'add',
+                            setFormModal({ 
+                                mode: 'add' 
                             })
                         }
                         onEdit={booth =>
@@ -155,7 +154,11 @@ export function Booths() {
                 </motion.section>
 
                 <motion.section variants={fadeUpAnimation}>
-                    <BoothsCharts booths={chartBooths} />
+                    <BoothsCharts 
+                        statusData={charts.statusData}
+                        performanceData={charts.performanceData}
+                        regionTurnoutData={charts.regionTurnoutData} 
+                    />
                 </motion.section>
             </motion.div>
 
@@ -173,12 +176,4 @@ export function Booths() {
             />
         </>
     );
-}
-
-function getTurnoutPercentage(booth: Booth) {
-    if (booth.totalVoters <= 0) {
-        return 0;
-    }
-
-    return Math.round((booth.votedCount / booth.totalVoters) * 100);
 }

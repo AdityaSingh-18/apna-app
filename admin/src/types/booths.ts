@@ -5,9 +5,10 @@ export type Booth = {
     id: number;
     boothNumber: string;
     location: string;
-    area: string;
+    region: string;
     totalVoters: number;
     votedCount: number;
+    turnout:number;
     performance: BoothPerformance;
     status: BoothStatus;
 };
@@ -19,3 +20,18 @@ export type BoothFormModalState = {
     mode: 'add' | 'edit';
     booth?: Booth;
 } | null;
+
+export type BoothFilters = {
+    search?: string;
+
+    performance?: PerformanceFilter;
+    status?: StatusFilter;
+
+    minTurnout?: number;
+    maxTurnout?: number;
+};
+
+export type GetBoothsParams = BoothFilters & {
+    page?: number;
+    pageSize?: number;
+};

@@ -58,7 +58,7 @@ export const getVotersController = async (
         result: result.voters,
         pagination: {
             page: Number(page),
-            pageSize: Number(pageSize),
+            found: result.found,
             total: result.total,
             totalPages: result.totalPages,
         },

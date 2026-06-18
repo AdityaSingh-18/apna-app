@@ -49,7 +49,7 @@ export const Sidebar = ({
 }: SidebarProps) => {
     return (
         <>
-            <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 bg-slate-900 lg:block">
+            <aside className="sticky top-0 hidden h-screen w-64 shrink-0 bg-slate-900 lg:block">
                 <SidebarContent onClose={onClose} />
             </aside>
 
@@ -100,7 +100,7 @@ function SidebarContent({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white"
+                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
                     >
                         <X size={18} />
                     </button>

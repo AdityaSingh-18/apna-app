@@ -15,7 +15,7 @@ export const ActionButtons = ({
             <button
                 type="button"
                 onClick={onEdit}
-                className="rounded-lg p-2 text-slate-500 hover:text-white hover:bg-blue-600 cursor-pointer transition-colors"
+                className="rounded-lg p-1.5 text-blue-500 hover:text-white hover:bg-blue-600 cursor-pointer transition-colors"
             >
                 <Edit size={16} />
             </button>
@@ -23,7 +23,7 @@ export const ActionButtons = ({
             <button
                 type="button"
                 onClick={onDelete}
-                className="rounded-lg p-2 text-slate-500 hover:text-white hover:bg-red-600 cursor-pointer transition-colors"
+                className="rounded-lg p-1.5 text-red-500 hover:text-white hover:bg-red-600 cursor-pointer transition-colors"
             >
                 <Trash2 size={16} />
             </button>

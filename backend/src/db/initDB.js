@@ -77,13 +77,24 @@ export const initDB = async () => {
 
             turnout INTEGER DEFAULT 0
                 CHECK (turnout >= 0 AND turnout <= 100),
-            weekly_change INTEGER DEFAULT 0,
 
             status VARCHAR(50),
             performance VARCHAR(50),
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()
+        );
+    `);
+
+    // BOOTH TURNOUT HISTORY
+    await pool.query(`
+       CREATE TABLE IF NOT EXISTS booth_turnout_history (
+            id SERIAL PRIMARY KEY,
+            booth_id INTEGER NOT NULL REFERENCES booths(id) ON DELETE CASCADE,
+
+            turnout INTEGER NOT NULL CHECK (turnout >= 0 AND turnout <= 100),
+
+            created_at TIMESTAMP DEFAULT NOW()
         );
     `);
 
@@ -206,5 +217,10 @@ export const initDB = async () => {
     await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_sentiment_topics_user_id
         ON sentiment_topics(id);
+    `);
+
+    await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_booth_history_booth_time
+        ON booth_turnout_history (booth_id, created_at DESC);
     `);
 };

@@ -71,6 +71,7 @@ export const useVoters = () => {
     const [voters, setVoters] = useState<Voter[]>([]);
     const [totalPages, setTotalPages] = useState(1);
     const [total, setTotal] = useState(0);
+    const [found, setFound] = useState(0);
 
     const [searchInput, setSearchInput] = useState('');
     const [search, setSearch] = useState('');
@@ -134,19 +135,9 @@ export const useVoters = () => {
                 votersRes,
                 chartsRes,
             ] = await Promise.all([
-                votersApi.getVotersStats(
-                    controller.signal
-                ),
-
-                votersApi.getVoters(
-                    params,
-                    controller.signal
-                ),
-
-                votersApi.getVotersCharts(
-                    filters,
-                    controller.signal
-                ),
+                votersApi.getVotersStats(controller.signal),
+                votersApi.getVoters(params, controller.signal),
+                votersApi.getVotersCharts(filters, controller.signal),
             ]);
 
             const {
@@ -192,14 +183,9 @@ export const useVoters = () => {
             ]);
 
             setVoters(votersRes.result);
-
-            setTotal(
-                votersRes.pagination.total
-            );
-
-            setTotalPages(
-                votersRes.pagination.totalPages
-            );
+            setFound(votersRes.pagination.found);
+            setTotal(votersRes.pagination.total);
+            setTotalPages(votersRes.pagination.totalPages);
 
             setCharts({
                 categoryData: chartsRes.result.categoryData.map(
@@ -339,7 +325,7 @@ export const useVoters = () => {
         charts,
 
         page,
-        pageSize,
+        found,
         total,
         totalPages,
         setPage,
@@ -362,7 +348,5 @@ export const useVoters = () => {
         createVoter,
         updateVoter,
         deleteVoter,
-
-        refetch: fetchVoters,
     };
 };

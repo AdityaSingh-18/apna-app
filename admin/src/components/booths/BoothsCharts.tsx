@@ -15,22 +15,23 @@ import { EmptyChart } from '../ui/EmptyChart';
 
 import mapImage from '@/assets/map.png';
 
-import type { Booth } from '@/types/booths';
-import { getTurnoutPercentage } from '@/utils';
+import type { ChartData } from '@/types';
 
 type BoothsChartsProps = {
-    booths: Booth[];
+    statusData: ChartData[];
+    performanceData: ChartData[];
+    regionTurnoutData: ChartData[];
 };
 
 export function BoothsCharts({
-    booths,
+    statusData,
+    performanceData,
+    regionTurnoutData,
 }: BoothsChartsProps) {
-    const statusData = getStatusData(booths);
-    const performanceData = getPerformanceData(booths);
-    const areaTurnoutData = getAreaTurnoutData(booths);
 
-    const hasBoothData = booths.length > 0;
-    const hasTurnoutData = areaTurnoutData.some(item => item.value > 0);
+    const hasStatusData = statusData.some(item => item.value > 0);
+    const hasPerformanceData = performanceData.some(item => item.value > 0);
+    const hasRegionTurnoutData = regionTurnoutData.some(item => item.value > 0);
 
     return (
         <section className="space-y-12">
@@ -43,7 +44,7 @@ export function BoothsCharts({
 
                 <div className="grid gap-6 xl:grid-cols-2">
                     <ChartPanel title="Status Distribution">
-                        {hasBoothData ? (
+                        {hasStatusData ? (
                             <BarChart data={statusData} />
                         ) : (
                             <EmptyChart
@@ -55,7 +56,7 @@ export function BoothsCharts({
                     </ChartPanel>
 
                     <ChartPanel title="Performance Distribution">
-                        {hasBoothData ? (
+                        {hasPerformanceData ? (
                             <>
                                 <div className="h-60">
                                     <PieChart data={performanceData} />
@@ -100,14 +101,8 @@ export function BoothsCharts({
                         </div>
 
                         <ChartPanel title="Turnout by Area">
-                            {hasBoothData && hasTurnoutData ? (
-                                <>
-                                    <div className="h-60">
-                                        <PieChart data={areaTurnoutData} />
-                                    </div>
-
-                                    <LegendRow data={areaTurnoutData} />
-                                </>
+                            {hasRegionTurnoutData ? (
+                                <BarChart data={regionTurnoutData} />
                             ) : (
                                 <EmptyChart
                                     text="No Turnout Data Available"
@@ -121,114 +116,4 @@ export function BoothsCharts({
             </section>
         </section>
     );
-}
-
-function getStatusData(booths: Booth[]) {
-    return [
-        {
-            label: 'Active',
-            value: booths.filter(booth => booth.status === 'Active').length,
-            color: '',
-            bgColor: 'bg-emerald-500',
-            hoverColor: 'hover:bg-emerald-600',
-        },
-        {
-            label: 'Critical',
-            value: booths.filter(booth => booth.status === 'Critical').length,
-            color: '',
-            bgColor: 'bg-red-500',
-            hoverColor: 'hover:bg-red-600',
-        },
-        {
-            label: 'Watch',
-            value: booths.filter(booth => booth.status === 'Watch').length,
-            color: '',
-            bgColor: 'bg-amber-500',
-            hoverColor: 'hover:bg-amber-600',
-        },
-        {
-            label: 'Pending',
-            value: booths.filter(booth => booth.status === 'Pending').length,
-            color: '',
-            bgColor: 'bg-slate-400',
-            hoverColor: 'hover:bg-slate-500',
-        },
-    ];
-}
-
-function getPerformanceData(booths: Booth[]) {
-    return [
-        {
-            label: 'Strong',
-            value: booths.filter(booth => booth.performance === 'Strong')
-                .length,
-            color: '#22C55E',
-            bgColor: 'bg-emerald-500',
-            hoverColor: 'hover:bg-emerald-600',
-        },
-        {
-            label: 'Moderate',
-            value: booths.filter(booth => booth.performance === 'Moderate')
-                .length,
-            color: '#2563EB',
-            bgColor: 'bg-blue-600',
-            hoverColor: 'hover:bg-blue-700',
-        },
-        {
-            label: 'Weak',
-            value: booths.filter(booth => booth.performance === 'Weak').length,
-            color: '#EF4444',
-            bgColor: 'bg-red-500',
-            hoverColor: 'hover:bg-red-600',
-        },
-        {
-            label: 'Unknown',
-            value: booths.filter(booth => booth.performance === 'Unknown')
-                .length,
-            color: '#94a3b8',
-            bgColor: 'bg-slate-400',
-            hoverColor: 'hover:bg-slate-500',
-        },
-    ];
-}
-
-function getAreaTurnoutData(booths: Booth[]) {
-    const areas = ['North', 'Central', 'South'];
-
-    return areas.map(area => {
-        const areaBooths = booths.filter(booth => booth.area === area);
-
-        const averageTurnout =
-            areaBooths.length > 0
-                ? Math.round(
-                      areaBooths.reduce(
-                          (total, booth) => total + getTurnoutPercentage(booth),
-                          0
-                      ) / areaBooths.length
-                  )
-                : 0;
-
-        return {
-            label: area,
-            value: averageTurnout,
-            color:
-                area === "North"
-                    ? '#22C55E'
-                    : area === "Central"
-                        ? '#2563EB'
-                        : '#F59E0B',
-            bgColor:
-                area === "North"
-                    ? 'bg-green-500'
-                    : area === "Central"
-                        ? 'bg-blue-500'
-                        : 'bg-amber-500',
-            hoverColor:
-                 area === "North"
-                    ? 'bg-green-600'
-                    : area === "Central"
-                        ? 'bg-blue-600'
-                        : 'bg-amber-600',
-        };
-    });
 }

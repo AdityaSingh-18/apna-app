@@ -15,8 +15,8 @@ import { useDashboard } from '@/hooks/useDashboard';
 
 export const Dashboard = () => {
     const {
-        stats,
         loading,
+        stats,
 
         votersCategoryData,
         turnoutByRegionData,
@@ -24,9 +24,9 @@ export const Dashboard = () => {
         issues,
         strategies,
 
-        criticalBoothsData,
         boothStatusData,
         boothPerformanceData,
+        criticalBoothsData,
 
         sentimentData,
         trendingTopicsData,
@@ -68,9 +68,9 @@ export const Dashboard = () => {
 
             <motion.div variants={fadeUpAnimation}>
                 <BoothMonitoring 
-                    criticalBoothsData={criticalBoothsData}
                     boothStatusData={boothStatusData}
                     boothPerformanceData={boothPerformanceData}
+                    criticalBoothsData={criticalBoothsData}
                 />
             </motion.div>
 

@@ -124,10 +124,7 @@ export const getVoters = async ({
     minAge,
     maxAge,
 }) => {
-    const {
-        values,
-        whereClause,
-    } = buildVotersFilters({
+    const { values, whereClause } = buildVotersFilters({
         search,
         gender,
         category,
@@ -135,8 +132,7 @@ export const getVoters = async ({
         maxAge,
     });
 
-    const offset =
-        (page - 1) * pageSize;
+    const offset = (page - 1) * pageSize;
 
     values.push(pageSize);
     const limitIndex = values.length;
@@ -158,32 +154,27 @@ export const getVoters = async ({
         FROM voters
         ${whereClause}
     `;
-
-    const [votersResult, countResult] =
-        await Promise.all([
-            pool.query(
-                votersQuery,
-                values
-            ),
-
-            pool.query(
-                countQuery,
-                values.slice(
-                    0,
-                    values.length - 2
-                )
-            ),
-        ]);
+        
+    const totalQuery = `
+        SELECT COUNT(*)::INT as total
+        FROM voters
+    `;
+        
+    const [votersResult, countResult, totalResult] = await Promise.all([
+        pool.query(votersQuery, values),
+        pool.query(countQuery, values.slice(0, values.length - 2)),
+        pool.query(totalQuery),
+    ]);
     
-    const total = countResult.rows[0].total;
+    const voters = votersResult.rows;
+    const found = countResult.rows[0].total;
+    const total = totalResult.rows[0].total;
 
     return {
-        voters:
-            votersResult.rows,
+        voters,
+        found,
         total,
-        totalPages: Math.ceil(
-            total / pageSize
-        ),
+        totalPages: Math.ceil(found / pageSize),
     };
 };
 
@@ -277,27 +268,67 @@ export const getVotersCharts = async ({
 
     const categoryQuery = `
         SELECT
-            category AS label,
-            COUNT(*)::INT AS value
-        FROM voters
-        ${whereClause}
-        GROUP BY category
-        ORDER BY value DESC
+            categories.label,
+            COALESCE(COUNT(v.category), 0)::INT AS value
+        FROM (
+            VALUES
+                ('GEN'),
+                ('OBC'),
+                ('SC'),
+                ('ST')
+        ) AS categories(label)
+        LEFT JOIN voters v
+            ON v.category = categories.label
+        ${whereClause ? whereClause.replace('WHERE', 'AND') : ''}
+        GROUP BY categories.label
+        ORDER BY
+            CASE categories.label
+                WHEN 'GEN' THEN 1
+                WHEN 'OBC' THEN 2
+                WHEN 'SC' THEN 3
+                WHEN 'ST' THEN 4
+            END
     `;
 
     const ageQuery = `
+        WITH voter_ages AS (
+            SELECT
+                CASE
+                    WHEN age BETWEEN 18 AND 25 THEN '18-25'
+                    WHEN age BETWEEN 26 AND 35 THEN '26-35'
+                    WHEN age BETWEEN 36 AND 50 THEN '36-50'
+                    ELSE '50+'
+                END AS age_group
+            FROM voters
+            ${whereClause}
+        )
+
         SELECT
-            CASE
-                WHEN age BETWEEN 18 AND 25 THEN '18-25'
-                WHEN age BETWEEN 26 AND 35 THEN '26-35'
-                WHEN age BETWEEN 36 AND 50 THEN '36-50'
-                ELSE '50+'
-            END AS label,
-            COUNT(*)::INT AS value
-        FROM voters
-        ${whereClause}
-        GROUP BY label
-        ORDER BY label
+            age_groups.label,
+            COALESCE(
+                ROUND(
+                    COUNT(v.age_group) * 100.0
+                    / NULLIF((SELECT COUNT(*) FROM voter_ages), 0)
+                ),
+                0
+            )::INT AS value
+        FROM (
+            VALUES
+                ('18-25'),
+                ('26-35'),
+                ('36-50'),
+                ('50+')
+        ) AS age_groups(label)
+        LEFT JOIN voter_ages v
+            ON v.age_group = age_groups.label
+        GROUP BY age_groups.label
+        ORDER BY
+            CASE age_groups.label
+                WHEN '18-25' THEN 1
+                WHEN '26-35' THEN 2
+                WHEN '36-50' THEN 3
+                WHEN '50+' THEN 4
+            END
     `;
 
     const [

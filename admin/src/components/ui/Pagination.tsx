@@ -1,29 +1,31 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+type PaginationProps = {
+    page: number;
+    totalPages: number;
+    setPage: (page: number) => void;
+    setPreviousPage: () => void;
+    setNextPage: () => void;
+}
+
 type PaginationItem = number | 'ellipsis';
 
 export const Pagination = ({
-    currentPage,
+    page,
     totalPages,
-    onPreviousPage,
-    onNextPage,
-    onPageChange,
-}: {
-    currentPage: number;
-    totalPages: number;
-    onPreviousPage: () => void;
-    onNextPage: () => void;
-    onPageChange: (page: number) => void;
-}) => {
-    const pages = getPaginationItems(currentPage, totalPages);
+    setPage,
+    setPreviousPage,
+    setNextPage,
+}: PaginationProps) => {
+    const pages = getPaginationItems(page, totalPages);
 
     return (
         <div className="flex items-center justify-center">
             <div className="flex flex-wrap items-center gap-2">
                 <button
                     type="button"
-                    disabled={currentPage === 1}
-                    onClick={onPreviousPage}
+                    disabled={page === 1}
+                    onClick={setPreviousPage}
                     className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold text-slate-700 transition-colors cursor-pointer hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     <ChevronLeft size={16} strokeWidth={2.5} />
@@ -31,11 +33,11 @@ export const Pagination = ({
                 </button>
 
                 <div className="flex flex-wrap items-center gap-1">
-                    {pages.map((item, index) => {
+                    {pages.map((item, i) => {
                         if (item === 'ellipsis') {
                             return (
                                 <span
-                                    key={`ellipsis-${index}`}
+                                    key={`ellipsis-${i}`}
                                     className="flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-bold text-slate-400"
                                 >
                                     ...
@@ -43,13 +45,13 @@ export const Pagination = ({
                             );
                         }
 
-                        const isActive = item === currentPage;
+                        const isActive = item === page;
 
                         return (
                             <button
                                 key={item}
                                 type="button"
-                                onClick={() => onPageChange(item)}
+                                onClick={() => setPage(item)}
                                 className={`h-9 min-w-9 rounded-lg px-3 cursor-pointer text-sm font-bold transition-colors cursor-pointer',
                                     ${isActive
                                         ? 'bg-blue-600 text-white'
@@ -65,8 +67,8 @@ export const Pagination = ({
 
                 <button
                     type="button"
-                    disabled={currentPage === totalPages}
-                    onClick={onNextPage}
+                    disabled={page === totalPages}
+                    onClick={setNextPage}
                     className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     Next
@@ -78,7 +80,7 @@ export const Pagination = ({
 }
 
 function getPaginationItems(
-    currentPage: number,
+    page: number,
     totalPages: number
 ): PaginationItem[] {
     if (totalPages <= 7) {
@@ -91,8 +93,8 @@ function getPaginationItems(
     }
 
     const pages: PaginationItem[] = [];
-    const leftSibling = Math.max(currentPage - 1, 1);
-    const rightSibling = Math.min(currentPage + 1, totalPages);
+    const leftSibling = Math.max(page - 1, 1);
+    const rightSibling = Math.min(page + 1, totalPages);
 
     pages.push(1);
 

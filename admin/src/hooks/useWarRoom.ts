@@ -162,7 +162,5 @@ export const useWarRoom = () => {
         createStrategy,
         updateStrategy,
         deleteStrategy,
-
-        refetch: fetchWarRoom,
     };
 };

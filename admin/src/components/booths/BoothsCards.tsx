@@ -1,14 +1,9 @@
-import {
-    useEffect,
-    useMemo,
-    useState,
-} from 'react';
-
 import { motion } from 'framer-motion';
 
 import {
     AlertTriangle,
     Landmark,
+    MapPin,
     Plus,
     Search,
     SearchX,
@@ -30,15 +25,31 @@ import type {
     PerformanceFilter,
     StatusFilter,
 } from '@/types/booths';
-import { getTurnoutPercentage, onlyNumbers } from '@/utils';
-
-const PAGE_SIZE = 6;
-const MIN_TURNOUT = 0;
-const MAX_TURNOUT = 100;
 
 type BoothsCardsProps = {
     booths: Booth[];
-    onFilteredBoothsChange: (booths: Booth[]) => void;
+
+    page: number;
+    found: number;
+    total: number;
+    totalPages: number;
+    setPage: (page: number) => void;
+
+    searchQuery: string;
+    onSearchChange: (value: string) => void;
+
+    status: StatusFilter;
+    setStatus: (value: StatusFilter) => void;
+
+    performance: PerformanceFilter;
+    setPerformance: (value: PerformanceFilter) => void;
+
+    minTurnout: string;
+    setMinTurnout: (value: string) => void;
+
+    maxTurnout: string;
+    setMaxTurnout: (value: string) => void;
+    
     onAddBooth: () => void;
     onEdit: (booth: Booth) => void;
     onDelete: (booth: Booth) => void;
@@ -62,135 +73,74 @@ const statusOptions: StatusFilter[] = [
 
 export function BoothsCards({
     booths,
-    onFilteredBoothsChange,
+
+    page,
+    found,
+    total,
+    totalPages,
+    setPage,
+
+    searchQuery,
+    onSearchChange,
+
+    status,
+    setStatus,
+
+    performance,
+    setPerformance,
+
+    minTurnout,
+    setMinTurnout,
+
+    maxTurnout,
+    setMaxTurnout,
+
     onAddBooth,
     onEdit,
     onDelete,
 }: BoothsCardsProps) {
-    const [searchQuery, setSearchQuery] = useState('');
-    const [performanceFilter, setPerformanceFilter] =
-        useState<PerformanceFilter>('All');
-    const [statusFilter, setStatusFilter] = useState<StatusFilter>('All');
-    const [minTurnout, setMinTurnout] = useState('');
-    const [maxTurnout, setMaxTurnout] = useState('');
-    const [currentPage, setCurrentPage] = useState(1);
-
-    const filteredBooths = useMemo(() => {
-        const normalizedSearch = searchQuery.trim().toLowerCase();
-
-        return booths.filter(booth => {
-            const turnout = getTurnoutPercentage(booth);
-
-            const matchesSearch =
-                !normalizedSearch ||
-                booth.boothNumber.toLowerCase().includes(normalizedSearch) ||
-                booth.location.toLowerCase().includes(normalizedSearch) ||
-                booth.area.toLowerCase().includes(normalizedSearch);
-
-            const matchesPerformance =
-                performanceFilter === 'All' ||
-                booth.performance === performanceFilter;
-
-            const matchesStatus =
-                statusFilter === 'All' || booth.status === statusFilter;
-
-            const matchesTurnout = matchesTurnoutRange(
-                turnout,
-                minTurnout,
-                maxTurnout
-            );
-
-            return (
-                matchesSearch &&
-                matchesPerformance &&
-                matchesStatus &&
-                matchesTurnout
-            );
-        });
-    }, [
-        booths,
-        maxTurnout,
-        minTurnout,
-        performanceFilter,
-        searchQuery,
-        statusFilter,
-    ]);
-
-    const totalPages = Math.max(
-        1,
-        Math.ceil(filteredBooths.length / PAGE_SIZE)
-    );
-
-    const paginatedBooths = useMemo(() => {
-        const startIndex = (currentPage - 1) * PAGE_SIZE;
-
-        return filteredBooths.slice(startIndex, startIndex + PAGE_SIZE);
-    }, [currentPage, filteredBooths]);
-
     const hasFilters =
-        performanceFilter !== 'All' ||
-        statusFilter !== 'All' ||
-        Boolean(minTurnout || maxTurnout);
-
-    const hasBooths = booths.length > 0;
-
-    useEffect(() => {
-        onFilteredBoothsChange(filteredBooths);
-    }, [filteredBooths, onFilteredBoothsChange]);
-
-    useEffect(() => {
-        if (currentPage > totalPages) {
-            setCurrentPage(totalPages);
-        }
-    }, [currentPage, totalPages]);
+        searchQuery !== "" ||
+        status !== "All" ||
+        performance !== "All" ||
+        Boolean(minTurnout || maxTurnout || searchQuery);
 
     function resetPage() {
-        setCurrentPage(1);
+        setPage(1);
     }
 
     function handleSearchChange(value: string) {
-        setSearchQuery(value);
-        resetPage();
-    }
-
-    function handlePerformanceChange(value: PerformanceFilter) {
-        setPerformanceFilter(value);
+        onSearchChange(value);
         resetPage();
     }
 
     function handleStatusChange(value: StatusFilter) {
-        setStatusFilter(value);
+        setStatus(value);
+        resetPage();
+    }
+
+    function handlePerformanceChange(value: PerformanceFilter) {
+        setPerformance(value);
         resetPage();
     }
 
     function handleMinTurnoutChange(value: string) {
-        setMinTurnout(onlyNumbers(value));
+        setMinTurnout(value.replace(/[^0-9]/g, ""));
         resetPage();
     }
 
     function handleMaxTurnoutChange(value: string) {
-        setMaxTurnout(onlyNumbers(value));
+        setMaxTurnout(value.replace(/[^0-9]/g, ""));
         resetPage();
     }
 
     function handleClearFilters() {
-        setPerformanceFilter('All');
-        setStatusFilter('All');
-        setMinTurnout('');
-        setMaxTurnout('');
+        onSearchChange("");
+        setStatus("All");
+        setPerformance("All");
+        setMinTurnout("");
+        setMaxTurnout("");
         resetPage();
-    }
-
-    function goToPreviousPage() {
-        setCurrentPage(page => Math.max(1, page - 1));
-    }
-
-    function goToNextPage() {
-        setCurrentPage(page => Math.min(totalPages, page + 1));
-    }
-
-    function goToPage(page: number) {
-        setCurrentPage(page);
     }
 
     return (
@@ -210,7 +160,7 @@ export function BoothsCards({
             />
 
             <Panel>
-                {!hasBooths ? (
+                {total === 0 ? (
                     <div className="flex min-h-[25rem] items-center justify-center">
                         <EmptyState
                             text="No Booths Added Yet"
@@ -249,7 +199,7 @@ export function BoothsCards({
 
                                 <FilterSelect
                                     label="Performance"
-                                    value={performanceFilter}
+                                    value={performance}
                                     options={performanceOptions}
                                     onChange={value =>
                                         handlePerformanceChange(
@@ -260,7 +210,7 @@ export function BoothsCards({
 
                                 <FilterSelect
                                     label="Status"
-                                    value={statusFilter}
+                                    value={status}
                                     options={statusOptions}
                                     onChange={value =>
                                         handleStatusChange(value as StatusFilter)
@@ -284,7 +234,7 @@ export function BoothsCards({
 
                             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                 <p className="text-sm font-semibold text-slate-700">
-                                    {filteredBooths.length} records found
+                                    {found} records found
                                 </p>
 
                                 <div className="flex flex-wrap items-center gap-2">
@@ -301,20 +251,20 @@ export function BoothsCards({
                                     ) : null}
 
                                     <Pagination
-                                        currentPage={currentPage}
+                                        page={page}
                                         totalPages={totalPages}
-                                        onPreviousPage={goToPreviousPage}
-                                        onNextPage={goToNextPage}
-                                        onPageChange={goToPage}
+                                        setPage={setPage}
+                                        setPreviousPage={() => setPage(page - 1)}
+                                        setNextPage={() => setPage(page + 1)}
                                     />
                                 </div>
                             </div>
                         </div>
 
-                        {paginatedBooths.length > 0 ? (
-                            <div className="my-4 min-h-[25rem] max-h-[37.5rem] overflow-y-auto pr-1">
-                                <div className="grid content-start items-start gap-4 md:grid-cols-2">
-                                    {paginatedBooths.map(booth => (
+                        {found > 0 ? (
+                            <div className="my-4 h-[36rem] overflow-y-auto pr-1">
+                                <div className="grid content-start items-start gap-4 md:grid-cols-3">
+                                    {booths.map(booth => (
                                         <BoothCard
                                             key={booth.id}
                                             booth={booth}
@@ -335,11 +285,11 @@ export function BoothsCards({
                         )}
 
                         <Pagination
-                            currentPage={currentPage}
+                            page={page}
                             totalPages={totalPages}
-                            onPreviousPage={goToPreviousPage}
-                            onNextPage={goToNextPage}
-                            onPageChange={goToPage}
+                            setPage={setPage}
+                            setPreviousPage={() => setPage(page - 1)}
+                            setNextPage={() => setPage(page + 1)}
                         />
                     </>
                 )}
@@ -357,28 +307,26 @@ function BoothCard({
     onEdit: () => void;
     onDelete: () => void;
 }) {
-    const turnout = getTurnoutPercentage(booth);
-
     return (
         <motion.div
             transition={{
                 duration: 0.18,
                 ease: 'easeOut',
             }}
-            className="h-fit self-start rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-300"
+            className="h-fit self-start rounded-xl border border-slate-300 bg-white p-5 shadow-sm transition-colors hover:border-slate-300"
         >
             <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <p className="text-blue-600 text-sm uppercase font-[sans-serif] font-semibold tracking-wide">
                         Booth #{booth.boothNumber}
                     </p>
 
-                    <h3 className="mt-2 truncate text-base font-bold text-slate-900">
-                        {booth.location}
+                    <h3 className="flex gap-1 text-[15px] items-center mt-2 truncate text-base font-semibold text-slate-700">
+                        <MapPin size={12} />{booth.location}
                     </h3>
 
                     <p className="mt-1 text-sm text-slate-500">
-                        {booth.area}
+                        {booth.region}
                     </p>
                 </div>
 
@@ -388,42 +336,44 @@ function BoothCard({
                 />
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-4 flex gap-4">
                 <SmallMetric
                     label="Total Voters"
-                    value={String(booth.totalVoters)}
+                    value={booth.totalVoters ?? 0}
                 />
+
+                <div className='h-12 bg-slate-300 w-0.5' />
 
                 <SmallMetric
                     label="Voted"
-                    value={String(booth.votedCount)}
+                    value={booth.votedCount ?? 0}
                 />
             </div>
 
-            <div className="mt-5">
+            <div className="mt-4">
                 <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold text-slate-700">
                         Turnout
                     </span>
 
                     <span className="text-sm font-bold text-slate-900">
-                        {turnout}%
+                        {booth.turnout}%
                     </span>
                 </div>
 
                 <ProgressBar
-                    value={turnout}
+                    value={booth.turnout}
                     bgColor={
-                        turnout >= 70
+                        booth.turnout >= 70
                             ? 'bg-green-500'
-                            : turnout >= 50
+                            : booth.turnout >= 50
                                 ? 'bg-amber-500'
                                 : 'bg-red-500'
                     }
                 />
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-4">
+            <div className="mt-4 flex items-center justify-between gap-2">
                 <div className="flex gap-2">
                     <Badge
                         label={booth.performance}
@@ -452,17 +402,16 @@ function BoothCard({
                     />
                 </div>
 
-                {booth.status === 'Critical' ||
-                booth.performance === 'Weak' ? (
-                    <div className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-1.5 text-red-600">
+                {booth.status === 'Critical' || booth.performance === 'Weak' ? (
+                    <div className="flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-red-600">
                         <AlertTriangle
-                            size={16}
+                            size={14}
                             strokeWidth={2.5}
                             className="mt-0.5 shrink-0"
                         />
 
-                        <p className="text-sm font-semibold">
-                            Needs field follow-up
+                        <p className="text-xs font-semibold">
+                            Needs attention
                         </p>
                     </div>
                 ) : null}
@@ -476,34 +425,17 @@ function SmallMetric({
     value,
 }: {
     label: string;
-    value: string;
+    value: number;
 }) {
     return (
-        <div className="rounded-lg bg-slate-50 p-3">
+        <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 {label}
             </p>
 
-            <p className="mt-1 text-lg font-bold text-slate-900">
+            <p className="mt-1 font-semibold text-slate-900">
                 {value}
             </p>
         </div>
     );
-}
-
-function matchesTurnoutRange(
-    turnout: number,
-    minTurnout: string,
-    maxTurnout: string
-) {
-    const rawMin = minTurnout ? Number(minTurnout) : MIN_TURNOUT;
-    const rawMax = maxTurnout ? Number(maxTurnout) : MAX_TURNOUT;
-
-    const min = Math.max(rawMin, MIN_TURNOUT);
-    const max = Math.min(rawMax, MAX_TURNOUT);
-
-    const lower = Math.min(min, max);
-    const upper = Math.max(min, max);
-
-    return turnout >= lower && turnout <= upper;
 }
