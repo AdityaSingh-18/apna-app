@@ -98,15 +98,15 @@ export const BoothMonitoring = ({
                         <div className="overflow-hidden rounded-2xl h-100 overflow-y-auto border border-slate-200 shadow-md shadow-slate-300">
                             <div className="overflow-x-auto">
 
-                                <table className="w-full min-w-[780px] table-fixed text-center">
+                                <table className="w-full min-w-[780px] table-fixed text-left">
                                     <colgroup>
-                                        <col className="w-[20%]" />
-                                        <col className="w-[40%]" />
-                                        <col className="w-[24%]" />
-                                        <col className="w-[16%]" />
+                                        <col className="w-[25%]" />
+                                        <col className="w-[35%]" />
+                                        <col className="w-[25%]" />
+                                        <col className="w-[15%]" />
                                     </colgroup>
 
-                                    <thead className="bg-[#f8f7f5] text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
+                                    <thead className="bg-slate-100 text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
                                         <tr>
                                             <th className="px-5 py-4">Booth</th>
                                             <th className="px-5 py-4">Location</th>

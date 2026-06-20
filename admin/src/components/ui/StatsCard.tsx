@@ -21,7 +21,7 @@ export const StatsCard = ({
 }: StatsCardProps) => {
     return (
         <section className="mb-6">
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-5 grid-cols-2 xl:grid-cols-4">
                 {statsData.map(kpi => {
                     const Icon = kpi.icon;
 

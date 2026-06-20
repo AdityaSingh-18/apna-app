@@ -170,53 +170,49 @@ export function BoothsCards({
                     </div>
                 ) : (
                     <>
-                        <div>
-                            <div className="grid gap-4 lg:grid-cols-[1.6fr_0.9fr_0.9fr_0.7fr_0.7fr]">
-                                <label className="block">
-                                    <span className="px-2 text-xs font-bold uppercase tracking-tight text-slate-600">
-                                        Search
-                                    </span>
+                        <div className="grid md:grid-cols-3 gap-3">
+                            <label className="block">
+                                <span className="px-2 text-xs font-bold uppercase tracking-tight text-slate-600">
+                                    Search
+                                </span>
 
-                                    <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:ring-2 focus-within:ring-blue-500">
-                                        <Search
-                                            size={16}
-                                            className="text-slate-400"
-                                            strokeWidth={2.4}
-                                        />
+                                <div className="mt-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 focus-within:ring-2 focus-within:ring-blue-500">
+                                    <Search
+                                        size={16}
+                                        className="text-slate-400"
+                                        strokeWidth={2.4}
+                                    />
 
-                                        <input
-                                            value={searchQuery}
-                                            onChange={event =>
-                                                handleSearchChange(
-                                                    event.target.value
-                                                )
-                                            }
-                                            placeholder="Booth number, location or area"
-                                            className="h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                                        />
-                                    </div>
-                                </label>
+                                    <input
+                                        value={searchQuery}
+                                        onChange={event =>
+                                            handleSearchChange(
+                                                event.target.value
+                                            )
+                                        }
+                                        placeholder="Booth number, location or area"
+                                        className="h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
+                                    />
+                                </div>
+                            </label>
 
+                            <div className="grid grid-cols-2 gap-3">
                                 <FilterSelect
                                     label="Performance"
                                     value={performance}
                                     options={performanceOptions}
-                                    onChange={value =>
-                                        handlePerformanceChange(
-                                            value as PerformanceFilter
-                                        )
-                                    }
+                                    onChange={value => handlePerformanceChange(value as PerformanceFilter)}
                                 />
 
                                 <FilterSelect
                                     label="Status"
                                     value={status}
                                     options={statusOptions}
-                                    onChange={value =>
-                                        handleStatusChange(value as StatusFilter)
-                                    }
+                                    onChange={value => handleStatusChange(value as StatusFilter)}
                                 />
+                            </div>
 
+                            <div className="grid grid-cols-2 gap-3">
                                 <FilterInput
                                     label="Min Turnout"
                                     value={minTurnout}
@@ -231,39 +227,42 @@ export function BoothsCards({
                                     onChange={handleMaxTurnoutChange}
                                 />
                             </div>
+                        </div>
 
-                            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                                <p className="text-sm font-semibold text-slate-700">
-                                    {found} records found
-                                </p>
+                        <div className="mt-4 flex gap-3 flex-row items-end justify-between">
+                            <p className="text-sm font-semibold text-slate-700">
+                                {found} records found
+                            </p>
 
-                                <div className="flex flex-wrap items-center gap-2">
-                                    {hasFilters ? (
-                                        <button
-                                            type="button"
-                                            onClick={handleClearFilters}
-                                            className="cursor-pointer rounded-lg border border-slate-200 bg-red-500 px-3 py-1 text-white transition-colors hover:bg-red-600"
-                                        >
-                                            <span className="text-sm font-semibold">
-                                                Clear Filters
-                                            </span>
-                                        </button>
-                                    ) : null}
+                            <div className="flex flex-wrap items-center gap-2">
+                                {hasFilters ? (
+                                    <button
+                                        type="button"
+                                        onClick={handleClearFilters}
+                                        className="cursor-pointer rounded-lg border border-slate-200 bg-red-500 px-3 py-1 text-white transition-colors hover:bg-red-600"
+                                    >
+                                        <span className="text-sm font-semibold">
+                                            Clear Filters
+                                        </span>
+                                    </button>
+                                ) : null}
 
-                                    <Pagination
-                                        page={page}
-                                        totalPages={totalPages}
-                                        setPage={setPage}
-                                        setPreviousPage={() => setPage(page - 1)}
-                                        setNextPage={() => setPage(page + 1)}
-                                    />
-                                </div>
+                                <Pagination
+                                    page={page}
+                                    totalPages={totalPages}
+                                    setPage={setPage}
+                                    setPreviousPage={() => setPage(page - 1)}
+                                    setNextPage={() => setPage(page + 1)}
+                                />
                             </div>
                         </div>
 
                         {found > 0 ? (
-                            <div className="my-4 h-[36rem] overflow-y-auto pr-1">
-                                <div className="grid content-start items-start gap-4 md:grid-cols-3">
+                            <div className="my-4 h-[36rem] overflow-y-auto pr-1
+                                [&::-webkit-scrollbar]:w-1.5 
+                                [&::-webkit-scrollbar-track]:bg-slate-200
+                                [&::-webkit-scrollbar-thumb]:rounded-full">
+                                <div className="grid content-start items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
                                     {booths.map(booth => (
                                         <BoothCard
                                             key={booth.id}
@@ -373,8 +372,8 @@ function BoothCard({
                 />
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-2">
-                <div className="flex gap-2">
+            <div className="mt-4 flex gap-4">
+                <div className="flex items-center gap-2">
                     <Badge
                         label={booth.performance}
                         tone={

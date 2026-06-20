@@ -2,14 +2,20 @@ import { pool } from "./pool.js";
 
 export const initDB = async () => {
 
-    /* // ADMINS
+    // ADMINS
     await pool.query(`
         CREATE TABLE IF NOT EXISTS admins (
             id SERIAL PRIMARY KEY,
 
-            full_name VARCHAR(255) NOT NULL,
+            user_name VARCHAR(255) NOT NULL,
             email VARCHAR(255) UNIQUE NOT NULL,
             password VARCHAR(255) NOT NULL,
+
+            role VARCHAR(20) NOT NULL DEFAULT 'admin'
+                CHECK (role IN ('super_admin', 'admin')),
+
+            status VARCHAR(20) NOT NULL DEFAULT 'active'
+                CHECK (status IN ('active', 'inactive')),
 
             profile_image TEXT,
 
@@ -18,7 +24,17 @@ export const initDB = async () => {
         );
     `);
 
-    // USERS
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS admins_list (
+            id SERIAL PRIMARY KEY,
+
+            email VARCHAR(255) UNIQUE NOT NULL,
+
+            created_at TIMESTAMP DEFAULT NOW()
+        );
+    `);
+
+    /* // USERS
     await pool.query(`
         CREATE TABLE IF NOT EXISTS users (
             id SERIAL PRIMARY KEY,

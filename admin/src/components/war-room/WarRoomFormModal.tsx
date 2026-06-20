@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { FormInput } from '../ui/FormInput';
 import { FormSelect } from '../ui/FormSelect';
+import { FormTextArea } from '../ui/FormTextArea';
 import { ModalActions } from '../ui/ModalAction';
 
 import type {
@@ -77,22 +78,42 @@ function IssueForm({
     );
 
     return (
-        <FormShell
-            onClose={onClose}
-            onSave={() => onSave(form)}
-        >
-            <FormInput label="Title" value={form.title} onChange={value => setForm({ ...form, title: value })} />
-            <FormInput label="Description" value={form.description} onChange={value => setForm({ ...form, description: value })} />
-            <FormInput label="Percentage" value={String(form.percentage)} onChange={value => setForm({ ...form, percentage: Number(value) || 0 })} />
-            <FormInput label="Mentions" value={String(form.mentions)} onChange={value => setForm({ ...form, mentions: Number(value) })} />
-
-            <FormSelect
-                label="Status"
-                value={form.status}
-                options={['High', 'Medium', 'Low']}
-                onChange={value => setForm({ ...form, status: value as MajorIssue['status'] })}
+        <form className="space-y-4 px-2">
+            <FormInput 
+                label="Title" 
+                value={form.title} 
+                onChange={value => setForm({ ...form, title: value })} 
             />
-        </FormShell>
+            
+            <FormTextArea 
+                label="Description" 
+                value={form.description} 
+                onChange={value => setForm({ ...form, description: value })} 
+            />
+            
+            <div className="grid gap-4 grid-cols-3">
+                <FormInput 
+                    label="Percentage" 
+                    value={String(form.percentage)} 
+                    onChange={value => setForm({ ...form, percentage: Number(value) || 0 })} 
+                />
+                
+                <FormInput 
+                    label="Mentions" 
+                    value={String(form.mentions)} 
+                    onChange={value => setForm({ ...form, mentions: Number(value) })} 
+                />
+
+                <FormSelect
+                    label="Status"
+                    value={form.status}
+                    options={['High', 'Medium', 'Low']}
+                    onChange={value => setForm({ ...form, status: value as MajorIssue['status'] })}
+                />
+            </div>
+
+            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
+        </form>
     );
 }
 
@@ -116,45 +137,42 @@ function StrategyForm({
     );
 
     return (
-        <FormShell
-            onClose={onClose}
-            onSave={() => onSave(form)}
-        >
-            <FormInput label="Title" value={form.title} onChange={value => setForm({ ...form, title: value })} />
-            <FormInput label="Description" value={form.description} onChange={value => setForm({ ...form, description: value })} />
-            <FormInput label="Progress" value={String(form.progress)} onChange={value => setForm({ ...form, progress: Number(value) || 0 })} />
-
-            <FormSelect
-                label="Priority"
-                value={form.priority}
-                options={['High', 'Medium', 'Low']}
-                onChange={value => setForm({ ...form, priority: value as KeyStrategy['priority'] })}
+        <form className="space-y-4 px-2">
+            <FormInput 
+                label="Title" 
+                value={form.title} 
+                onChange={value => setForm({ ...form, title: value })} 
+            />
+            
+            <FormTextArea 
+                label="Description" 
+                value={form.description} 
+                onChange={value => setForm({ ...form, description: value })} 
             />
 
-            <FormSelect
-                label="Status"
-                value={form.status}
-                options={['Active', 'Pending', 'Completed']}
-                onChange={value => setForm({ ...form, status: value as KeyStrategy['status'] })}
-            />
-        </FormShell>
-    );
-}
+            <div className="grid gap-4 grid-cols-3">
+                <FormInput 
+                    label="Progress" 
+                    value={String(form.progress)} 
+                    onChange={value => setForm({ ...form, progress: Number(value) || 0 })} 
+                />
 
-function FormShell({
-    children,
-    onClose,
-    onSave,
-}: {
-    children: React.ReactNode;
-    onClose: () => void;
-    onSave: () => void;
-}) {
-    return (
-        <form className="space-y-4">
-            {children}
+                <FormSelect
+                    label="Priority"
+                    value={form.priority}
+                    options={['High', 'Medium', 'Low']}
+                    onChange={value => setForm({ ...form, priority: value as KeyStrategy['priority'] })}
+                />
 
-            <ModalActions onClose={onClose} onSave={onSave} />
+                <FormSelect
+                    label="Status"
+                    value={form.status}
+                    options={['Active', 'Pending', 'Completed']}
+                    onChange={value => setForm({ ...form, status: value as KeyStrategy['status'] })}
+                />
+            </div>
+
+            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
         </form>
     );
 }

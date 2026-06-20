@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { FormInput } from '../ui/FormInput';
 import { FormSelect } from '../ui/FormSelect';
+import { FormTextArea } from '../ui/FormTextArea';
 import { ModalActions } from '../ui/ModalAction';
 
 import type {
@@ -42,14 +43,14 @@ export const VoterFormModal = ({
             title={modal.mode === 'add' ? 'Add Voter' : 'Edit Voter'}
             onClose={onClose}
         >
-            <form className="space-y-2 px-2">
+            <form className="space-y-4 px-2">
                 <FormInput
                     label="Name"
                     value={form.name}
                     onChange={value => setForm({ ...form, name: value })}
                 />
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 grid-cols-2">
                     <FormInput
                         label="Age"
                         value={String(form.age)}
@@ -74,19 +75,13 @@ export const VoterFormModal = ({
                     />
                 </div>
 
-                <FormInput
-                    label="Contact Number"
-                    value={form.contact}
-                    onChange={value => setForm({ ...form, contact: value })}
-                />
+                <div className="grid gap-4 grid-cols-2">
+                    <FormInput
+                        label="Contact Number"
+                        value={form.contact}
+                        onChange={value => setForm({ ...form, contact: value })}
+                    />
 
-                <FormInput
-                    label="Address"
-                    value={form.address}
-                    onChange={value => setForm({ ...form, address: value })}
-                />
-
-                <div className="grid gap-4 sm:grid-cols-2">
                     <FormSelect
                         label="Category"
                         value={form.category}
@@ -99,6 +94,12 @@ export const VoterFormModal = ({
                         }
                     />
                 </div>
+
+                <FormTextArea
+                    label="Address"
+                    value={form.address}
+                    onChange={value => setForm({ ...form, address: value })}
+                />
 
                 <ModalActions onClose={onClose} onSave={() => onSave(form)} />
             </form>

@@ -90,7 +90,7 @@ function BoothForm({
     };
 
     return (
-        <form className="space-y-4">
+        <form className="space-y-4 px-2">
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormInput
                     label="Booth Number"

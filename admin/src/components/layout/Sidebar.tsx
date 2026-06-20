@@ -49,7 +49,7 @@ export const Sidebar = ({
 }: SidebarProps) => {
     return (
         <>
-            <aside className="sticky top-0 hidden h-screen w-64 shrink-0 bg-slate-900 lg:block">
+            <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 bg-slate-900 lg:block">
                 <SidebarContent onClose={onClose} />
             </aside>
 
@@ -88,7 +88,7 @@ function SidebarContent({
             <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
                 <div>
                     <h1 className="text-base font-bold tracking-tight text-white">
-                        Apna Yath
+                        Apna App
                     </h1>
 
                     <p className="text-xs font-medium text-slate-400">
@@ -100,7 +100,7 @@ function SidebarContent({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+                        className="rounded-lg p-2 text-slate-400 cursor-pointer hover:bg-slate-800 hover:text-white"
                     >
                         <X size={18} />
                     </button>

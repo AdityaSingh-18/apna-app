@@ -1,137 +1,73 @@
-import bcrypt from "bcrypt";
-import { pool } from "../config/pool.js";
+import {
+    loginAdmin,
+    checkInvitation,
+    registerAdmin,
+} from '../services/auth.service.js';
 
-export const adminSignup = async (
-    request,
-    reply,
-) => {
-    const {
-        fullName,
-        email,
-        password,
-    } = request.body;
+export const loginController = async (req, res) => {
+    try {
+        const result = await loginAdmin(req.body);
 
-    const existingAdmin =
-        await pool.query(
-            `
-            SELECT id
-            FROM admins
-            WHERE email = $1
-            `,
-            [email],
-        );
-
-    if (existingAdmin.rows.length) {
-        return reply.status(400).send({
-            message: "Admin already exists",
+        return res.send({
+            success: true,
+            result,
         });
     }
-
-    const hashedPassword =
-        await bcrypt.hash(password, 10);
-
-    const result =
-        await pool.query(
-            `
-            INSERT INTO admins (
-                full_name,
-                email,
-                password
-            )
-            VALUES ($1, $2, $3)
-            RETURNING *
-            `,
-            [
-                fullName,
-                email,
-                hashedPassword,
-            ],
-        );
-
-    const admin = result.rows[0];
-
-    const token =
-        await reply.jwtSign({
-            adminId: admin.id,
-            email: admin.email,
+    catch (err) {
+        return res.code(400).send({
+            success: false,
+            message: err.message,
         });
-
-    return reply.send({
-        token,
-        admin,
-    });
+    }
 };
 
-export const adminSignin = async (
-    request,
-    reply,
-) => {
-    const {
-        email,
-        password,
-    } = request.body;
+export const checkInvitationController = async (req, res) => {
+    try {
+        const result = await checkInvitation(req.body.email);
 
-    const result =
-        await pool.query(
-            `
-            SELECT *
-            FROM admins
-            WHERE email = $1
-            `,
-            [email],
-        );
+        return res.send({
+            success: true,
+            result,
+        });
 
-    const admin = result.rows[0];
-
-    if (!admin) {
-        return reply.status(401).send({
-            message: "Invalid credentials",
+    }
+    catch (err) {
+        return res.code(400).send({
+            success: false,
+            message: err.message,
         });
     }
-
-    const validPassword =
-        await bcrypt.compare(
-            password,
-            admin.password,
-        );
-
-    if (!validPassword) {
-        return reply.status(401).send({
-            message: "Invalid credentials",
-        });
-    }
-
-    const token =
-        await reply.jwtSign({
-            adminId: admin.id,
-            email: admin.email,
-        });
-
-    return reply.send({
-        token,
-        admin,
-    });
 };
 
-export const getCurrentAdmin = async (
-    request,
-    reply,
-) => {
-    const result =
-        await pool.query(
-            `
-            SELECT
-                id,
-                full_name,
-                email,
-                profile_image
-            FROM admins
-            WHERE id = $1
-            `,
-            [request.user.adminId],
-        );
+export const registerController = async (req, res) => {
+    try {
+        const parts = req.parts();
 
-    return reply.send(
-        result.rows[0],
-    );
+        const data = {};
+        let profileImage = null;
+
+        for await (const part of parts) {
+            if (part.type === 'file') {
+                profileImage = part.filename;
+            } else {
+                data[part.fieldname] = part.value;
+            }
+        }
+
+        const result = await registerAdmin({
+            ...data,
+            profileImage,
+        });
+
+        return res.code(201).send({
+            success: true,
+            result,
+        });
+    }
+    catch (err) {
+        return res.code(400).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
