@@ -19,7 +19,7 @@ export const useLogin = () => {
 
             const data = await authApi.login(email, password);
 
-            localStorage.setItem('adminUser', JSON.stringify(data.user));
+            localStorage.setItem('admin_token', JSON.stringify(data.user));
 
             navigate('/dashboard');
         }

@@ -1,4 +1,7 @@
-import { NavLink } from 'react-router-dom';
+import {
+    NavLink,
+    useNavigate,
+} from 'react-router-dom';
 
 import {
     LucideHeartPulse,
@@ -83,6 +86,14 @@ function SidebarContent({
     showCloseButton = false,
     onClose,
 }: SidebarContentProps) {
+
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.removeItem('admin_token');
+        navigate('/login', { replace: true,});
+    };
+
     return (
         <div className="flex h-full flex-col">
             <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
@@ -138,6 +149,7 @@ function SidebarContent({
             <div className="border-t border-slate-800 p-3">
                 <button
                     type="button"
+                    onClick={handleLogout}
                     className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-400 cursor-pointer transition-colors hover:bg-red-700 hover:text-white"
                 >
                     <LogOut
