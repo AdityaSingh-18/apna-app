@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { Modal } from '@/components/ui/Modal';
 import { FormInput } from '../ui/FormInput';
-import { ModalActions } from '../ui/ModalAction';
+import { ModalActions } from '../ui/ModalActions';
 
 import type {
     AdminProfileSettings,

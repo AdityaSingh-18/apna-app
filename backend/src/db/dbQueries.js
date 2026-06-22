@@ -7,7 +7,7 @@ export const addNewAdmin = async () => {
                 INSERT INTO admins_list (email)
                 VALUES ($1)
             `,
-            ["admin123@gmail.com",]
+            ["admin456@gmail.com",]
         );
         console.log("New Admin added successfully");
     }

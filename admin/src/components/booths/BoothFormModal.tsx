@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { FormInput } from '../ui/FormInput';
 import { FormSelect } from '../ui/FormSelect';
-import { ModalActions } from '../ui/ModalAction';
+import { ModalActions } from '../ui/ModalActions';
 
 import type {
     Booth,

@@ -257,11 +257,7 @@ export const Sentiments = () => {
                 <motion.section variants={fadeUpAnimation}>
                     <SentimentOverviewPanel
                         overview={overview}
-                        onEdit={() =>
-                            setFormModal({
-                                type: 'overview',
-                            })
-                        }
+                        onEdit={() => setFormModal({type: 'overview'})}
                     />
                 </motion.section>
 

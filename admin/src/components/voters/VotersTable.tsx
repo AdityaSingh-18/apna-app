@@ -186,9 +186,7 @@ export const VotersTable = ({
                                     />
                                     <input
                                         value={searchQuery}
-                                        onChange={(event) =>
-                                            handleSearchChange(event.target.value)
-                                        }
+                                        onChange={(event) => handleSearchChange(event.target.value)}
                                         placeholder="Name, contact, address or category"
                                         className="h-10 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
                                     />
@@ -200,22 +198,14 @@ export const VotersTable = ({
                                     label="Gender"
                                     value={genderFilter}
                                     options={genderOptions}
-                                    onChange={(value) =>
-                                        handleGenderFilterChange(
-                                            value as GenderFilter
-                                        )
-                                    }
+                                    onChange={(value) => handleGenderFilterChange(value as GenderFilter)}
                                 />
 
                                 <FilterSelect
                                     label="Category"
                                     value={categoryFilter}
                                     options={categoryOptions}
-                                    onChange={(value) =>
-                                        handleCategoryFilterChange(
-                                            value as CategoryFilter
-                                        )
-                                    }
+                                    onChange={(value) => handleCategoryFilterChange(value as CategoryFilter)}
                                 />
                             </div>
 

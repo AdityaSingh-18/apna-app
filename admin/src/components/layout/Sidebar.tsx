@@ -1,7 +1,9 @@
 import {
-    NavLink,
     useNavigate,
+    useLocation
 } from 'react-router-dom';
+
+import { showSuccess } from '@/lib/toast';
 
 import {
     LucideHeartPulse,
@@ -11,9 +13,12 @@ import {
     UsersRound,
     Store,
     X,
+    UserCog,
 } from 'lucide-react';
 
-const NAV_ITEMS = [
+import appLogo from "@/assets/apna-logo-icon.png"
+
+const BASE_NAV_ITEMS = [
     {
         label: 'Dashboard',
         path: '/dashboard',
@@ -52,7 +57,7 @@ export const Sidebar = ({
 }: SidebarProps) => {
     return (
         <>
-            <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 bg-slate-900 lg:block">
+            <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 bg-slate-100 lg:block">
                 <SidebarContent onClose={onClose} />
             </aside>
 
@@ -65,7 +70,7 @@ export const Sidebar = ({
                         onClick={onClose}
                     />
 
-                    <aside className="absolute left-0 top-0 h-full w-64 bg-slate-900 shadow-2xl">
+                    <aside className="absolute left-0 top-0 h-full w-64 bg-slate-100 shadow-2xl">
                         <SidebarContent
                             showCloseButton
                             onClose={onClose}
@@ -88,23 +93,48 @@ function SidebarContent({
 }: SidebarContentProps) {
 
     const navigate = useNavigate();
+    const {pathname} = useLocation();
+
+    const admin = JSON.parse(
+        localStorage.getItem('admin') ?? '{}'
+    );
+
+    const navItems = [...BASE_NAV_ITEMS];
+
+    // Only for SuperAdmin
+    if (admin.role === 'super_admin') {
+        navItems.push({
+            label: 'Admins',
+            path: '/admins',
+            icon: UserCog,
+        });
+    }
 
     const handleLogout = () => {
         localStorage.removeItem('admin_token');
-        navigate('/login', { replace: true,});
+        localStorage.removeItem('admin');
+
+        showSuccess('Logged out successfully');
+
+        navigate('/login', {replace: true,});
     };
 
     return (
-        <div className="flex h-full flex-col">
-            <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
-                <div>
-                    <h1 className="text-base font-bold tracking-tight text-white">
-                        Apna App
-                    </h1>
+        <div className="flex h-full flex-col border-r border-slate-300">
+            <div className="flex h-18.5 items-center justify-between border-b border-b-slate-300 mx-4">
+                <div className="flex gap-4 items-center justify-center">
+                    <img src={appLogo} alt="Apna Yath logo" 
+                        className="w-18 h-18"
+                    />
+                    <div className="flex flex-col">
+                        <h1 className="text-lg font-bold tracking-tight">
+                            Apna Yath
+                        </h1>
 
-                    <p className="text-xs font-medium text-slate-400">
-                        Admin Panel
-                    </p>
+                        <p className="text-[10px] font-medium tracking-wider text-slate-600">
+                            ADMIN PANEL
+                        </p>
+                    </div>
                 </div>
 
                 {showCloseButton ? (
@@ -118,46 +148,40 @@ function SidebarContent({
                 ) : null}
             </div>
 
-            <nav className="flex-1 space-y-1 px-3 py-4">
-                {NAV_ITEMS.map(item => {
+            <nav className="flex-1 space-y-1 p-4">
+                {navItems.map(item => {
                     const Icon = item.icon;
-
+                    const isActive = item.path === pathname;
                     return (
-                        <NavLink
+                        <button
                             key={item.path}
-                            to={item.path}
-                            onClick={onClose}
-                            className={({ isActive }) =>
-                                [
-                                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-semibold transition-colors',
-                                    isActive
-                                        ? 'bg-slate-800 text-white'
-                                        : 'text-slate-400 hover:bg-slate-800 hover:text-white',
-                                ].join(' ')
-                            }
+                            onClick={() => { navigate(item.path); onClose()}}
+                            className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors cursor-pointer
+                                ${isActive
+                                    ? 'bg-slate-800 text-white'
+                                    : 'text-slate-600 hover:bg-slate-800 hover:text-white'}           
+                            `}
                         >
-                            <Icon
-                                size={20}
-                                strokeWidth={2.4}
-                            />
-                            {item.label}
-                        </NavLink>
+                            <Icon size={20} strokeWidth={2.5} />
+                            <span className="font-semibold">
+                                {item.label}
+                            </span>
+                        </button>
                     );
                 })}
             </nav>
 
-            <div className="border-t border-slate-800 p-3">
+            <div className="border-t border-slate-300 mx-4 py-2">
                 <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-400 cursor-pointer transition-colors hover:bg-red-700 hover:text-white"
+                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5
+                        text-slate-600 cursor-pointer transition-colors hover:bg-red-700 hover:text-white"
                 >
-                    <LogOut
-                        size={18}
-                        strokeWidth={2.4}
-                    />
-
-                    Logout
+                    <LogOut size={18} strokeWidth={2.4} />
+                    <span className="font-semibold">
+                        Logout
+                    </span>
                 </button>
             </div>
         </div>

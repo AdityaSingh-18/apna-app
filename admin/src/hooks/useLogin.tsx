@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { authApi } from '@/api/authApi';
 
+import { showSuccess, showError } from '@/lib/toast';
+
 export const useLogin = () => {
     const navigate = useNavigate();
 
@@ -19,12 +21,17 @@ export const useLogin = () => {
 
             const data = await authApi.login(email, password);
 
-            localStorage.setItem('admin_token', JSON.stringify(data.user));
-
+            localStorage.setItem('admin_token', JSON.stringify(data.result.token));
+            localStorage.setItem('admin', JSON.stringify(data.result.admin));
+            
+            showSuccess('Logged in successfully');
             navigate('/dashboard');
         }
         catch (err: any) {
-            setError(err?.response?.data?.error ?? 'Failed to login');
+             showError(
+                err?.response?.data?.message ??
+                'Login failed'
+            );
         }
         finally {
             setLoading(false);

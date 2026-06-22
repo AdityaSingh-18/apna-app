@@ -41,7 +41,6 @@ export const AdminRegister = () => {
         setConfirmPassword,
 
         error,
-        success,
 
         verifyEmail,
         register,
@@ -106,12 +105,6 @@ export const AdminRegister = () => {
                         <div className="bg-red-50 text-red-600 text-sm p-3 rounded-xl mb-6 border border-red-200 flex items-start gap-2">
                             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                             <p>{error}</p>
-                        </div>
-                    )}
-
-                    {success && (
-                        <div className="bg-green-50 text-green-700 text-sm p-3 rounded-xl mb-6 border border-green-200">
-                            {success}
                         </div>
                     )}
 

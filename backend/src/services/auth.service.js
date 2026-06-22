@@ -7,11 +7,10 @@ dotenv.config();
 import { pool } from "../db/pool.js";
 
 export const checkInvitation = async (email) => {
-    const invitedResult = await pool.query(
-        `
-        SELECT *
-        FROM admins_list
-        WHERE email = $1
+    const invitedResult = await pool.query(`
+            SELECT *
+            FROM admins_list
+            WHERE email = $1
         `,
         [email]
     );
@@ -23,11 +22,10 @@ export const checkInvitation = async (email) => {
         };
     }
 
-    const adminResult = await pool.query(
-        `
-        SELECT id
-        FROM admins
-        WHERE email = $1
+    const adminResult = await pool.query(`
+            SELECT id
+            FROM admins
+            WHERE email = $1
         `,
         [email]
     );
@@ -95,10 +93,9 @@ export const registerAdmin = async ({
         ]
     );
 
-    await pool.query(
-        `
-        DELETE FROM admins_list
-        WHERE email = $1
+    await pool.query(`
+            DELETE FROM admins_list
+            WHERE email = $1
         `,
         [email]
     );

@@ -12,6 +12,7 @@ import { PieChart } from '../charts/PieChart';
 import { LegendRow } from '../charts/LegendRow';
 
 import type { SentimentTopic } from '@/types/sentiment';
+import { Panel } from '../ui/Panel';
 
 type SentimentChartsProps = {
     topics: SentimentTopic[];
@@ -36,9 +37,9 @@ export const SentimentCharts = ({
             />
 
             <div className="grid gap-6 xl:grid-cols-2">
-                <ChartPanel title="Top Topic Scores">
+                <Panel title="Top Topic Scores">
                     {hasTopicData ? (
-                        <div className="space-y-4">
+                        <div className="space-y-6">
                             {topTopics.map(topic => (
                                 <ScoreRow
                                     key={topic.id}
@@ -57,7 +58,7 @@ export const SentimentCharts = ({
                             icon={ListChecks}
                         />
                     )}
-                </ChartPanel>
+                </Panel>
 
                 <ChartPanel title="Sentiment Type Distribution">
                     {hasTopicData ? (

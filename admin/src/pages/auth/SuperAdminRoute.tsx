@@ -1,0 +1,15 @@
+import { Navigate, Outlet } from 'react-router-dom';
+
+export const SuperAdminRoute = () => {
+    const admin = JSON.parse(
+        localStorage.getItem('admin') ?? '{}'
+    );
+
+    if (admin.role !== 'super_admin') {
+        return (
+            <Navigate to="/dashboard" replace />
+        );
+    }
+
+    return <Outlet />;
+};

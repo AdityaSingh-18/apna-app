@@ -9,8 +9,7 @@ import { dashboardRoute } from "./routes/dashboard.route.js";
 import { warRoomRoute } from "./routes/warRoom.route.js";
 import { votersRoute } from "./routes/voters.route.js";
 import { boothsRoute } from "./routes/booths.route.js";
-import { addNewAdmin, addSuperAdmin } from "./db/dbQueries.js";
-
+/* import { addNewAdmin, addSuperAdmin } from "./db/dbQueries.js";*/
 
 const fastify = Fastify({
     logger: false,
@@ -43,8 +42,8 @@ fastify.register(boothsRoute, { prefix: "/api" });
 const start = async () => {
     try {
         await initDB();
-        await addSuperAdmin();
-        await addNewAdmin();
+        /* await addSuperAdmin();
+        await addNewAdmin();*/
 
         await fastify.listen({
             port: 3000,

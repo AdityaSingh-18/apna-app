@@ -4,7 +4,7 @@ import { Modal } from '@/components/ui/Modal';
 import { FormInput } from '../ui/FormInput';
 import { FormSelect } from '../ui/FormSelect';
 import { FormTextArea } from '../ui/FormTextArea';
-import { ModalActions } from '../ui/ModalAction';
+import { ModalActions } from '../ui/ModalActions';
 
 import type {
     KeyStrategy,

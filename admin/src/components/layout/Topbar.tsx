@@ -4,7 +4,8 @@ import {
     Search,
     Settings,
 } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+
+import { useNavigate } from 'react-router-dom';
 
 type TopbarProps = {
     onMenuPress: () => void;
@@ -13,17 +14,16 @@ type TopbarProps = {
 export const Topbar = ({
     onMenuPress,
 }: TopbarProps) => {
+    const navigate = useNavigate();
+
     return (
-        <header className="flex items-center border-b border-slate-200 bg-white p-4 sm:px-6">
+        <header className="flex items-center z-40 border-b border-slate-200 shadow-sm shadow-slate-200 bg-white p-4 sm:px-6">
             <button
                 type="button"
                 onClick={onMenuPress}
                 className="mr-3 rounded-lg p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors lg:hidden"
             >
-                <Menu
-                    size={22}
-                    strokeWidth={2.4}
-                />
+                <Menu size={22} strokeWidth={2.4} />
             </button>
 
             <div className="hidden w-full max-w-md items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 md:flex">
@@ -55,13 +55,10 @@ export const Topbar = ({
                     type="button"
                     className="relative rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-slate-700 hover:text-black cursor-pointer hover:bg-slate-200 transition-colors"
                 >
-                    <NavLink
-                        to="/settings">
-                        <Settings
-                            size={22}
-                            strokeWidth={2}
-                        />
-                    </NavLink>
+                    <button
+                        onClick={() => navigate("settings")}>
+                        <Settings size={22} strokeWidth={2} />
+                    </button>
                 </button>
 
                 <div className="flex items-center gap-2">

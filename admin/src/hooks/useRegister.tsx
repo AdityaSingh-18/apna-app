@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom';
 
 import { authApi } from '@/api/authApi';
 
+import { showSuccess, showError } from '@/lib/toast';
+
 export const useRegister = () => {
     const navigate = useNavigate();
 
     const [step, setStep] = useState(1);
-
-    const [verificationToken, setVerificationToken] = useState('');
 
     const [email, setEmail] = useState('');
 
@@ -22,16 +22,6 @@ export const useRegister = () => {
     const [loading, setLoading] = useState(false);
 
     const [error, setError] = useState('');
-    const [success, setSuccess] = useState('');
-
-    useEffect(() => {
-        const token = localStorage.getItem('register_token');
-
-        if (token) {
-            setVerificationToken(token);
-            setStep(2);
-        }
-    }, []);
 
     useEffect(() => {
         return () => {
@@ -51,20 +41,18 @@ export const useRegister = () => {
             console.log(res.result.exists);
 
             if (!res.result.exists) {
-                setError('This email has not been invited by the super admin');
+                showError('This email has not been invited by the super admin');
 
                 return;
             }
 
             if (res.result.registered) {
-                setError('An account already exists for this email');
+                showError('An account already exists for this email');
 
                 return;
             }
 
-            setVerificationToken(res.result.verificationToken);
-            localStorage.setItem('register_token', res.result.verificationToken);
-
+            showSuccess('Email verified successfully');
             setStep(2);
         }
         catch (error: any) {
@@ -80,13 +68,11 @@ export const useRegister = () => {
 
         if (password !== confirmPassword) {
             setError('Passwords do not match');
-
             return;
         }
 
         if (password.length < 8) {
             setError('Password must be at least 8 characters');
-
             return;
         }
 
@@ -98,7 +84,6 @@ export const useRegister = () => {
             formData.append('name', name);
             formData.append('email', email);
             formData.append('password', password);
-            formData.append('verificationToken', verificationToken);
 
             if (profileImage) {
                 formData.append('profileImage', profileImage);
@@ -106,9 +91,7 @@ export const useRegister = () => {
 
             await authApi.register(formData);
 
-            localStorage.removeItem('register_token');
-            setSuccess('Registration successful');
-
+            showSuccess('Registration successful');
             setTimeout(() => {
                 navigate('/login');
             }, 1500);
@@ -151,7 +134,6 @@ export const useRegister = () => {
         }
 
         setProfileImage(file);
-
         setProfileImagePreview(URL.createObjectURL(file));
     };
 
@@ -176,9 +158,6 @@ export const useRegister = () => {
         setConfirmPassword,
 
         error,
-        setError,
-
-        success,
 
         canVerifyEmail,
         canRegister,

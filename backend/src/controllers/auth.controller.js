@@ -4,23 +4,6 @@ import {
     registerAdmin,
 } from '../services/auth.service.js';
 
-export const loginController = async (req, res) => {
-    try {
-        const result = await loginAdmin(req.body);
-
-        return res.send({
-            success: true,
-            result,
-        });
-    }
-    catch (err) {
-        return res.code(400).send({
-            success: false,
-            message: err.message,
-        });
-    }
-};
-
 export const checkInvitationController = async (req, res) => {
     try {
         const result = await checkInvitation(req.body.email);
@@ -49,7 +32,8 @@ export const registerController = async (req, res) => {
         for await (const part of parts) {
             if (part.type === 'file') {
                 profileImage = part.filename;
-            } else {
+            } 
+            else {
                 data[part.fieldname] = part.value;
             }
         }
@@ -60,6 +44,23 @@ export const registerController = async (req, res) => {
         });
 
         return res.code(201).send({
+            success: true,
+            result,
+        });
+    }
+    catch (err) {
+        return res.code(400).send({
+            success: false,
+            message: err.message,
+        });
+    }
+};
+
+export const loginController = async (req, res) => {
+    try {
+        const result = await loginAdmin(req.body);
+
+        return res.send({
             success: true,
             result,
         });

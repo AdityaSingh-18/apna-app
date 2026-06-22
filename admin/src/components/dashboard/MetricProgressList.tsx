@@ -15,7 +15,7 @@ export const MetricProgressList = ({
                 return (
                     <div
                         key={item.title}
-                        className="py-6"
+                        className="py-4"
                         title={`${item.title}: ${item.value}%`}
                     >
                         <div className="mb-2 flex items-center justify-between gap-4">
