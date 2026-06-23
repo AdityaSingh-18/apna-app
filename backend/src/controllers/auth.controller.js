@@ -15,6 +15,8 @@ export const checkInvitationController = async (req, res) => {
 
     }
     catch (err) {
+        console.error(err);
+
         return res.code(400).send({
             success: false,
             message: err.message,
@@ -49,6 +51,8 @@ export const registerController = async (req, res) => {
         });
     }
     catch (err) {
+        console.error(err);
+
         return res.code(400).send({
             success: false,
             message: err.message,
@@ -66,6 +70,8 @@ export const loginController = async (req, res) => {
         });
     }
     catch (err) {
+        console.error(err);
+        
         return res.code(400).send({
             success: false,
             message: err.message,

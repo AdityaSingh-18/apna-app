@@ -34,17 +34,10 @@ export const getWarRoomStats = async () => {
     ]);
 
     return {
-        topIssue:
-            topIssue.rows[0]?.result ?? 0,
-
-        highPriorityIssues:
-            highPriority.rows[0]?.result ?? 0,
-
-        activeStrategies:
-            activeStrategy.rows[0]?.result ?? 0,
-
-        avgStrategyProgress:
-            avgProgress.rows[0]?.result ?? 0,
+        topIssue: topIssue.rows[0]?.result ?? 0,
+        highPriorityIssues: highPriority.rows[0]?.result ?? 0,
+        activeStrategies: activeStrategy.rows[0]?.result ?? 0,
+        avgStrategyProgress: avgProgress.rows[0]?.result ?? 0,
     };
 };
 

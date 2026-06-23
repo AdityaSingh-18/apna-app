@@ -1,25 +1,23 @@
-import {
-    Shield,
-    UserCog,
-} from 'lucide-react';
+import { UserCog } from 'lucide-react';
 
 import { Panel } from '@/components/ui/Panel';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { ActionButtons } from '@/components/ui/ActionButtons';
+
+import { formatDate, getInitials } from '@/utils';
 
 import type { Admin } from '@/types/admins';
 
 type AdminsTableProps = {
     admins: Admin[];
     onDelete: (id: number) => void;
-    onToggleStatus: (admin: Admin) => void;
+    onUpdateStatus: (admin: Admin) => void;
 };
 
 export const AdminsTable = ({
     admins,
     onDelete,
-    onToggleStatus,
+    onUpdateStatus,
 }: AdminsTableProps) => {
     return (
         <Panel>
@@ -30,136 +28,208 @@ export const AdminsTable = ({
                     subtext="There are currently no registered administrators."
                 />
             ) : (
-                <div className="overflow-x-auto">
-                    <table className="w-full min-w-[900px]">
-                        <thead>
-                            <tr className="border-b border-slate-200">
-                                <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Admin
-                                </th>
-
-                                <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Email
-                                </th>
-
-                                <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Role
-                                </th>
-
-                                <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Status
-                                </th>
-
-                                <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Active
-                                </th>
-
-                                <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Actions
-                                </th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            {admins.map(admin => (
-                                <tr
-                                    key={admin.id}
-                                    className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
-                                >
-                                    <td className="px-4 py-4">
-                                        <div className="flex items-center gap-3">
-                                            {admin.profileImage ? (
-                                                <img
-                                                    src={admin.profileImage}
-                                                    alt={admin.userName}
-                                                    className="h-10 w-10 rounded-full object-cover"
-                                                />
-                                            ) : (
-                                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100">
-                                                    <Shield
-                                                        size={18}
-                                                        className="text-slate-500"
-                                                    />
-                                                </div>
-                                            )}
-
-                                            <div>
-                                                <p className="font-semibold text-slate-900">
-                                                    {admin.userName}
-                                                </p>
-
-                                                <p className="text-xs text-slate-500">
-                                                    ID #{admin.id}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </td>
-
-                                    <td className="px-4 py-4 text-sm text-slate-700">
-                                        {admin.email}
-                                    </td>
-
-                                    <td className="px-4 py-4 text-center">
-                                        <Badge
-                                            label={
-                                                admin.role === 'super_admin'
-                                                    ? 'SUPER ADMIN'
-                                                    : 'ADMIN'
-                                            }
-                                            tone={
-                                                admin.role === 'super_admin'
-                                                    ? 'amber'
-                                                    : 'blue'
-                                            }
+                <>
+                    <div className="grid md:grid-cols-2 gap-4 lg:hidden">
+                        {admins.map(admin => (
+                            <div
+                                key={admin.id}
+                                className="rounded-xl border border-slate-200 bg-white p-4"
+                            >
+                                <div className="flex items-center gap-3">
+                                    {admin.profileImage ? (
+                                        <img
+                                            src={admin.profileImage}
+                                            alt={admin.userName}
+                                            className="h-10 w-10 rounded-full object-cover"
                                         />
-                                    </td>
+                                    ) : (
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-full 
+                                            bg-blue-100 text-sm font-bold text-blue-600">
+                                            {getInitials(admin.userName)}
+                                        </div>
+                                    )}
 
-                                    <td className="px-4 py-4 text-center">
+                                    <div className="min-w-0 flex-1">
+                                        <p className="truncate font-semibold text-slate-900">
+                                            {admin.userName}
+                                        </p>
+
+                                        <p className="break-all text-sm text-slate-500">
+                                            {admin.email}
+                                        </p>
+
+                                        <p className="mt-1 text-xs text-slate-500">
+                                            Added on{" "}
+                                            {formatDate(admin.createdAt)}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="mt-4 flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
                                         <Badge
                                             label={admin.status}
-                                            tone={
-                                                admin.status === 'active'
-                                                    ? 'green'
-                                                    : 'red'
+                                            tone={admin.status === 'active'
+                                                ? 'green'
+                                                : 'red'
                                             }
                                         />
-                                    </td>
 
-                                    <td className="px-4 py-4">
-                                        <div className="flex justify-center">
-                                            <button
-                                                type="button"
-                                                onClick={() => onToggleStatus(admin)}
-                                                className={`relative h-6 w-11 rounded-full transition-colors cursor-pointer
-                                                    ${admin.status === 'active'
-                                                        ? 'bg-green-500'
-                                                        : 'bg-slate-300'
-                                                    }
-                                                `}
-                                            >
-                                                <span
-                                                    className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform
-                                                        ${admin.status === 'active'
-                                                            ? 'translate-x-5'
-                                                            : 'translate-x-0.5'
+                                        <button
+                                            type="button"
+                                            onClick={() => onUpdateStatus(admin)}
+                                            className={`relative h-6 w-11 rounded-full transition-colors 
+                                                cursor-pointer ${admin.status === 'active'
+                                                    ? 'bg-green-500'
+                                                    : 'bg-slate-300'
+                                            }`}
+                                        >
+                                            <span
+                                                className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full 
+                                                    bg-white transition-transform ${admin.status === 'active'
+                                                        ? 'translate-x-5'
+                                                        : ''
+                                                }`}
+                                            />
+                                        </button>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => onDelete(admin.id)}
+                                        className="rounded-lg bg-red-100 px-3 py-1 text-red-500 
+                                            transition-colors hover:bg-red-600 hover:text-white 
+                                            cursor-pointer border border-red-300"
+                                    >
+                                        <span className="text-sm font-semibold">
+                                            Remove
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="hidden lg:block">
+                        <div className="overflow-auto border border-slate-200 rounded-lg">
+                            <table className="w-full min-w-[700px]">
+                                <thead className="bg-slate-100 text-[11px] font-black uppercase 
+                                    tracking-[0.18em] text-slate-500">
+                                    <tr>
+                                        <th className="py-4 w-[7%]">#</th>
+
+                                        <th className="py-4 text-left w-[24%]">
+                                            Admin
+                                        </th>
+
+                                        <th className="py-4 text-left w-[24%]">
+                                            Email
+                                        </th>
+
+                                        <th className="py-4 text-center w-[15%]">
+                                            Added On
+                                        </th>
+
+                                        <th className="py-4 text-center w-[15%]">
+                                            Status
+                                        </th>
+
+                                        <th className="py-4 text-center w-[15%]">
+                                            Action
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {admins.map((admin, index) => (
+                                        <tr
+                                            key={admin.id}
+                                            className="border-t border-slate-200 transition-colors hover:bg-slate-50"
+                                        >
+                                            <td className="py-4 text-center font-semibold text-slate-600">
+                                                {index + 1}
+                                            </td>
+
+                                            <td className="py-4">
+                                                <div className="flex items-center gap-3">
+                                                    {admin.profileImage ? (
+                                                        <img
+                                                            src={admin.profileImage}
+                                                            alt={admin.userName}
+                                                            className="h-10 w-10 rounded-full object-cover"
+                                                        />
+                                                    ) : (
+                                                        <div className="flex h-10 w-10 items-center justify-center 
+                                                            rounded-full bg-blue-100 text-sm font-bold text-blue-600">
+                                                            {getInitials(admin.userName)}
+                                                        </div>
+                                                    )}
+
+                                                    <p className="font-semibold text-slate-900">
+                                                        {admin.userName}
+                                                    </p>
+                                                </div>
+                                            </td>
+
+                                            <td className="py-4 text-slate-700">
+                                                {admin.email}
+                                            </td>
+
+                                            <td className="py-4 text-center text-slate-600">
+                                                {formatDate(admin.createdAt)}
+                                            </td>
+
+                                            <td className="py-4">
+                                                <div className="flex items-center justify-center gap-3">
+                                                    <Badge
+                                                        label={admin.status}
+                                                        tone={admin.status === 'active'
+                                                            ? 'green'
+                                                            : 'red'
                                                         }
-                                                    `}
-                                                />
-                                            </button>
-                                        </div>
-                                    </td>
+                                                    />
 
-                                    <td className="px-4 py-4">
-                                        <ActionButtons
-                                            onEdit={() => {}}
-                                            onDelete={() => onDelete(admin.id)}
-                                        />
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => onUpdateStatus(admin)}
+                                                        className={`relative h-6 w-11 rounded-full transition-colors 
+                                                            cursor-pointer ${admin.status === 'active'
+                                                                ? 'bg-green-500'
+                                                                : 'bg-slate-300'
+                                                        }`}
+                                                    >
+                                                        <span
+                                                            className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full 
+                                                                bg-white transition-transform ${admin.status === 'active'
+                                                                    ? 'translate-x-5'
+                                                                    : ''
+                                                                }
+                                                            `}
+                                                        />
+                                                    </button>
+                                                </div>
+                                            </td>
+
+                                            <td className="py-4 text-center">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => onDelete(admin.id)}
+                                                    className="rounded-lg bg-red-100 px-3 py-1 text-red-500 
+                                                        transition-colors hover:bg-red-600 hover:text-white 
+                                                        cursor-pointer border border-red-300"
+                                                >
+                                                    <span className="text-sm font-semibold">
+                                                        Remove
+                                                    </span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </>
             )}
         </Panel>
     );

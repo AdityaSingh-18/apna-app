@@ -12,7 +12,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
 
 import { AdminsTable } from '@/components/admins/AdminsTable';
-import { AddAdminTable } from '@/components/admins/AddAdminTable';
+import { PendingAdminTable } from '@/components/admins/PendingAdminTable';
 import { AddAdminModal } from '@/components/admins/AddAdminModal';
 
 import {
@@ -26,12 +26,12 @@ export const Admins = () => {
         stats,
 
         admins,
-        addAdmin,
+        pendingAdmin,
 
         addNewAdmin,
         deleteAdmin,
-        deleteNewAdmin,
-        toggleAdminStatus,
+        deletePendingAdmin,
+        updateAdminStatus,
     } = useAdmins();
 
     const [showAddAdminModal, setShowAddAdminModal] = useState(false);
@@ -75,7 +75,7 @@ export const Admins = () => {
                     <AdminsTable
                         admins={admins}
                         onDelete={deleteAdmin}
-                        onToggleStatus={toggleAdminStatus}
+                        onUpdateStatus={updateAdminStatus}
                     />
                 </motion.div>
 
@@ -86,9 +86,9 @@ export const Admins = () => {
                         border="border-amber-500"
                     />
 
-                    <AddAdminTable
-                        addAdmin={addAdmin}
-                        onDelete={deleteNewAdmin}
+                    <PendingAdminTable
+                        pendingAdmin={pendingAdmin}
+                        onDelete={deletePendingAdmin}
                     />
                 </motion.div>
             </motion.div>
@@ -96,7 +96,7 @@ export const Admins = () => {
             <AddAdminModal
                 open={showAddAdminModal}
                 onClose={() => setShowAddAdminModal(false)}
-                onAddNewAdmin={addNewAdmin}
+                onSave={addNewAdmin}
             />
         </>
     );

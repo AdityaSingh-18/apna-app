@@ -15,7 +15,7 @@ import { adminsApi } from '@/api/adminsApi';
 
 import type {
     Admin,
-    AddAdmin,
+    PendingAdmin,
 } from '@/types/admins';
 
 const defaultStats = [
@@ -44,9 +44,9 @@ const defaultStats = [
         borderColor: 'border-red-500',
     },
     {
-        title: 'Invitations',
+        title: 'Pending Admins',
         value: '0',
-        subtext: 'Pending registration',
+        subtext: 'New Admins not registered yet',
         icon: Mail,
         textColor: 'text-amber-600',
         borderColor: 'border-amber-500',
@@ -58,7 +58,7 @@ export const useAdmins = () => {
 
     const [stats, setStats] = useState(defaultStats);
     const [admins, setAdmins] = useState<Admin[]>([]);
-    const [addAdmin, setAddAdmin] = useState<AddAdmin[]>([]);
+    const [pendingAdmin, setPendingAdmin] = useState<PendingAdmin[]>([]);
 
     const fetchData = useCallback(async () => {
         try {
@@ -67,34 +67,57 @@ export const useAdmins = () => {
             const [
                 statsRes,
                 adminsRes,
-                invitationsRes,
+                pendingAdminsRes,
             ] = await Promise.all([
                 adminsApi.getAdminsStats(),
                 adminsApi.getAdmins(),
-                adminsApi.getNewAdmin(),
+                adminsApi.getPendingAdmin(),
+            ]);
+
+            const {
+                totalAdmins,
+                activeAdmins,
+                inactiveAdmins,
+                pendingAdmins,
+            } = statsRes.result;
+            
+            setStats([
+                {
+                    title: 'Total Admins',
+                    value: String(totalAdmins),
+                    subtext: 'Registered admins',
+                    icon: UsersRound,
+                    textColor: 'text-blue-600',
+                    borderColor: 'border-blue-500',
+                },
+                {
+                    title: 'Active',
+                    value: String(activeAdmins),
+                    subtext: 'Currently active',
+                    icon: ShieldCheck,
+                    textColor: 'text-green-600',
+                    borderColor: 'border-green-500',
+                },
+                {
+                    title: 'Inactive',
+                    value: String(inactiveAdmins),
+                    subtext: 'Disabled accounts',
+                    icon: ShieldOff,
+                    textColor: 'text-red-600',
+                    borderColor: 'border-red-500',
+                },
+                {
+                    title: 'Pending Admins',
+                    value: String(pendingAdmins),
+                    subtext: 'New Admins not registered yet',
+                    icon: Mail,
+                    textColor: 'text-amber-600',
+                    borderColor: 'border-amber-500',
+                },
             ]);
 
             setAdmins(adminsRes.result);
-            setAddAdmin(invitationsRes.result);
-
-            setStats([
-                {
-                    ...defaultStats[0],
-                    value: String(statsRes.result.totalAdmins),
-                },
-                {
-                    ...defaultStats[1],
-                    value: String(statsRes.result.activeAdmins),
-                },
-                {
-                    ...defaultStats[2],
-                    value: String(statsRes.result.inactiveAdmins),
-                },
-                {
-                    ...defaultStats[3],
-                    value: String(statsRes.result.pendingInvitations),
-                },
-            ]);
+            setPendingAdmin(pendingAdminsRes.result);
         }
         finally {
             setLoading(false);
@@ -105,28 +128,7 @@ export const useAdmins = () => {
         fetchData();
     }, [fetchData]);
 
-    const addNewAdmin = async (
-        email: string
-    ) => {
-        await adminsApi.addNewAdmin(email);
-        await fetchData();
-    };
-
-    const deleteNewAdmin = async (
-        id: number
-    ) => {
-        await adminsApi.deleteNewAdmin(id);
-        await fetchData();
-    };
-
-    const deleteAdmin = async (
-        id: number
-    ) => {
-        await adminsApi.deleteAdmin(id);
-        await fetchData();
-    };
-
-    const toggleAdminStatus = async (
+    const updateAdminStatus = async (
         admin: Admin
     ) => {
         await adminsApi.updateAdminStatus(
@@ -139,16 +141,50 @@ export const useAdmins = () => {
         await fetchData();
     };
 
+    const deleteAdmin = async (
+        id: number
+    ) => {
+        await adminsApi.deleteAdmin(id);
+        await fetchData();
+    };
+
+    const addNewAdmin = async (
+        email: string
+    ) => {
+        await adminsApi.addNewAdmin(email);
+        await fetchData();
+    };
+
+    const updatePendingAdmin = async (
+        id: number,
+        email: string
+    ) => {
+        await adminsApi.updatePendingAdmin(
+            id,
+            email
+        );
+
+        await fetchData();
+    };
+
+    const deletePendingAdmin = async (
+        id: number
+    ) => {
+        await adminsApi.deletePendingAdmin(id);
+        await fetchData();
+    };
+
     return {
         loading,
         stats,
 
         admins,
-        addAdmin,
+        updateAdminStatus,
+        deleteAdmin,
 
         addNewAdmin,
-        deleteAdmin,
-        deleteNewAdmin,
-        toggleAdminStatus,
+        pendingAdmin,
+        updatePendingAdmin,
+        deletePendingAdmin,
     };
 };

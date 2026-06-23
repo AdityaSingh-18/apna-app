@@ -19,14 +19,26 @@ export const adminsApi = {
         return data;
     },
 
-    getNewAdmin: async () => {
-        const { data } = await axios.get(
-            `${API_URL}/admins/new-admin`
+    updateAdminStatus: async (
+        id: number,
+        status: 'active' | 'inactive'
+    ) => {
+        const { data } = await axios.patch(
+            `${API_URL}/admins/${id}/status`,
+            { status }
+        );
+    
+        return data;
+    },
+
+    deleteAdmin: async (id: number) => {
+        const { data } = await axios.delete(
+            `${API_URL}/admins/${id}`
         );
 
         return data;
     },
-
+    
     addNewAdmin: async (email: string) => {
         const { data } = await axios.post(
             `${API_URL}/admins/new-admin`,
@@ -36,29 +48,29 @@ export const adminsApi = {
         return data;
     },
 
-    updateAdminStatus: async (
+    getPendingAdmin: async () => {
+        const { data } = await axios.get(
+            `${API_URL}/admins/pending-admin`
+        );
+
+        return data;
+    },
+
+    updatePendingAdmin: async (
         id: number,
-        status: 'active' | 'inactive'
+        email: string
     ) => {
         const { data } = await axios.patch(
-            `${API_URL}/admins/${id}/status`,
-            { status }
+            `${API_URL}/admins/pending-admin/${id}`,
+            { email }
         );
 
         return data;
     },
 
-    deleteNewAdmin: async (id: number) => {
+    deletePendingAdmin: async (id: number) => {
         const { data } = await axios.delete(
-            `${API_URL}/admins/new-admin/${id}`
-        );
-
-        return data;
-    },
-
-    deleteAdmin: async (id: number) => {
-        const { data } = await axios.delete(
-            `${API_URL}/admins/${id}`
+            `${API_URL}/admins/pending-admin/${id}`
         );
 
         return data;

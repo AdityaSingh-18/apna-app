@@ -34,17 +34,10 @@ export const getVotersStats = async () => {
     ]);
 
     return {
-        totalVoters:
-            totalVoters.rows[0]?.result ?? 0,
-
-        maleVoters:
-            maleVoters.rows[0]?.result ?? 0,
-
-        femaleVoters:
-            femaleVoters.rows[0]?.result ?? 0,
-
-        largestCategory:
-            largestCategory.rows[0]?.category ?? '-',
+        totalVoters: totalVoters.rows[0]?.result ?? 0,
+        maleVoters: maleVoters.rows[0]?.result ?? 0,
+        femaleVoters: femaleVoters.rows[0]?.result ?? 0,
+        largestCategory: largestCategory.rows[0]?.category ?? '-',
     };
 };
 

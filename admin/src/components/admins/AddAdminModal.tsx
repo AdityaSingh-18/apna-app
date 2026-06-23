@@ -8,13 +8,13 @@ import { ModalActions } from '@/components/ui/ModalActions';
 type AddAdminModalProps = {
     open: boolean;
     onClose: () => void;
-    onAddNewAdmin: (email: string) => Promise<void>;
+    onSave: (email: string) => Promise<void>;
 };
 
 export const AddAdminModal = ({
     open,
     onClose,
-    onAddNewAdmin,
+    onSave,
 }: AddAdminModalProps) => {
     const [email, setEmail] = useState('');
 
@@ -26,15 +26,15 @@ export const AddAdminModal = ({
 
     if (!open)     return null;
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const handleInvite = async () => {
+    const handleAddAdmin = async () => {
         if (!emailRegex.test(email.trim())) {
             return;
         }
 
-        await onAddNewAdmin(email.trim());
-
+        await onSave(email.trim());
+        
         setEmail('');
         onClose();
     };
@@ -78,7 +78,7 @@ export const AddAdminModal = ({
 
                 <ModalActions
                     onClose={onClose}
-                    onSave={handleInvite}
+                    onSave={handleAddAdmin}
                 />
             </div>
         </Modal>

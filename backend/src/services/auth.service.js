@@ -9,7 +9,7 @@ import { pool } from "../db/pool.js";
 export const checkInvitation = async (email) => {
     const invitedResult = await pool.query(`
             SELECT *
-            FROM admins_list
+            FROM pending_admins
             WHERE email = $1
         `,
         [email]
@@ -44,7 +44,7 @@ export const registerAdmin = async ({
 }) => {
     const invitedResult = await pool.query(`
             SELECT *
-            FROM admins_list
+            FROM pending_admins
             WHERE email = $1
         `,
         [email]
@@ -94,7 +94,7 @@ export const registerAdmin = async ({
     );
 
     await pool.query(`
-            DELETE FROM admins_list
+            DELETE FROM pending_admins
             WHERE email = $1
         `,
         [email]

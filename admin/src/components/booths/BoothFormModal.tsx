@@ -82,7 +82,7 @@ function BoothForm({
             votedCount: Number(form.votedCount) || 0,
             performance: form.performance as BoothPerformance,
             status: form.status as BoothStatus,
-            turnout: 0, // backend will calculate
+            turnout: 0,
         };
 
         onSave(payload);

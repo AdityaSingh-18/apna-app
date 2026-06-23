@@ -12,17 +12,15 @@ export type Admin = {
     createdAt: string;
 };
 
-export type AddAdmin = {
+export type PendingAdmin = {
     id: number;
     email: string;
     createdAt: string;
 };
 
-export type AdminFormModalState = {
+export type PendingAdminModalState = {
+    mode: 'add';
+} | {
     mode: 'edit';
-    admin: Admin;
-} | null;
-
-export type AddAdminModalState = {
-    mode: 'invite';
-} | null;
+    admin: PendingAdmin;
+};

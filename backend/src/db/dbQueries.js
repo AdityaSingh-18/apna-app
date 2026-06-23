@@ -54,3 +54,22 @@ export const dropTable = async () => {
         console.log('Failed to drop tables', err);
     }
 }
+
+export const renameTable = async () => {
+    try {
+        await pool.query(`
+            ALTER TABLE admins_list
+            RENAME TO pending_admins
+        `);
+
+        console.log(
+            'admins_list renamed to pending_admins'
+        );
+    }
+    catch (err) {
+        console.log(
+            'Failed to rename table',
+            err
+        );
+    }
+};

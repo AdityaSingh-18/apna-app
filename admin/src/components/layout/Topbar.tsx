@@ -53,12 +53,10 @@ export const Topbar = ({
                 </button>
                 <button
                     type="button"
+                    onClick={() => navigate("settings")}
                     className="relative rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-slate-700 hover:text-black cursor-pointer hover:bg-slate-200 transition-colors"
                 >
-                    <button
-                        onClick={() => navigate("settings")}>
-                        <Settings size={22} strokeWidth={2} />
-                    </button>
+                    <Settings size={22} strokeWidth={2} />
                 </button>
 
                 <div className="flex items-center gap-2">

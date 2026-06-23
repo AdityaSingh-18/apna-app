@@ -41,17 +41,10 @@ export const getDashboardStats = async () => {
     ]);
 
     return {
-        totalVoters:
-            totalVoters.rows[0]?.result ?? 0,
-
-        totalBooths:
-            totalBooths.rows[0]?.result ?? 0,
-
-        criticalBooths:
-            criticalBooths.rows[0]?.result ?? 0,
-
-        publicMood:
-            publicMood.rows[0]?.category ?? '-',
+        totalVoters: totalVoters.rows[0]?.result ?? 0,
+        totalBooths: totalBooths.rows[0]?.result ?? 0,
+        criticalBooths: criticalBooths.rows[0]?.result ?? 0,
+        publicMood: publicMood.rows[0]?.category ?? '-',
     };
 };
 

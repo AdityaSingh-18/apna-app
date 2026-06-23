@@ -9,69 +9,18 @@ import {
     getBoothsCharts,
 } from "../services/booths.service.js";
 
-export const boothsStatsController = async (req, res) => {
-    const result = await getBoothsStats();
-
-    return res.send({
-        success: true,
-        result,
-    });
-};
-
-export const getBoothsController = async (req, res) => {
-    const {
-        page = 1,
-        pageSize = 10,
-
-        search = '',
-        status,
-        performance,
-
-        minTurnout,
-        maxTurnout,
-    } = req.query;
-
-    const result = await getBooths({
-        page: Number(page),
-        pageSize: Number(pageSize),
-
-        search,
-
-        status,
-        performance,
-
-        minTurnout:
-            minTurnout !== undefined
-                ? Number(minTurnout)
-                : undefined,
-
-        maxTurnout:
-            maxTurnout !== undefined
-                ? Number(maxTurnout)
-                : undefined,
-    });
-
-    return res.send({
-        success: true,
-        result: result.booths,
-        pagination: {
-            page: Number(page),
-            found: result.found,
-            total: result.total,
-            totalPages: result.totalPages,
-        },
-    });
-};
-
-export const createBoothController = async (req, res) => {
+export const boothsStatsController = async (
+    req,
+    res
+) => {
     try {
-        const booth = await createBooth(req.body);
+        const result = await getBoothsStats();
 
-        return res.code(201).send({
+        return res.send({
             success: true,
-            result: booth,
+            result,
         });
-    } 
+    }
     catch (err) {
         console.error(err);
 
@@ -82,16 +31,104 @@ export const createBoothController = async (req, res) => {
     }
 };
 
-export const updateBoothController = async (req, res) => {
+export const getBoothsController = async (
+    req,
+    res
+) => {
     try {
-        const booth = await updateBooth(req.params.id, req.body);
+        const {
+            page = 1,
+            pageSize = 10,
+
+            search = '',
+            status,
+            performance,
+
+            minTurnout,
+            maxTurnout,
+        } = req.query;
+
+        const result = await getBooths({
+            page: Number(page),
+            pageSize: Number(pageSize),
+
+            search,
+
+            status,
+            performance,
+
+            minTurnout:
+                minTurnout !== undefined
+                    ? Number(minTurnout)
+                    : undefined,
+
+            maxTurnout:
+                maxTurnout !== undefined
+                    ? Number(maxTurnout)
+                    : undefined,
+        });
+
+        return res.send({
+            success: true,
+            result: result.booths,
+            pagination: {
+                page: Number(page),
+                found: result.found,
+                total: result.total,
+                totalPages: result.totalPages,
+            },
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
+};
+
+export const createBoothController = async (
+    req,
+    res
+) => {
+    try {
+        const booth = await createBooth(req.body);
+
+        return res.code(201).send({
+            success: true,
+            result: booth,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
+};
+
+export const updateBoothController = async (
+    req,
+    res
+) => {
+    try {
+        const booth = await updateBooth(
+            req.params.id,
+            req.body
+        );
 
         return res.send({
             success: true,
             result: booth,
         });
-    } 
+    }
     catch (err) {
+        console.error(err);
+
         return res.code(404).send({
             success: false,
             message: err.message,
@@ -99,15 +136,20 @@ export const updateBoothController = async (req, res) => {
     }
 };
 
-export const deleteBoothController = async (req, res) => {
+export const deleteBoothController = async (
+    req,
+    res
+) => {
     try {
         await deleteBooth(req.params.id);
 
         return res.send({
             success: true,
         });
-    } 
+    }
     catch (err) {
+        console.error(err);
+
         return res.code(404).send({
             success: false,
             message: err.message,
@@ -115,34 +157,47 @@ export const deleteBoothController = async (req, res) => {
     }
 };
 
-export const getBoothsChartsController = async (req, res) => {
-    const {
-        search = '',
-        status,
-        performance,
-        minTurnout,
-        maxTurnout,
-    } = req.query;
+export const getBoothsChartsController = async (
+    req,
+    res
+) => {
+    try {
+        const {
+            search = '',
+            status,
+            performance,
+            minTurnout,
+            maxTurnout,
+        } = req.query;
 
-    const result = await getBoothsCharts({
-        search,
+        const result = await getBoothsCharts({
+            search,
 
-        status,
-        performance,
+            status,
+            performance,
 
-        minTurnout:
-            minTurnout !== undefined
-                ? Number(minTurnout)
-                : undefined,
+            minTurnout:
+                minTurnout !== undefined
+                    ? Number(minTurnout)
+                    : undefined,
 
-        maxTurnout:
-            maxTurnout !== undefined
-                ? Number(maxTurnout)
-                : undefined,
-    });
+            maxTurnout:
+                maxTurnout !== undefined
+                    ? Number(maxTurnout)
+                    : undefined,
+        });
 
-    return res.send({
-        success: true,
-        result,
-    });
+        return res.send({
+            success: true,
+            result,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
