@@ -88,9 +88,11 @@ export const getTurnoutByRegion = async () => {
             COALESCE(ROUND(AVG(b.turnout)), 0)::INT AS value
         FROM (
             VALUES
-                ('North'),
                 ('Central'),
-                ('South')
+                ('North'),
+                ('South'),
+                ('East'),
+                ('West')
         ) AS regions(label)
         LEFT JOIN booths b
             ON b.region = regions.label
@@ -100,6 +102,8 @@ export const getTurnoutByRegion = async () => {
                 WHEN 'North' THEN 1
                 WHEN 'Central' THEN 2
                 WHEN 'South' THEN 3
+                WHEN 'East' THEN 4
+                WHEN 'West' THEN 5
             END
     `);
 

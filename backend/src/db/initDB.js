@@ -11,6 +11,8 @@ export const initDB = async () => {
             email VARCHAR(255) UNIQUE NOT NULL,
             password VARCHAR(255) NOT NULL,
 
+            phone_number VARCHAR(20) UNIQUE NOT NULL,
+
             role VARCHAR(20) NOT NULL DEFAULT 'admin'
                 CHECK (role IN ('super_admin', 'admin')),
 
@@ -25,7 +27,7 @@ export const initDB = async () => {
     `);
 
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS admins_list (
+        CREATE TABLE IF NOT EXISTS pending_admins (
             id SERIAL PRIMARY KEY,
 
             email VARCHAR(255) UNIQUE NOT NULL,

@@ -1,11 +1,13 @@
 type ModalActionsProps = {
     onClose: () => void;
     onSave: () => void;
+    disabled: boolean;
 }
 
 export const ModalActions = ({
     onClose,
-    onSave
+    onSave,
+    disabled
 }: ModalActionsProps) => {
     return (
         <div className="flex justify-end gap-2 border-t border-slate-200 py-4">
@@ -20,7 +22,9 @@ export const ModalActions = ({
             <button
                 type="button"
                 onClick={onSave}
-                className="text-white font-semibold px-4 py-1.5 bg-blue-600 hover:bg-blue-700 rounded-lg cursor-pointer shadow-sm transition-colors"
+                disabled={disabled}
+                className="text-white font-semibold px-4 py-1.5 bg-blue-600 hover:bg-blue-700 rounded-lg cursor-pointer 
+                    shadow-sm transition-colors disabled:opacity-80 disabled:hover:bg-blue-600"
             >
                 Save
             </button>

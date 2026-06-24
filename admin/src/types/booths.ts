@@ -1,11 +1,12 @@
 export type BoothPerformance = 'Strong' | 'Moderate' | 'Weak' | 'Unknown';
 export type BoothStatus = 'Active' | 'Critical' | 'Watch' | 'Pending';
+export type BoothRegion = 'Central' | 'North' | 'South' | 'East' | 'West';
 
 export type Booth = {
     id: number;
     boothNumber: string;
     location: string;
-    region: string;
+    region: BoothRegion;
     totalVoters: number;
     votedCount: number;
     turnout:number;

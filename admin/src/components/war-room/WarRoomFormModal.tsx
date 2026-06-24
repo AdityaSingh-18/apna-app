@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
 import { Modal } from '@/components/ui/Modal';
-import { FormInput } from '../ui/FormInput';
-import { FormSelect } from '../ui/FormSelect';
+import { Input } from '../ui/Input';
+import { Select } from '../ui/Select';
 import { FormTextArea } from '../ui/FormTextArea';
 import { ModalActions } from '../ui/ModalActions';
 
@@ -77,9 +77,18 @@ function IssueForm({
         }
     );
 
+    const disabled =
+        form.title.trim().length === 0 ||
+        form.description.trim().length === 0 ||
+        !Number.isFinite(form.percentage) ||
+        form.percentage < 0 ||
+        form.percentage > 100 ||
+        !Number.isFinite(form.mentions) ||
+        form.mentions < 0;
+
     return (
         <form className="space-y-4 px-2">
-            <FormInput 
+            <Input 
                 label="Title" 
                 value={form.title} 
                 onChange={value => setForm({ ...form, title: value })} 
@@ -92,19 +101,19 @@ function IssueForm({
             />
             
             <div className="grid gap-4 grid-cols-3">
-                <FormInput 
+                <Input 
                     label="Percentage" 
                     value={String(form.percentage)} 
                     onChange={value => setForm({ ...form, percentage: Number(value) || 0 })} 
                 />
                 
-                <FormInput 
+                <Input 
                     label="Mentions" 
                     value={String(form.mentions)} 
                     onChange={value => setForm({ ...form, mentions: Number(value) })} 
                 />
 
-                <FormSelect
+                <Select
                     label="Status"
                     value={form.status}
                     options={['High', 'Medium', 'Low']}
@@ -112,7 +121,11 @@ function IssueForm({
                 />
             </div>
 
-            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
+            <ModalActions 
+                onClose={onClose} 
+                onSave={() => onSave(form)}
+                disabled={disabled} 
+            />
         </form>
     );
 }
@@ -136,9 +149,16 @@ function StrategyForm({
         }
     );
 
+    const disabled =
+        form.title.trim().length === 0 ||
+        form.description.trim().length === 0 ||
+        !Number.isFinite(form.progress) ||
+        form.progress < 0 ||
+        form.progress > 100;
+
     return (
         <form className="space-y-4 px-2">
-            <FormInput 
+            <Input 
                 label="Title" 
                 value={form.title} 
                 onChange={value => setForm({ ...form, title: value })} 
@@ -151,20 +171,20 @@ function StrategyForm({
             />
 
             <div className="grid gap-4 grid-cols-3">
-                <FormInput 
+                <Input 
                     label="Progress" 
                     value={String(form.progress)} 
                     onChange={value => setForm({ ...form, progress: Number(value) || 0 })} 
                 />
 
-                <FormSelect
+                <Select
                     label="Priority"
                     value={form.priority}
                     options={['High', 'Medium', 'Low']}
                     onChange={value => setForm({ ...form, priority: value as KeyStrategy['priority'] })}
                 />
 
-                <FormSelect
+                <Select
                     label="Status"
                     value={form.status}
                     options={['Active', 'Pending', 'Completed']}
@@ -172,7 +192,11 @@ function StrategyForm({
                 />
             </div>
 
-            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
+            <ModalActions 
+                onClose={onClose} 
+                onSave={() => onSave(form)}
+                disabled={disabled} 
+            />
         </form>
     );
 }

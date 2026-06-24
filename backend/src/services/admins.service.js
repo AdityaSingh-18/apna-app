@@ -45,7 +45,7 @@ export const getAdmins = async () => {
     const result = await pool.query(`
         SELECT
             id,
-            user_name AS "userName",
+            user_name AS "name",
             email,
             role,
             status,
@@ -72,7 +72,7 @@ export const updateAdminStatus = async (
             AND role = 'admin'
             RETURNING
                 id,
-                user_name AS "userName",
+                user_name AS "name",
                 email,
                 role,
                 status,

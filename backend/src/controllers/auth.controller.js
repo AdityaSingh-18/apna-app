@@ -33,8 +33,11 @@ export const registerController = async (req, res) => {
 
         for await (const part of parts) {
             if (part.type === 'file') {
-                profileImage = part.filename;
-            } 
+                const buffer = await part.toBuffer();
+
+                profileImage =
+                    `data:${part.mimetype};base64,${buffer.toString('base64')}`;
+            }
             else {
                 data[part.fieldname] = part.value;
             }

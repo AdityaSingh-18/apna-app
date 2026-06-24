@@ -4,10 +4,10 @@ import bcrypt from "bcrypt";
 export const addNewAdmin = async () => {
     try {
         await pool.query(`
-                INSERT INTO admins_list (email)
+                INSERT INTO pending_admins (email)
                 VALUES ($1)
             `,
-            ["admin456@gmail.com",]
+            ["admin123@gmail.com",]
         );
         console.log("New Admin added successfully");
     }
@@ -16,7 +16,7 @@ export const addNewAdmin = async () => {
     }
 }
 
-const hashedPassword = await bcrypt.hash("Aditya12", 10);
+const hashedPassword = await bcrypt.hash("aditya12", 10);
 
 export const addSuperAdmin = async () => {
     try {
@@ -25,14 +25,16 @@ export const addSuperAdmin = async () => {
             INSERT INTO admins(
                 user_name,
                 email,
+                phone_number,
                 password,
                 role
             )
-            VALUES ($1,$2,$3,$4)
+            VALUES ($1,$2,$3,$4,$5)
             `,
             [
                 "Aditya Singh",
                 "aditya12@gmail.com",
+                "9876543210",
                 hashedPassword,
                 "super_admin",
             ]
@@ -47,7 +49,7 @@ export const addSuperAdmin = async () => {
 export const dropTable = async () => {
     try {
         await pool.query(`DROP TABLE IF EXISTS admins`);
-        await pool.query(`DROP TABLE IF EXISTS admins_list`);
+        await pool.query(`DROP TABLE IF EXISTS pending_admins`);
         console.log('admins and admins_list table dropped');
     }
     catch(err) {

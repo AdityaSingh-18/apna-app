@@ -77,7 +77,7 @@ export function BoothsCharts({
 
             <section className="space-y-6">
                 <SectionHeader
-                    title="Turnout by Area"
+                    title="Turnout by Region"
                     description="Compare average booth turnout across mapped campaign areas."
                     border="border-amber-500"
                 />
@@ -100,7 +100,7 @@ export function BoothsCharts({
                             )}
                         </div>
 
-                        <ChartPanel title="Turnout by Area">
+                        <ChartPanel title="Turnout by Region">
                             {hasRegionTurnoutData ? (
                                 <BarChart data={regionTurnoutData} />
                             ) : (

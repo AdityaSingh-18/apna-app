@@ -12,8 +12,8 @@ import {
 import { SectionHeader } from '../ui/SectionHeader';
 import { Button } from '../ui/Button';
 import { Panel } from '../ui/Panel';
-import { FilterSelect } from '../ui/FilterSelect';
-import { FilterInput } from '../ui/FilterInput';
+import { Select } from '../ui/Select';
+import { Input } from '../ui/Input';
 import { ActionButtons } from '../ui/ActionButtons';
 import { Badge } from '../ui/Badge';
 import { Pagination } from '../ui/Pagination';
@@ -197,14 +197,14 @@ export function BoothsCards({
                             </label>
 
                             <div className="grid grid-cols-2 gap-3">
-                                <FilterSelect
+                                <Select
                                     label="Performance"
                                     value={performance}
                                     options={performanceOptions}
                                     onChange={value => handlePerformanceChange(value as PerformanceFilter)}
                                 />
 
-                                <FilterSelect
+                                <Select
                                     label="Status"
                                     value={status}
                                     options={statusOptions}
@@ -213,14 +213,14 @@ export function BoothsCards({
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
-                                <FilterInput
+                                <Input
                                     label="Min Turnout"
                                     value={minTurnout}
                                     placeholder="0"
                                     onChange={handleMinTurnoutChange}
                                 />
 
-                                <FilterInput
+                                <Input
                                     label="Max Turnout"
                                     value={maxTurnout}
                                     placeholder="100"

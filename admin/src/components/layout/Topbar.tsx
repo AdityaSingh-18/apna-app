@@ -7,6 +7,8 @@ import {
 
 import { useNavigate } from 'react-router-dom';
 
+import appLogo from "@/assets/apna-logo-icon.png"
+
 type TopbarProps = {
     onMenuPress: () => void;
 };
@@ -17,14 +19,20 @@ export const Topbar = ({
     const navigate = useNavigate();
 
     return (
-        <header className="flex items-center z-40 border-b border-slate-200 shadow-sm shadow-slate-200 bg-white p-4 sm:px-6">
-            <button
-                type="button"
-                onClick={onMenuPress}
-                className="mr-3 rounded-lg p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors lg:hidden"
-            >
-                <Menu size={22} strokeWidth={2.4} />
-            </button>
+        <header className="flex items-center z-40 border-b border-slate-200 shadow-sm shadow-slate-200 bg-white px-4 py-3 sm:px-6 md:py-4">
+            <div className="flex items-center lg:hidden">
+                <button
+                    type="button"
+                    onClick={onMenuPress}
+                    className="mr-3 rounded-lg p-2 text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors"
+                >
+                    <Menu size={22} strokeWidth={2.4} />
+                </button>
+
+                <img src={appLogo} alt="Apna Yath logo" 
+                    className="w-18 h-12"
+                />
+            </div>
 
             <div className="hidden w-full max-w-md items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 md:flex">
                 <Search

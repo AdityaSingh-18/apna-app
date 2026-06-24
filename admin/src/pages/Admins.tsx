@@ -15,6 +15,11 @@ import { AdminsTable } from '@/components/admins/AdminsTable';
 import { PendingAdminTable } from '@/components/admins/PendingAdminTable';
 import { AddAdminModal } from '@/components/admins/AddAdminModal';
 
+import { DeleteModal } from '@/components/ui/DeleteModal';
+
+import type { DeleteModalState } from '@/types';
+import type { Admin, PendingAdmin } from '@/types/admins';
+
 import {
     fadeUpAnimation,
     staggerAnimation,
@@ -35,6 +40,27 @@ export const Admins = () => {
     } = useAdmins();
 
     const [showAddAdminModal, setShowAddAdminModal] = useState(false);
+    const [deleteModal, setDeleteModal] = useState<
+        (DeleteModalState & {
+            type: 'admin' | 'pending-admin';
+        }) | null
+    >(null);
+
+    async function handleDelete() {
+        if (!deleteModal) return;
+
+        try {
+            if (deleteModal.type === 'admin') {
+                await deleteAdmin(deleteModal.id);
+            } else {
+                await deletePendingAdmin(deleteModal.id);
+            }
+        } catch (err) {
+            console.error('Delete failed', err);
+        }
+
+        setDeleteModal(null);
+    }
 
     return (
         <>
@@ -74,7 +100,13 @@ export const Admins = () => {
 
                     <AdminsTable
                         admins={admins}
-                        onDelete={deleteAdmin}
+                        onDelete={(admin: Admin) =>
+                            setDeleteModal({
+                                id: admin.id,
+                                title: admin.name,
+                                type: 'admin',
+                            })
+                        }
                         onUpdateStatus={updateAdminStatus}
                     />
                 </motion.div>
@@ -88,7 +120,13 @@ export const Admins = () => {
 
                     <PendingAdminTable
                         pendingAdmin={pendingAdmin}
-                        onDelete={deletePendingAdmin}
+                        onDelete={(admin: PendingAdmin) =>
+                            setDeleteModal({
+                                id: admin.id,
+                                title: admin.email,
+                                type: 'pending-admin',
+                            })
+                        }
                     />
                 </motion.div>
             </motion.div>
@@ -97,6 +135,17 @@ export const Admins = () => {
                 open={showAddAdminModal}
                 onClose={() => setShowAddAdminModal(false)}
                 onSave={addNewAdmin}
+            />
+
+            <DeleteModal
+                modal={deleteModal}
+                itemType={
+                    deleteModal?.type === 'pending-admin'
+                        ? 'Pending Admin'
+                        : 'Admin'
+                }
+                onClose={() => setDeleteModal(null)}
+                onDelete={handleDelete}
             />
         </>
     );

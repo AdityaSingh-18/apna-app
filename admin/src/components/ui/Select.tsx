@@ -1,19 +1,19 @@
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-type FilterSelectProps = {
+type SelectProps = {
     label: string;
     value: string;
     options: string[];
     onChange: (value: string) => void;
 }
 
-export const FilterSelect = ({
+export const Select = ({
     label,
     value,
     options,
     onChange,
-}: FilterSelectProps) => {
+}: SelectProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLLabelElement | null>(null);
 

@@ -384,7 +384,9 @@ export const getBoothsCharts = async ({
             VALUES
                 ('North'),
                 ('Central'),
-                ('South')
+                ('South'),
+                ('East'),
+                ('West')
         ) AS regions(label)
         LEFT JOIN booths b
             ON b.region = regions.label
@@ -395,6 +397,8 @@ export const getBoothsCharts = async ({
                 WHEN 'North' THEN 1
                 WHEN 'Central' THEN 2
                 WHEN 'South' THEN 3
+                WHEN 'East' THEN 4
+                WHEN 'West' THEN 5
             END
     `;
 

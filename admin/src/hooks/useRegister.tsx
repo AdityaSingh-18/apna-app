@@ -9,15 +9,17 @@ export const useRegister = () => {
     const navigate = useNavigate();
 
     const [step, setStep] = useState(1);
-
-    const [email, setEmail] = useState('');
+    
+    const [form, setForm] = useState({
+        email: '',
+        name: '',
+        phoneNumber: '',
+        password: '',
+        confirmPassword: '',
+    });
 
     const [profileImage, setProfileImage] = useState<File | null>(null);
     const [profileImagePreview, setProfileImagePreview] = useState('');
-
-    const [name, setName] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
 
     const [loading, setLoading] = useState(false);
 
@@ -31,12 +33,22 @@ export const useRegister = () => {
         };
     }, [profileImagePreview]);
 
+    const updateField = (
+        field: keyof typeof form,
+        value: string
+    ) => {
+        setForm(prev => ({
+            ...prev,
+            [field]: value,
+        }));
+    };
+
     const verifyEmail = async () => {
         try {
             setLoading(true);
             setError('');
 
-            const res = await authApi.checkInvitation(email);
+            const res = await authApi.checkInvitation(form.email);
 
             console.log(res.result.exists);
 
@@ -66,12 +78,17 @@ export const useRegister = () => {
     const register = async () => {
         setError('');
 
-        if (password !== confirmPassword) {
+        if(form.phoneNumber.length !== 10){
+            setError('Invalid phone number');
+            return;
+        }
+
+        if (form.password !== form.confirmPassword) {
             setError('Passwords do not match');
             return;
         }
 
-        if (password.length < 8) {
+        if (form.password.length < 8) {
             setError('Password must be at least 8 characters');
             return;
         }
@@ -81,9 +98,10 @@ export const useRegister = () => {
 
             const formData = new FormData();
 
-            formData.append('name', name);
-            formData.append('email', email);
-            formData.append('password', password);
+            formData.append('name', form.name);
+            formData.append('email', form.email);
+            formData.append('phoneNumber', form.phoneNumber);
+            formData.append('password', form.password);
 
             if (profileImage) {
                 formData.append('profileImage', profileImage);
@@ -104,13 +122,14 @@ export const useRegister = () => {
         }
     };
 
-    const canVerifyEmail = email.trim().length > 0;
+    const canVerifyEmail = form.email.trim().length > 0;
 
     const canRegister =
-        name.trim().length > 0 &&
-        password.length >= 8 &&
-        confirmPassword.length >= 8 &&
-        password === confirmPassword;
+        form.name.trim().length > 0 &&
+        form.phoneNumber.trim().length === 10 &&
+        form.password.length >= 8 &&
+        form.confirmPassword.length >= 8 &&
+        form.password === form.confirmPassword;
 
     const handleImageChange = (
         event: React.ChangeEvent<HTMLInputElement>
@@ -140,29 +159,20 @@ export const useRegister = () => {
     return {
         step,
         setStep,
+        
         loading,
+        error,
 
-        email,
-        setEmail,
+        form,
+        updateField,
 
         profileImagePreview,
         handleImageChange,
 
-        name,
-        setName,
-
-        password,
-        setPassword,
-
-        confirmPassword,
-        setConfirmPassword,
-
-        error,
-
         canVerifyEmail,
-        canRegister,
-
         verifyEmail,
+
+        canRegister,
         register,
     };
 };

@@ -124,7 +124,7 @@ function SidebarContent({
             <div className="flex h-18.5 items-center justify-between border-b border-b-slate-300 mx-4">
                 <div className="flex gap-4 items-center justify-center">
                     <img src={appLogo} alt="Apna Yath logo" 
-                        className="w-18 h-18"
+                        className="w-18 h-12"
                     />
                     <div className="flex flex-col">
                         <h1 className="text-lg font-bold tracking-tight">

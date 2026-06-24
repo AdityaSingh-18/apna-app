@@ -10,7 +10,7 @@ import {
 import { SectionHeader } from '../ui/SectionHeader';
 import { Button } from '../ui/Button';
 import { Panel } from '../ui/Panel';
-import { FilterSelect } from '../ui/FilterSelect';
+import { Select } from '../ui/Select';
 import { EmptyState } from '../ui/EmptyState';
 import { ActionButtons } from '../ui/ActionButtons';
 import { Pagination } from '../ui/Pagination';
@@ -136,7 +136,7 @@ export const SentimentTopicsManager = ({
                                     </div>
                                 </label>
 
-                                <FilterSelect
+                                <Select
                                     label="Sentiment"
                                     value={typeFilter}
                                     options={typeOptions}
@@ -147,7 +147,7 @@ export const SentimentTopicsManager = ({
                                     }
                                 />
 
-                                <FilterSelect
+                                <Select
                                     label="Status"
                                     value={statusFilter}
                                     options={statusOptions}
@@ -178,11 +178,11 @@ export const SentimentTopicsManager = ({
                                     ) : null}
 
                                     <Pagination
-                                        currentPage={currentPage}
+                                        page={currentPage}
                                         totalPages={totalPages}
-                                        onPreviousPage={onPreviousPage}
-                                        onNextPage={onNextPage}
-                                        onPageChange={onPageChange}
+                                        setPreviousPage={onPreviousPage}
+                                        setNextPage={onNextPage}
+                                        setPage={onPageChange}
                                     />
                                 </div>
                             </div>
@@ -212,11 +212,11 @@ export const SentimentTopicsManager = ({
                         )}
 
                         <Pagination
-                            currentPage={currentPage}
+                            page={currentPage}
                             totalPages={totalPages}
-                            onPreviousPage={onPreviousPage}
-                            onNextPage={onNextPage}
-                            onPageChange={onPageChange}
+                            setPreviousPage={onPreviousPage}
+                            setNextPage={onNextPage}
+                            setPage={onPageChange}
                         />
                     </>
                 )}

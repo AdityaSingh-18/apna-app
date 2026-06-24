@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 import { Modal } from "@/components/ui/Modal";
-import { FormInput } from "../ui/FormInput";
-import { FormSelect } from "../ui/FormSelect";
+import { Input } from "../ui/Input";
+import { Select } from "../ui/Select";
 import { ModalActions } from "../ui/ModalActions";
 
 import type {
@@ -72,10 +72,24 @@ function OverviewForm({
 }) {
     const [form, setForm] = useState<SentimentOverview>(overview);
 
+    const disabled =
+        form.overallMood < 0 ||
+        form.overallMood > 100 ||
+        form.positivePercentage < 0 ||
+        form.positivePercentage > 100 ||
+        form.neutralPercentage < 0 ||
+        form.neutralPercentage > 100 ||
+        form.negativePercentage < 0 ||
+        form.negativePercentage > 100 ||
+        form.positivePercentage +
+            form.neutralPercentage +
+            form.negativePercentage !==
+            100;
+
     return (
         <form className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
+                <Input
                     label="Overall Mood"
                     value={String(form.overallMood)}
                     onChange={(value) =>
@@ -83,7 +97,7 @@ function OverviewForm({
                     }
                 />
                 
-                <FormInput
+                <Input
                     label="Weekly Change"
                     value={String(form.weeklyChange)}
                     onChange={(value) =>
@@ -93,7 +107,7 @@ function OverviewForm({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-                <FormInput
+                <Input
                     label="Positive"
                     value={String(form.positivePercentage)}
                     onChange={(value) =>
@@ -104,7 +118,7 @@ function OverviewForm({
                     }
                 />
 
-                <FormInput
+                <Input
                     label="Neutral"
                     value={String(form.neutralPercentage)}
                     onChange={(value) =>
@@ -115,7 +129,7 @@ function OverviewForm({
                     }
                 />
 
-                <FormInput
+                <Input
                     label="Negative"
                     value={String(form.negativePercentage)}
                     onChange={(value) =>
@@ -127,7 +141,11 @@ function OverviewForm({
                 />
             </div>
 
-            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
+            <ModalActions 
+                onClose={onClose} 
+                onSave={() => onSave(form)}
+                disabled={disabled} 
+            />
         </form>
     );
 }
@@ -153,22 +171,29 @@ function TopicForm({
         },
     );
 
+    const disabled =
+        form.title.trim().length === 0 ||
+        form.description.trim().length === 0 ||
+        form.source.trim().length === 0 ||
+        form.percentage < 0 ||
+        form.percentage > 100;
+
     return (
         <form className="space-y-4">
-            <FormInput
+            <Input
                 label="Title"
                 value={form.title}
                 onChange={(value) => setForm({ ...form, title: value })}
             />
 
-            <FormInput
+            <Input
                 label="Description"
                 value={form.description}
                 onChange={(value) => setForm({ ...form, description: value })}
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormSelect
+                <Select
                     label="Sentiment Type"
                     value={form.sentimentType}
                     options={["Positive", "Neutral", "Negative"]}
@@ -179,7 +204,7 @@ function TopicForm({
                         })
                     }
                 />
-                <FormInput
+                <Input
                     label="Percentage"
                     value={String(form.percentage)}
                     onChange={(value) =>
@@ -189,12 +214,12 @@ function TopicForm({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
+                <Input
                     label="Source"
                     value={form.source}
                     onChange={(value) => setForm({ ...form, source: value })}
                 />
-                <FormSelect
+                <Select
                     label="Status"
                     value={form.status}
                     options={["Trending", "Inactive"]}
@@ -204,7 +229,11 @@ function TopicForm({
                 />
             </div>
 
-            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
+            <ModalActions 
+                onClose={onClose} 
+                onSave={() => onSave(form)}
+                disabled={disabled} 
+            />
         </form>
     );
 }

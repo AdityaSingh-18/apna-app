@@ -1,21 +1,23 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
-import { useRegister } from '@/hooks/useRegister';
+import { useRegister } from "@/hooks/useRegister";
 
 import {
     AlertCircle,
+    ArrowLeft,
     Eye,
     EyeOff,
     Loader2,
     Lock,
     Mail,
     Pencil,
+    Phone,
     ShieldCheck,
     User,
-} from 'lucide-react';
+} from "lucide-react";
 
 export const AdminRegister = () => {
     const navigate = useNavigate();
@@ -23,24 +25,15 @@ export const AdminRegister = () => {
     const {
         step,
         setStep,
+        
         loading,
+        error,
 
-        email,
-        setEmail,
+        form,
+        updateField,
 
         profileImagePreview,
         handleImageChange,
-
-        name,
-        setName,
-
-        password,
-        setPassword,
-
-        confirmPassword,
-        setConfirmPassword,
-
-        error,
 
         verifyEmail,
         register,
@@ -52,52 +45,62 @@ export const AdminRegister = () => {
     const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     const handleEmailDisabled = () => {
-        if(loading || !emailRegex.test(email.trim())) {
-            return  true;
-        }
-        else     return false;
-    }
+        if (loading || !emailRegex.test(form.email.trim())) {
+            return true;
+        } else return false;
+    };
 
     const handleProfileDisabled = () => {
-        if(loading || !name.trim() || !(password.trim().length >= 8) 
-            || !(confirmPassword.trim().length >= 8)) {
-                return true;
+        if (
+            loading ||
+            !form.name.trim() ||
+            (form.phoneNumber.trim().length !== 10) ||
+            !(form.password.trim().length >= 8) ||
+            !(form.confirmPassword.trim().length >= 8)
+        ) {
+            return true;
+        } 
+        else {
+            return false;
         }
-        else     return false;
-    }
+    };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-200 p-4 font-sans relative overflow-hidden">            
+        <div className="min-h-screen flex items-center justify-center bg-slate-200 p-4 font-sans relative overflow-hidden">
             <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
                 className="w-full max-w-md z-10"
             >
-                {step === 2 && 
-                    <div 
-                        onClick={() => setStep(1)} 
-                        className="absolute top-5 left-5 text-sm text-slate-600 shadow-lg font-semibold 
-                            cursor-pointer bg-white p-2 rounded-lg">
-                        Go back
-                    </div>
-                }
+                {step === 2 && (
+                    <button
+                        onClick={() => setStep(1)}
+                        className="absolute top-4 flex gap-1 items-center left-5 text-slate-600 shadow-sm shadow-slate-300
+                            hover:shadow-lg cursor-pointer bg-white p-2 rounded-lg"
+                    >
+                        <ArrowLeft size={16} />
+                        <span className="text-sm font-semibold">Back</span>
+                    </button>
+                )}
                 <div className="bg-white/90 backdrop-blur-xl px-8 py-6 border border-slate-200/60 rounded-2xl shadow-lg overflow-hidden shadow-slate-200">
-                    <div className="text-center mb-6">
-                        {step === 1 ? <div className="mx-auto w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mb-4 border border-slate-100 shadow shadow-slate-300">
-                            <ShieldCheck size={40} className="text-blue-600" />
-                        </div> : null}
+                    <div className="text-center mb-4">
+                        {step === 1 ? (
+                            <div className="mx-auto w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mb-4 border border-slate-100 shadow shadow-slate-300">
+                                <ShieldCheck
+                                    size={40}
+                                    className="text-blue-600"
+                                />
+                            </div>
+                        ) : null}
                         <h1 className="text-2xl font-semibold text-slate-900 tracking-tight mb-2">
-                            {step === 1
-                                ? 'Verify Email'
-                                : 'Create Account'}
+                            {step === 1 ? "Verify Email" : "Create Account"}
                         </h1>
 
                         <p className="text-sm text-slate-500">
                             {step === 1
-                                ? 'Enter your authorized email address to continue.'
-                                : 'Complete your profile and create a password.'
-                            }
+                                ? "Enter your authorized email address to continue."
+                                : "Complete your profile and create a password."}
                         </p>
                     </div>
 
@@ -109,8 +112,13 @@ export const AdminRegister = () => {
                     )}
 
                     {step === 1 ? (
-                        <form onSubmit={e => {e.preventDefault(); verifyEmail();}}>
-                            <div className='mb-5'>
+                        <form
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                verifyEmail();
+                            }}
+                        >
+                            <div className="mb-4">
                                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
                                     Email
                                 </label>
@@ -124,8 +132,8 @@ export const AdminRegister = () => {
                                     <input
                                         type="email"
                                         required
-                                        value={email}
-                                        onChange={e => setEmail(e.target.value)}
+                                        value={form.email}
+                                        onChange={(e) => updateField('email', e.target.value)}
                                         placeholder="Enter your email"
                                         className="w-full rounded-xl border border-slate-200 bg-slate-50 
                                             py-2.5 pr-4 pl-10 outline-slate-300"
@@ -142,17 +150,23 @@ export const AdminRegister = () => {
                             >
                                 {loading ? (
                                     <>
-                                        <Loader2 size={18} className="animate-spin" />
+                                        <Loader2
+                                            size={18}
+                                            className="animate-spin"
+                                        />
                                         Signing In...
                                     </>
                                 ) : (
-                                    'Verify Email'
+                                    "Verify Email"
                                 )}
                             </button>
                         </form>
                     ) : (
                         <form
-                            onSubmit={e => { e.preventDefault(); register();}}
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                register();
+                            }}
                             className="space-y-4"
                         >
                             <div className="flex justify-center">
@@ -161,26 +175,18 @@ export const AdminRegister = () => {
                                         <img
                                             src={profileImagePreview}
                                             alt="Profile"
-                                            className="h-25 w-25 rounded-full object-cover border-4 border-white shadow-lg"
+                                            className="h-20 w-20 rounded-full object-cover border-4 border-white shadow-lg"
                                         />
                                     ) : (
-                                        <div className="h-25 w-25 rounded-full border-4 border-white bg-slate-100 shadow-lg flex items-center justify-center">
+                                        <div className="h-20 w-20 rounded-full border-4 border-white bg-slate-100 shadow-lg flex items-center justify-center">
                                             <User className="h-12 w-12 text-slate-400" />
                                         </div>
                                     )}
 
                                     <label
                                         htmlFor="profile-image"
-                                        className="
-                                            absolute inset-0
-                                            flex items-center justify-center
-                                            rounded-full
-                                            bg-black/30
-                                            opacity-0
-                                            group-hover:opacity-100
-                                            cursor-pointer
-                                            transition-opacity
-                                        "
+                                        className="absolute inset-0 flex items-center justify-center rounded-full
+                                            bg-black/30 opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity"
                                     >
                                         <Pencil className="h-5 w-5 text-white" />
                                     </label>
@@ -208,9 +214,32 @@ export const AdminRegister = () => {
                                     <input
                                         type="text"
                                         required
-                                        value={name}
-                                        onChange={e => setName(e.target.value)}
+                                        value={form.name}
+                                        onChange={(e) => updateField('name', e.target.value)}
                                         placeholder="Enter you username"
+                                        className="w-full rounded-xl border border-slate-300/80 bg-slate-50 
+                                            placeholder-slate-400 py-2.5 pr-4 pl-10 focus:outline-slate-300"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                                    Phone Number
+                                </label>
+
+                                <div className="relative">
+                                    <Phone
+                                        size={20}
+                                        className="absolute left-3 top-3 text-slate-400"
+                                    />
+
+                                    <input
+                                        type="text"
+                                        required
+                                        value={form.phoneNumber}
+                                        onChange={(e) => updateField('phoneNumber', e.target.value)}
+                                        placeholder="Enter your phone number"
                                         className="w-full rounded-xl border border-slate-300/80 bg-slate-50 
                                             placeholder-slate-400 py-2.5 pr-4 pl-10 focus:outline-slate-300"
                                     />
@@ -229,10 +258,10 @@ export const AdminRegister = () => {
                                     />
 
                                     <input
-                                        type={showPassword ? 'text' : 'password'}
+                                        type={showPassword ? "text" : "password"}
                                         required
-                                        value={password}
-                                        onChange={e => setPassword(e.target.value)}
+                                        value={form.password}
+                                        onChange={(e) => updateField('password', e.target.value)}
                                         placeholder="Enter you password"
                                         className="w-full rounded-xl border border-slate-300/80 bg-slate-50 
                                             placeholder-slate-400 py-2.5 pr-10 pl-10 focus:outline-slate-300"
@@ -264,10 +293,14 @@ export const AdminRegister = () => {
                                     />
 
                                     <input
-                                        type={showConfirmPassword ? 'text' : 'password'}
+                                        type={
+                                            showConfirmPassword
+                                                ? "text"
+                                                : "password"
+                                        }
                                         required
-                                        value={confirmPassword}
-                                        onChange={e => setConfirmPassword(e.target.value)}
+                                        value={form.confirmPassword}
+                                        onChange={(e) => updateField('confirmPassword', e.target.value)}
                                         placeholder="Confirm password"
                                         className="w-full rounded-xl border border-slate-300/80 bg-slate-50 
                                             placeholder-slate-400 py-2.5 px-10 focus:outline-slate-300"
@@ -275,7 +308,7 @@ export const AdminRegister = () => {
 
                                     <button
                                         type="button"
-                                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                        onClick={() => setShowConfirmPassword(!showConfirmPassword,)}
                                         className="absolute top-3.5 right-3 text-slate-400"
                                     >
                                         {showConfirmPassword ? (
@@ -307,7 +340,8 @@ export const AdminRegister = () => {
                     )}
 
                     <div className="mt-3 cursor-pointer text-center">
-                        <span onClick={() => navigate("/login")}
+                        <span
+                            onClick={() => navigate("/login")}
                             className="text-sm text-slate-500 hover:text-slate-900"
                         >
                             Return to Login
@@ -316,6 +350,5 @@ export const AdminRegister = () => {
                 </div>
             </motion.div>
         </div>
-        
     );
 };

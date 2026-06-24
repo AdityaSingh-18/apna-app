@@ -4,8 +4,9 @@ export type AdminStatus = 'active' | 'inactive';
 
 export type Admin = {
     id: number;
-    userName: string;
+    name: string;
     email: string;
+    phoneNumber: string;
     role: AdminRole;
     status: AdminStatus;
     profileImage?: string | null;

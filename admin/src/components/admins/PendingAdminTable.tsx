@@ -9,7 +9,7 @@ import { formatDate } from '@/utils';
 
 type PendingAdminTableProps = {
     pendingAdmin: PendingAdmin[];
-    onDelete: (id: number) => void;
+    onDelete: (admin: PendingAdmin) => void;
 };
 
 export const PendingAdminTable = ({
@@ -26,7 +26,7 @@ export const PendingAdminTable = ({
                 />
             ) : (
                 <>
-                    <div className="md:hidden space-y-3">
+                    <div className="md:hidden space-y-3 min-h-100">
                         {pendingAdmin.map((admin, index) => (
                             <div
                                 key={admin.id}
@@ -78,7 +78,7 @@ export const PendingAdminTable = ({
 
                                 <button
                                     type="button"
-                                    onClick={() => onDelete(admin.id)}
+                                    onClick={() => onDelete(admin)}
                                     className="mt-4 w-full rounded-lg bg-red-100 px-3 py-2 text-red-600 
                                         transition-colors hover:bg-red-600 hover:text-white cursor-pointer
                                         border border-red-300
@@ -92,60 +92,62 @@ export const PendingAdminTable = ({
                         ))}
                     </div>
 
-                    <div className="hidden md:grid xl:hidden grid-cols-2 gap-4">
-                        {pendingAdmin.map((admin, index) => (
-                            <div
-                                key={admin.id}
-                                className="rounded-xl border border-slate-200 p-4"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100">
-                                        <Mail
-                                            size={18}
-                                            className="text-amber-600"
-                                        />
-                                    </div>
-
-                                    <div className="min-w-0 flex-1">
-                                        <p className="text-xs font-semibold text-slate-500">
-                                            #{index + 1}
-                                        </p>
-
-                                        <p className="truncate font-semibold text-slate-900">
-                                            {admin.email}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="mt-4 flex items-center justify-between">
-                                    <Badge
-                                        label="PENDING"
-                                        tone="amber"
-                                    />
-
-                                    <span className="text-sm text-slate-600">
-                                        {formatDate(admin.createdAt)}
-                                    </span>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    onClick={() => onDelete(admin.id)}
-                                    className="mt-4 w-full rounded-lg bg-red-100 px-3 py-2 text-red-600
-                                        transition-colors hover:bg-red-600 hover:text-white cursor-pointer
-                                        border border-red-300
-                                    "
+                    <div className="min-h-100 xl:hidden">
+                        <div className="hidden md:grid grid-cols-2 gap-4">
+                            {pendingAdmin.map((admin, index) => (
+                                <div
+                                    key={admin.id}
+                                    className="rounded-xl border border-slate-200 p-4"
                                 >
-                                     <span className="text-sm font-semibold">
-                                        Delete
-                                    </span>
-                                </button>
-                            </div>
-                        ))}
+                                    <div className="flex items-center gap-3">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100">
+                                            <Mail
+                                                size={18}
+                                                className="text-amber-600"
+                                            />
+                                        </div>
+
+                                        <div className="min-w-0 flex-1">
+                                            <p className="text-xs font-semibold text-slate-500">
+                                                #{index + 1}
+                                            </p>
+
+                                            <p className="truncate font-semibold text-slate-900">
+                                                {admin.email}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-4 flex items-center justify-between">
+                                        <Badge
+                                            label="PENDING"
+                                            tone="amber"
+                                        />
+
+                                        <span className="text-sm text-slate-600">
+                                            {formatDate(admin.createdAt)}
+                                        </span>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => onDelete(admin)}
+                                        className="mt-4 w-full rounded-lg bg-red-100 px-3 py-2 text-red-600
+                                            transition-colors hover:bg-red-600 hover:text-white cursor-pointer
+                                            border border-red-300
+                                        "
+                                    >
+                                        <span className="text-sm font-semibold">
+                                            Delete
+                                        </span>
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
                     <div className="hidden xl:block">
-                        <div className="overflow-x-auto rounded-lg border border-slate-200">
+                        <div className="overflow-auto min-h-80 rounded-lg border border-slate-200">
                             <table className="w-full min-w-[700px]">
                                 <thead className="bg-slate-100">
                                     <tr>
@@ -210,7 +212,7 @@ export const PendingAdminTable = ({
                                             <td className="px-4 py-4 text-center">
                                                 <button
                                                     type="button"
-                                                    onClick={() => onDelete(admin.id)}
+                                                    onClick={() => onDelete(admin)}
                                                     className="rounded-lg bg-red-100 px-3 py-1 text-red-500 
                                                         transition-colors hover:bg-red-600 hover:text-white 
                                                         border border-red-300 cursor-pointer

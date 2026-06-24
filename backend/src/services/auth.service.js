@@ -40,6 +40,7 @@ export const registerAdmin = async ({
     name,
     email,
     password,
+    phoneNumber,
     profileImage,
 }) => {
     const invitedResult = await pool.query(`
@@ -74,13 +75,15 @@ export const registerAdmin = async ({
             user_name,
             email,
             password,
+            phone_number,
             profile_image
         )
-        VALUES ($1,$2,$3,$4)
+        VALUES ($1,$2,$3,$4,$5)
         RETURNING
             id,
             user_name,
             email,
+            phone_number,
             role,
             status,
             profile_image
@@ -89,6 +92,7 @@ export const registerAdmin = async ({
             name,
             email,
             hashedPassword,
+            phoneNumber,
             profileImage ?? null,
         ]
     );
@@ -154,6 +158,7 @@ const mapAdmin = (row) => ({
     id: row.id,
     userName: row.user_name,
     email: row.email,
+    phoneNumber: row.phone_number,
     role: row.role,
     status: row.status,
     profileImage: row.profile_image,

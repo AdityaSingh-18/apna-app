@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { Modal } from '@/components/ui/Modal';
-import { FormInput } from '../ui/FormInput';
+import { Input } from '../ui/Input';
 import { ModalActions } from '../ui/ModalActions';
 
 import type {
@@ -28,7 +28,7 @@ export const SettingsFormModal = ({
     return (
         <Modal
             open
-            title="Edit Admin Profile"
+            title="Edit Profile"
             onClose={onClose}
         >
             <ProfileForm
@@ -51,33 +51,29 @@ function ProfileForm({
 }) {
     const [form, setForm] = useState<AdminProfileSettings>(profile);
 
+    const disabled =
+        form.name.trim().length === 0 ||
+        !/^\d{10}$/.test(form.phoneNumber.trim());
+    
     return (
-        <form className="space-y-4">
-            <FormInput
+        <form className="space-y-4 px-2">
+            <Input
                 label="Name"
                 value={form.name}
                 onChange={value => setForm({ ...form, name: value })}
             />
 
-            <FormInput
-                label="Email"
-                value={form.email}
-                onChange={value => setForm({ ...form, email: value })}
-            />
-
-            <FormInput
-                label="Role"
-                value={form.role}
-                onChange={value => setForm({ ...form, role: value })}
-            />
-
-            <FormInput
+            <Input
                 label="Phone"
-                value={form.phone}
-                onChange={value => setForm({ ...form, phone: value })}
+                value={form.phoneNumber}
+                onChange={value => setForm({ ...form, phoneNumber: value })}
             />
 
-            <ModalActions onClose={onClose} onSave={() => onSave(form)} />
+            <ModalActions 
+                onClose={onClose} 
+                onSave={() => onSave(form)} 
+                disabled={disabled} 
+            />
         </form>
     );
 }

@@ -25,6 +25,7 @@ export const useLogin = () => {
             localStorage.setItem('admin', JSON.stringify(data.result.admin));
             
             showSuccess('Logged in successfully');
+            setEmail('');
             navigate('/dashboard');
         }
         catch (err: any) {

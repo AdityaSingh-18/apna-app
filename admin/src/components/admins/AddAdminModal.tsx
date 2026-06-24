@@ -28,6 +28,8 @@ export const AddAdminModal = ({
 
     const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    const disabled = !emailRegex.test(email.trim());
+
     const handleAddAdmin = async () => {
         if (!emailRegex.test(email.trim())) {
             return;
@@ -79,6 +81,7 @@ export const AddAdminModal = ({
                 <ModalActions
                     onClose={onClose}
                     onSave={handleAddAdmin}
+                    disabled={disabled}
                 />
             </div>
         </Modal>

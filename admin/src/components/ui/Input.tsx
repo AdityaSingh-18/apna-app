@@ -1,16 +1,16 @@
-type FilterInputProps = {
+type InputProps = {
     label: string;
     value: string;
-    placeholder: string;
+    placeholder?: string;
     onChange: (value: string) => void;
 }
 
-export const FilterInput = ({
+export const Input = ({
     label,
     value,
     placeholder,
     onChange,
-}: FilterInputProps
+}: InputProps
 ) => {
     return (
         <label className="block">

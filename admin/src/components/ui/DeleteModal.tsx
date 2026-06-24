@@ -1,7 +1,7 @@
 import { Modal } from '@/components/ui/Modal';
 import type { DeleteModalState } from '@/types/index';
 
-type DeleteItemType = 'Voter' | 'Booth' | 'Topic' | 'Item';
+type DeleteItemType = 'Voter' | 'Booth' | 'Topic' | 'Item' | 'Admin' | 'Pending Admin';
 
 type DeleteModalProps = {
     modal: DeleteModalState;

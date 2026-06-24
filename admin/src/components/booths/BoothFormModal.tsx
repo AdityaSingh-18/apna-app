@@ -1,14 +1,16 @@
 import { useState } from 'react';
 
 import { Modal } from '@/components/ui/Modal';
-import { FormInput } from '../ui/FormInput';
-import { FormSelect } from '../ui/FormSelect';
+import { Input } from '../ui/Input';
+import { Select } from '../ui/Select';
 import { ModalActions } from '../ui/ModalActions';
+import { FormTextArea } from '../ui/FormTextArea';
 
 import type {
     Booth,
     BoothFormModalState,
     BoothPerformance,
+    BoothRegion,
     BoothStatus,
 } from '@/types/booths';
 
@@ -53,7 +55,7 @@ function BoothForm({
         id: booth?.id ?? Date.now(),
         boothNumber: booth?.boothNumber ?? '',
         location: booth?.location ?? '',
-        region: booth?.region ?? 'North',
+        region: booth?.region ?? 'Central',
         totalVoters: booth?.totalVoters?.toString() ?? '',
         votedCount: booth?.votedCount?.toString() ?? '',
         performance: booth?.performance ?? 'Unknown',
@@ -89,10 +91,25 @@ function BoothForm({
         onClose();
     };
 
+    const totalVoters = Number(form.totalVoters);
+    const votedCount = Number(form.votedCount);
+
+    const disabled =
+        form.boothNumber.trim().length === 0 ||
+        form.location.trim().length === 0 ||
+        form.region.trim().length === 0 ||
+        form.totalVoters.trim().length === 0 ||
+        form.votedCount.trim().length === 0 ||
+        Number.isNaN(totalVoters) ||
+        Number.isNaN(votedCount) ||
+        totalVoters <= 0 ||
+        votedCount < 0 ||
+        votedCount > totalVoters;
+
     return (
         <form className="space-y-4 px-2">
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
+                <Input
                     label="Booth Number"
                     value={form.boothNumber}
                     onChange={value =>
@@ -103,19 +120,20 @@ function BoothForm({
                     }
                 />
 
-                <FormInput
-                    label="Area"
+                <Select
+                    label="Region"
                     value={form.region}
+                    options={['Central', 'North', 'South', 'East', 'West']}
                     onChange={value =>
                         setForm(prev => ({
                             ...prev,
-                            region: value,
+                            region: value as BoothRegion,
                         }))
                     }
                 />
             </div>
 
-            <FormInput
+            <FormTextArea
                 label="Location"
                 value={form.location}
                 onChange={value =>
@@ -127,7 +145,7 @@ function BoothForm({
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
+                <Input
                     label="Total Voters"
                     value={form.totalVoters}
                     onChange={value =>
@@ -135,7 +153,7 @@ function BoothForm({
                     }
                 />
 
-                <FormInput
+                <Input
                     label="Voted Count"
                     value={form.votedCount}
                     onChange={value =>
@@ -145,7 +163,7 @@ function BoothForm({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormSelect
+                <Select
                     label="Performance"
                     value={form.performance}
                     options={['Strong', 'Moderate', 'Weak', 'Unknown']}
@@ -157,7 +175,7 @@ function BoothForm({
                     }
                 />
 
-                <FormSelect
+                <Select
                     label="Status"
                     value={form.status}
                     options={['Active', 'Critical', 'Watch', 'Pending']}
@@ -170,7 +188,11 @@ function BoothForm({
                 />
             </div>
 
-            <ModalActions onClose={onClose} onSave={handleSave} />
+            <ModalActions 
+                onClose={onClose} 
+                onSave={handleSave}
+                disabled={disabled} 
+            />
         </form>
     );
 }
