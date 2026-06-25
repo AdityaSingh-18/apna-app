@@ -33,3 +33,35 @@ export type GetVotersParams = VoterFilters & {
     page?: number;
     pageSize?: number;
 };
+
+export type UploadVoterPreview = {
+    name: string;
+    age: number;
+    gender: VoterGender;
+    contact: string;
+    address: string;
+    category: VoterCategory;
+};
+
+export type InvalidUploadVoter = {
+    row: number;
+    errors: string[];
+    data: Partial<UploadVoterPreview>;
+};
+
+export type VoterUploadPreview = {
+    total: number;
+    validCount: number;
+    invalidCount: number;
+    duplicateCount: number;
+    uploadableCount: number;
+
+    invalid: InvalidUploadVoter[];
+    duplicates: UploadVoterPreview[];
+    uploadable: UploadVoterPreview[];
+};
+
+export type VoterUploadPreviewResponse = {
+    success: boolean;
+    result: VoterUploadPreview;
+};

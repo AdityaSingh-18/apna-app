@@ -337,3 +337,99 @@ export const getVotersCharts = async ({
         ageGroupData: ageResult.rows,
     };
 };
+
+export const uploadVoters = async (
+    voters
+) => {
+    if (!voters.length) {
+        return 0;
+    }
+
+    const values = [];
+    const placeholders = [];
+
+    voters.forEach(
+        (voter, index) => {
+            const offset =
+                index * 6;
+
+            placeholders.push(`
+                (
+                    $${offset + 1},
+                    $${offset + 2},
+                    $${offset + 3},
+                    $${offset + 4},
+                    $${offset + 5},
+                    $${offset + 6}
+                )
+            `);
+
+            values.push(
+                voter.name,
+                voter.age,
+                voter.gender,
+                voter.contact,
+                voter.address,
+                voter.category
+            );
+        }
+    );
+
+    const result = await pool.query(
+        `
+        INSERT INTO voters
+        (
+            name,
+            age,
+            gender,
+            contact,
+            address,
+            category
+        )
+        VALUES
+        ${placeholders.join(",")}
+        `,
+        values
+    );
+
+    return result.rows[0];
+};
+
+export const getDuplicateVoters = async (
+    voters
+) => {
+    if (!voters.length) {
+        return [];
+    }
+
+    const conditions = [];
+    const values = [];
+
+    voters.forEach(
+        (voter, index) => {
+            values.push(
+                voter.name,
+                voter.contact
+            );
+
+            const nameIndex = index * 2 + 1;
+
+            const contactIndex = index * 2 + 2;
+
+            conditions.push(`(name = $${nameIndex} AND contact = $${contactIndex})`);
+        }
+    );
+
+    const result = await pool.query(
+        `
+        SELECT
+            name,
+            contact
+        FROM voters
+        WHERE ${conditions.join(" OR ")}
+        `,
+        values
+    );
+
+    return result.rows;
+};

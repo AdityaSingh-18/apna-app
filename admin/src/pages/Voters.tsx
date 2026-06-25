@@ -49,6 +49,12 @@ export const Voters = () => {
         createVoter,
         updateVoter,
         deleteVoter,
+
+        uploadPreview,
+        uploadProgress,
+        
+        previewUpload,
+        uploadVoters,
     } = useVoters();
 
     const [formModal, setFormModal] = useState<VoterFormModalState>(null);
@@ -169,6 +175,10 @@ export const Voters = () => {
             <VoterUploadModal
                 open={showUploadModal}
                 onClose={() => setShowUploadModal(false)}
+                preview={uploadPreview}
+                uploadProgress={uploadProgress}
+                onPreview={previewUpload}
+                onUpload={uploadVoters}
             />
 
             <DeleteModal

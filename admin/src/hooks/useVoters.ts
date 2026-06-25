@@ -19,6 +19,7 @@ import type {
     CategoryFilter,
     GenderFilter,
     GetVotersParams,
+    VoterUploadPreview,
 } from '@/types/voters';
 
 import type { ChartData } from '@/types';
@@ -92,6 +93,11 @@ export const useVoters = () => {
         categoryData: [],
         ageGroupData: [],
     });
+
+    const [uploadPreview, setUploadPreview] = 
+        useState<VoterUploadPreview | null>(null);
+
+    const [uploadProgress, setUploadProgress] = useState(0);
 
     const fetchVoters = useCallback(async () => {
         abortRef.current?.abort();
@@ -316,6 +322,36 @@ export const useVoters = () => {
 
         await fetchVoters();
     };
+    
+    const previewUpload = async (
+        file: File
+    ) => {
+        setUploadProgress(0);
+
+        const res = await votersApi.previewUpload(
+                file,
+                setUploadProgress
+            );
+
+        setUploadPreview(res.result);
+
+        return res.result;
+    };
+
+    const uploadVoters = async () => {
+        const voters = uploadPreview?.uploadable;
+
+        if (!Array.isArray(voters) || voters.length === 0) {
+            throw new Error("No uploadable voters found");
+        }
+
+        await votersApi.uploadVoters(voters);
+
+        setUploadPreview(null);
+        setUploadProgress(0);
+
+        await fetchVoters();
+    };
 
     return {
         loading,
@@ -348,5 +384,11 @@ export const useVoters = () => {
         createVoter,
         updateVoter,
         deleteVoter,
+
+        uploadPreview,
+        uploadProgress,
+
+        previewUpload,
+        uploadVoters,
     };
 };

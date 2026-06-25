@@ -6,6 +6,8 @@ import type {
     Voter,
     GetVotersParams,
     VoterFilters,
+    VoterUploadPreviewResponse,
+    UploadVoterPreview,
 } from '@/types/voters';
 
 export const votersApi = {
@@ -93,4 +95,61 @@ export const votersApi = {
 
         return data;
     },
+
+    previewUpload: async (
+        file: File,
+        onUploadProgress?: (progress: number) => void,
+    ) => {
+        const formData = new FormData();
+
+        formData.append(
+            'file',
+            file
+        );
+
+        const { data } = await axios.post<
+            VoterUploadPreviewResponse
+        >(
+            `${API_URL}/voters/upload-preview`,
+            formData,
+            {
+                headers: {
+                    'Content-Type':
+                        'multipart/form-data',
+                },
+
+                onUploadProgress: event => {
+                    if (
+                        !event.total ||
+                        !onUploadProgress
+                    ) {
+                        return;
+                    }
+
+                    onUploadProgress(
+                        Math.round(
+                            (event.loaded * 100)
+                            / event.total
+                        )
+                    );
+                },
+            }
+        );
+        console.log(data);
+        return data;
+    },
+
+    uploadVoters: async (voters: UploadVoterPreview[]) => {
+        const { data } = await axios.post(
+            `${API_URL}/voters/upload`,
+            voters,
+            {
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            }
+        );
+
+        return data;
+    }
 };

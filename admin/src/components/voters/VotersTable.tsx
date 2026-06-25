@@ -277,10 +277,10 @@ export const VotersTable = ({
                             <div className="overflow-x-auto border border-slate-200 my-4 min-h-100 rounded-lg">
                                 <table className="w-full min-w-[860px] text-center py-4">
                                     <colgroup>
-                                        <col className="w-[8%]" />
+                                        <col className="w-[6%]" />
                                         <col className="w-[20%]" />
-                                        <col className="w-[7%]" />
-                                        <col className="w-[7%]" />
+                                        <col className="w-[8%]" />
+                                        <col className="w-[8%]" />
                                         <col className="w-[15%]" />
                                         <col className="w-[20%]" />
                                         <col className="w-[8%]" />
@@ -353,7 +353,7 @@ function VoterRow({
             key={voter.id}
             className="group transition-colors hover:bg-slate-50"
         >
-            <td className="font-semibold text-slate-600 py-3">
+            <td className="font-semibold text-[15px] text-slate-500 py-3">
                 {i + 1}
             </td>
             <td className="py-3">
@@ -361,12 +361,12 @@ function VoterRow({
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-600">
                         {getInitials(voter.name)}
                     </div>
-                    <p className="min-w-0 truncate font-semibold text-gray-900">
+                    <p className="min-w-0 truncate font-semibold text-[15px] text-slate-700">
                         {voter.name}
                     </p>
                 </div>
             </td>
-            <td className="whitespace-nowrap font-semibold text-slate-700">
+            <td className="whitespace-nowrap font-semibold text-[15px] text-slate-500">
                 {voter.age}
             </td>
             <td className="whitespace-nowrap">
@@ -380,12 +380,12 @@ function VoterRow({
                 />
             </td>
             <td>
-                <p className="truncate font-medium text-slate-600">
+                <p className="truncate font-semibold text-[15px] text-slate-500">
                     {voter.contact}
                 </p>
             </td>
             <td>
-                <p className="truncate font-medium text-slate-600">
+                <p className="truncate font-semibold text-[15px] text-slate-500">
                     {voter.address}
                 </p>
             </td>
@@ -441,18 +441,18 @@ function MobileVoterCard({
                             {getInitials(voter.name)}
                         </p>
 
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-lg text-slate-700">
                             {voter.name}
                         </p>
                     </div>
 
-                    <p className="mt-2 flex items-center justify-start gap-1 text-[15px] text-slate-400">
-                        <Phone size={15} strokeWidth={2.5} />
+                    <p className="mt-2 flex items-center justify-start gap-1 text-[15px] font-semibold text-slate-400">
+                        <Phone size={15} strokeWidth={2.5} className="text-green-500" />
                         {voter.contact}
                     </p>
 
-                    <p className="mt-1 flex items-center justify-start gap-1 text-[15px] text-slate-400">
-                        <MapPin size={15} strokeWidth={2.5} />
+                    <p className="mt-1 flex items-center justify-start gap-1 text-[15px] font-semibold text-slate-400">
+                        <MapPin size={15} strokeWidth={2.5} className="text-blue-500" />
                         {voter.address}
                     </p>
 
@@ -488,7 +488,7 @@ function SmallMetric({
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 {label}
             </p>
-            <div className="mt-0.5 text-base font-semibold text-slate-900">
+            <div className="mt-0.5 text-base font-semibold text-slate-700">
                 {children || value}
             </div>
         </div>
