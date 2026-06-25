@@ -1,4 +1,4 @@
-import { Modal } from '@/components/ui/Modal';
+import { Modal } from './Modal';
 import type { DeleteModalState } from '@/types/index';
 
 type DeleteItemType = 'Voter' | 'Booth' | 'Topic' | 'Item' | 'Admin' | 'Pending Admin';
@@ -27,6 +27,7 @@ export const DeleteModal = ({
             open
             title={`Delete ${itemType}`}
             onClose={onClose}
+            variant="center"
         >
             <p className="leading-4 text-slate-600">
                 Are you sure you want to delete {itemTypeLabel}{' '}

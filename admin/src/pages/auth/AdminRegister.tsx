@@ -47,16 +47,17 @@ export const AdminRegister = () => {
     const handleEmailDisabled = () => {
         if (loading || !emailRegex.test(form.email.trim())) {
             return true;
-        } else return false;
+        } else     return false;
     };
-
+        
     const handleProfileDisabled = () => {
         if (
             loading ||
             !form.name.trim() ||
             (form.phoneNumber.trim().length !== 10) ||
             !(form.password.trim().length >= 8) ||
-            !(form.confirmPassword.trim().length >= 8)
+            !(form.confirmPassword.trim().length >= 8) || 
+            (form.password.trim() !== form.confirmPassword.trim())
         ) {
             return true;
         } 

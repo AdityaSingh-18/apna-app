@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom';
+
 import {
     Bell,
     Menu,
@@ -5,9 +7,9 @@ import {
     Settings,
 } from 'lucide-react';
 
-import { useNavigate } from 'react-router-dom';
-
-import appLogo from "@/assets/apna-logo-icon.png"
+import appLogo from "@/assets/apna-logo-icon.png";
+import { useProfile } from '@/hooks/useProfile';
+import { formatName } from '@/utils';
 
 type TopbarProps = {
     onMenuPress: () => void;
@@ -17,6 +19,10 @@ export const Topbar = ({
     onMenuPress,
 }: TopbarProps) => {
     const navigate = useNavigate();
+
+    const { profile } = useProfile();
+
+    const nameLines = formatName(profile?.name);
 
     return (
         <header className="flex items-center z-40 border-b border-slate-200 shadow-sm shadow-slate-200 bg-white px-4 py-3 sm:px-6 md:py-4">
@@ -67,14 +73,35 @@ export const Topbar = ({
                     <Settings size={22} strokeWidth={2} />
                 </button>
 
-                <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">
-                        A
-                    </div>
+                <div className="flex items-center gap-3">
+                    {profile?.profileImage ? (
+                        <img
+                            src={profile.profileImage}
+                            alt={profile.name}
+                            className="h-9 w-9 rounded-full object-cover border border-slate-200"
+                        />
+                    ) : (
+                        <div
+                            className="flex h-9 w-9 items-center justify-center rounded-full
+                                bg-slate-900 text-xs font-bold text-white"
+                        >
+                            {profile?.name.charAt(0).toUpperCase()}
+                        </div>
+                    )}
 
-                    <div className="max-w-24 hidden sm:block">
-                        <p className="text-sm font-semibold text-wrap truncate leading-4 text-slate-900">
-                            Admin Singh
+                    <div className="hidden sm:block">
+                        <p className="max-w-40 text-sm font-semibold text-slate-900">
+                            {nameLines.map((line, idx) => (
+                                <span key={idx} className="block">
+                                    {line}
+                                </span>
+                            ))}
+                        </p>
+
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-blue-600">
+                            {profile?.role === 'admin'
+                                ? 'ADMIN'
+                                : 'SUPER ADMIN'}
                         </p>
                     </div>
                 </div>

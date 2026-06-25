@@ -42,6 +42,7 @@ export const registerController = async (req, res) => {
                 data[part.fieldname] = part.value;
             }
         }
+        console.log(data);
 
         const result = await registerAdmin({
             ...data,

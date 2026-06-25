@@ -10,34 +10,22 @@ import { SettingsProfileCard } from '@/components/settings/SettingsProfileCard';
 
 import { fadeUpAnimation } from '@/lib/animation';
 
-import type {
-    SettingsFormModalState,
-} from '@/types/settings';
+import type { SettingsFormModalState } from '@/types/settings';
 
 export const Settings = () => {
     const {
         profile,
         setProfile,
+        updateProfile,
         loading,
     } = useProfile();
 
     const [modal, setModal] = useState<SettingsFormModalState>(null);
 
-    if (loading || !profile) {
-        return (
-            <div className="flex min-h-[400px] items-center justify-center">
-                <p className="text-sm font-medium text-slate-500 animate-pulse">
-                    Loading profile...
-                </p>
-            </div>
-        );
-    }
-
     const handleProfileImageChange = async (
         event: React.ChangeEvent<HTMLInputElement>
     ) => {
         const image = event.target.files?.[0];
-
         if (!image) return;
 
         if (!image.type.startsWith('image/')) {
@@ -53,19 +41,15 @@ export const Settings = () => {
         try {
             const res = await updateProfileImage(image);
 
-            setProfile(prev =>
-                prev
-                    ? {
-                        ...prev,
-                        profileImage: res.result.profileImage,
-                    }
-                    : prev
-            );
+            updateProfile({
+                profileImage: res.result.profileImage ?? null,
+            });
 
             showSuccess('Profile image updated');
-        }
-        catch (err: any) {
-            showError(err?.response?.data?.message ?? 'Failed to update profile image');
+        } catch (err: any) {
+            showError(
+                err?.response?.data?.message ?? 'Failed to update profile image'
+            );
         }
     };
 
@@ -73,21 +57,27 @@ export const Settings = () => {
         try {
             await removeProfileImage();
 
-            setProfile(prev =>
-                prev
-                    ? {
-                        ...prev,
-                        profileImage: null,
-                    }
-                    : prev
-            );
+            updateProfile({
+                profileImage: null,
+            });
 
             showSuccess('Profile image removed');
-        }
-        catch (err: any) {
-            showError(err?.response?.data?.message ?? 'Failed to remove profile image');
+        } catch (err: any) {
+            showError(
+                err?.response?.data?.message ?? 'Failed to remove profile image'
+            );
         }
     };
+
+    if (loading || !profile) {
+        return (
+            <div className="flex min-h-[400px] items-center justify-center">
+                <p className="text-sm font-medium text-slate-500 animate-pulse">
+                    Loading profile...
+                </p>
+            </div>
+        );
+    }
 
     return (
         <>

@@ -2,7 +2,6 @@ import axios from 'axios';
 
 const API_URL = 'http://localhost:3000/api';
 
-
 export const getProfile = async () => {
     const token = JSON.parse(localStorage.getItem("admin_token"));
     

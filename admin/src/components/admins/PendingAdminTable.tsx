@@ -26,7 +26,7 @@ export const PendingAdminTable = ({
                 />
             ) : (
                 <>
-                    <div className="md:hidden space-y-3 min-h-100">
+                    <div className="md:hidden space-y-3 min-h-120">
                         {pendingAdmin.map((admin, index) => (
                             <div
                                 key={admin.id}
@@ -70,7 +70,7 @@ export const PendingAdminTable = ({
                                             Added On
                                         </p>
 
-                                        <p className="mt-1 text-sm font-medium text-slate-700">
+                                        <p className="mt-1 text-sm font-semibold text-slate-500">
                                             {formatDate(admin.createdAt)}
                                         </p>
                                     </div>
@@ -92,7 +92,7 @@ export const PendingAdminTable = ({
                         ))}
                     </div>
 
-                    <div className="min-h-100 xl:hidden">
+                    <div className="hidden md:block min-h-120 xl:hidden">
                         <div className="hidden md:grid grid-cols-2 gap-4">
                             {pendingAdmin.map((admin, index) => (
                                 <div
@@ -124,7 +124,7 @@ export const PendingAdminTable = ({
                                             tone="amber"
                                         />
 
-                                        <span className="text-sm text-slate-600">
+                                        <span className="text-sm font-semibold text-slate-600">
                                             {formatDate(admin.createdAt)}
                                         </span>
                                     </div>
@@ -192,7 +192,7 @@ export const PendingAdminTable = ({
                                                         />
                                                     </div>
 
-                                                    <span className="font-medium text-slate-800">
+                                                    <span className="font-semibold text-[15px] text-slate-700">
                                                         {admin.email}
                                                     </span>
                                                 </div>
@@ -205,7 +205,7 @@ export const PendingAdminTable = ({
                                                 />
                                             </td>
 
-                                            <td className="px-4 py-4 text-center text-sm text-slate-600">
+                                            <td className="px-4 py-4 text-center font-semibold text-sm text-slate-600">
                                                 {formatDate(admin.createdAt)}
                                             </td>
 
@@ -213,12 +213,12 @@ export const PendingAdminTable = ({
                                                 <button
                                                     type="button"
                                                     onClick={() => onDelete(admin)}
-                                                    className="rounded-lg bg-red-100 px-3 py-1 text-red-500 
+                                                    className="rounded-lg bg-red-100 px-2 py-1 text-red-500 
                                                         transition-colors hover:bg-red-600 hover:text-white 
                                                         border border-red-300 cursor-pointer
                                                     "
                                                 >
-                                                     <span className="text-sm font-semibold">
+                                                     <span className="text-[13px] font-semibold">
                                                         Delete
                                                     </span>
                                                 </button>

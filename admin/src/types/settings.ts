@@ -1,10 +1,15 @@
-export type AdminProfileSettings = {
+export type AdminRole = 'super_admin' | 'admin';
+
+export type AdminStatus = 'active' | 'inactive';
+
+export type Admin = {
     id: number;
     name: string;
     email: string;
     phoneNumber: string;
-    role: string;
-    profileImage?: string | null;
+    role: AdminRole;
+    status: AdminStatus;
+    profileImage: string | null;
     createdAt: string;
 };
 

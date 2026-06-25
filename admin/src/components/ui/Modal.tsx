@@ -9,6 +9,7 @@ type ModalProps = {
     title: string;
     children: ReactNode;
     onClose: () => void;
+    variant?: 'default' | 'center';
 };
 
 export const Modal = ({
@@ -16,11 +17,18 @@ export const Modal = ({
     title,
     children,
     onClose,
+    variant,
 }: ModalProps) => {
     return (
         <AnimatePresence>
             {open ? (
-                <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+                <div
+                    className={
+                        variant === 'center'
+                            ? "fixed inset-0 z-50 flex items-center justify-center"
+                            : "fixed inset-0 z-50 flex items-end justify-center sm:items-center"
+                    }
+                >
                     <motion.button
                         type="button"
                         aria-label="Close modal"
@@ -57,7 +65,9 @@ export const Modal = ({
                             duration: 0.2,
                             ease: 'easeOut',
                         }}
-                        className="relative z-50 flex max-h-[90vh] w-full flex-col bg-white px-6 py-4 space-y-4 shadow-2xl rounded-t-2xl sm:mt-0 sm:max-w-lg sm:rounded-2xl"
+                        className={`relative z-50 flex max-h-[90vh] w-full flex-col bg-white px-6 py-4 space-y-4 
+                            shadow-2xl sm:mt-0 sm:max-w-lg sm:rounded-2xl 
+                            ${variant === 'center' ? 'rounded-2xl mx-4' : 'rounded-t-2xl'}`}
                     >
                         <div className="flex items-center justify-between">
                             <h2 className="text-lg font-bold tracking-tight text-slate-900">
@@ -67,7 +77,8 @@ export const Modal = ({
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="text-slate-500 p-2 cursor-pointer rounded-lg hover:bg-slate-200 hover:text-slate-900 transition-colors"
+                                className="text-slate-500 p-2 cursor-pointer rounded-lg hover:bg-slate-200 
+                                    hover:text-slate-900 transition-colors"
                             >
                                 <X size={18} />
                             </button>

@@ -226,7 +226,7 @@ export const VotersTable = ({
                             </div>
                         </div>
 
-                        <div className="mt-4 flex gap-3 flex-row items-end justify-between">
+                        <div className="mt-4 flex gap-3 flex-row items-center justify-between">
                             <p className="text-sm font-semibold text-slate-700">
                                 {found} records found
                             </p>
@@ -256,10 +256,9 @@ export const VotersTable = ({
 
                         <div className="block divide-y divide-slate-300 md:hidden">
                             {found > 0 ? (
-                                voters.map((voter, index) => (
+                                voters.map((voter) => (
                                     <MobileVoterCard
                                         key={voter.id}
-                                        index={index}
                                         voter={voter}
                                         onEdit={() => onEdit(voter)}
                                         onDelete={() => onDelete(voter)}
@@ -412,12 +411,10 @@ function VoterRow({
 }
 
 function MobileVoterCard({
-    index,
     voter,
     onEdit,
     onDelete,
 }: {
-    index: number;
     voter: Voter;
     onEdit: () => void;
     onDelete: () => void;
@@ -433,7 +430,6 @@ function MobileVoterCard({
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-[80%]">
                     <div className="flex items-center justify-start gap-2">
-                        <p>{index}</p>
                         <p
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold",
                                 ${voter.gender === "M"

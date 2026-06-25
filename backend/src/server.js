@@ -45,9 +45,9 @@ fastify.register(adminProfileRoute, { prefix: "/api" });
 
 const start = async () => {
     try {
-        /*await initDB();
+        await initDB();
         /*await addSuperAdmin();
-        await addNewAdmin();*/
+        await addNewAdmin();
         /*await renameTable();
         await dropTable();*/
 

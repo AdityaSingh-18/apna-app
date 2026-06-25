@@ -29,7 +29,7 @@ export const AdminsTable = ({
                 />
             ) : (
                 <>
-                    <div className="lg:hidden min-h-100">
+                    <div className="lg:hidden min-h-120">
                         <div className="grid md:grid-cols-2 gap-4">
                             {admins.map(admin => (
                                 <div
@@ -41,26 +41,43 @@ export const AdminsTable = ({
                                             <img
                                                 src={admin.profileImage}
                                                 alt={admin.name}
-                                                className="h-10 w-10 rounded-full object-cover"
+                                                className="h-12 w-12 rounded-full object-cover"
                                             />
                                         ) : (
-                                            <div className="flex h-10 w-10 items-center justify-center rounded-full 
-                                                bg-blue-100 text-sm font-bold text-blue-600">
+                                            <div className="flex h-12 w-12 items-center justify-center rounded-full 
+                                                bg-blue-100 text-lg font-bold text-blue-600">
                                                 {getInitials(admin.name)}
                                             </div>
                                         )}
 
                                         <div className="min-w-0 flex-1">
-                                            <p className="truncate font-semibold text-slate-900">
+                                            <p className="truncate font-semibold text-slate-700">
                                                 {admin.name}
                                             </p>
 
-                                            <p className="break-all text-sm text-slate-500">
+                                            <p className="break-all text-sm font-semibold text-slate-500">
                                                 {admin.email}
                                             </p>
+                                        </div>
+                                    </div>
 
-                                            <p className="mt-1 text-xs text-slate-500">
-                                                Joined on{" "}
+                                    <div className="mt-4 grid grid-cols-2 gap-3">
+                                        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                                            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                                                Contact
+                                            </p>
+    
+                                            <div className="mt-1 text-sm font-semibold text-slate-500">
+                                                {admin.phoneNumber}
+                                            </div>
+                                        </div>
+    
+                                        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                                            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                                                Joined On
+                                            </p>
+    
+                                            <p className="mt-1 text-sm font-semibold text-slate-500">
                                                 {formatDate(admin.createdAt)}
                                             </p>
                                         </div>
@@ -118,25 +135,29 @@ export const AdminsTable = ({
                                 <thead className="bg-slate-100 text-[11px] font-black uppercase 
                                     tracking-[0.18em] text-slate-500">
                                     <tr>
-                                        <th className="py-4 w-[7%]">#</th>
+                                        <th className="py-4 w-[4%]">#</th>
 
-                                        <th className="py-4 text-left w-[24%]">
+                                        <th className="py-4 text-left w-[22%]">
                                             Admin
                                         </th>
 
-                                        <th className="py-4 text-left w-[24%]">
+                                        <th className="py-4 text-left w-[22%]">
                                             Email
                                         </th>
 
-                                        <th className="py-4 text-center w-[15%]">
+                                        <th className="py-4 text-left w-[12%]">
+                                            Contact
+                                        </th>
+
+                                        <th className="py-4 text-center w-[12%]">
                                             Joined On
                                         </th>
 
-                                        <th className="py-4 text-center w-[15%]">
+                                        <th className="py-4 text-center w-[14%]">
                                             Status
                                         </th>
 
-                                        <th className="py-4 text-center w-[15%]">
+                                        <th className="py-4 text-center w-[12%]">
                                             Action
                                         </th>
                                     </tr>
@@ -167,17 +188,21 @@ export const AdminsTable = ({
                                                         </div>
                                                     )}
 
-                                                    <p className="font-semibold text-slate-900">
+                                                    <p className="font-semibold text-[15px] text-slate-900">
                                                         {admin.name}
                                                     </p>
                                                 </div>
                                             </td>
 
-                                            <td className="py-4 text-slate-700">
+                                            <td className="py-4 text-[15px] text-slate-500 font-semibold">
                                                 {admin.email}
                                             </td>
 
-                                            <td className="py-4 text-center text-slate-600">
+                                            <td className="py-4 text-[15px] text-slate-500 font-semibold">
+                                                {admin.phoneNumber}
+                                            </td>
+
+                                            <td className="py-4 text-[15px] text-center text-slate-500 font-semibold">
                                                 {formatDate(admin.createdAt)}
                                             </td>
 
@@ -216,11 +241,11 @@ export const AdminsTable = ({
                                                 <button
                                                     type="button"
                                                     onClick={() => onDelete(admin)}
-                                                    className="rounded-lg bg-red-100 px-3 py-1 text-red-500 
+                                                    className="rounded-lg bg-red-100 px-2 py-1 text-red-500 
                                                         transition-colors hover:bg-red-600 hover:text-white 
                                                         cursor-pointer border border-red-300"
                                                 >
-                                                    <span className="text-sm font-semibold">
+                                                    <span className="text-[13px] font-semibold">
                                                         Remove
                                                     </span>
                                                 </button>

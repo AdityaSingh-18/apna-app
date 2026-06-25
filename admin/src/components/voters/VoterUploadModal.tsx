@@ -57,7 +57,8 @@ export const VoterUploadModal = ({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors px-4 py-2"
+                        className="text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors 
+                        cursor-pointer px-4 py-2"
                     >
                         Cancel
                     </button>
@@ -65,9 +66,10 @@ export const VoterUploadModal = ({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 shadow-sm transition-colors px-4 py-2"
+                        className="bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 shadow-sm 
+                        cursor-pointer transition-colors px-4 py-2"
                     >
-                        Continue
+                        Upload
                     </button>
                 </div>
             </div>

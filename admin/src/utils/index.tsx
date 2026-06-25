@@ -30,3 +30,14 @@ export const formatDate = (
         }
     );
 };
+
+export const formatName = (name?: string) => {
+    if (!name)      return [];
+
+    const parts = name.trim().split(/\s+/);
+
+    return [
+        parts.slice(0, 2).join(' '),
+        parts.slice(2).join(' '),
+    ];
+};

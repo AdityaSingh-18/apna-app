@@ -49,9 +49,6 @@ export const useRegister = () => {
             setError('');
 
             const res = await authApi.checkInvitation(form.email);
-
-            console.log(res.result.exists);
-
             if (!res.result.exists) {
                 showError('This email has not been invited by the super admin');
 

@@ -9,7 +9,7 @@ export type Admin = {
     phoneNumber: string;
     role: AdminRole;
     status: AdminStatus;
-    profileImage?: string | null;
+    profileImage: string | null;
     createdAt: string;
 };
 

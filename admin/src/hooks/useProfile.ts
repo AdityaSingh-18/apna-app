@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 
 import { getProfile } from '@/api/profileApi';
 
-import type { AdminProfileSettings } from '@/types/settings';
+import { useProfileStore } from '@/store/profileStore';
 
 export const useProfile = () => {
-    const [profile, setProfile] = useState<AdminProfileSettings | null>(null);
+    const profile = useProfileStore(state => state.profile);
+    const setProfile = useProfileStore(state => state.setProfile);
+    const updateProfile = useProfileStore(state => state.updateProfile);
 
     const [loading, setLoading] = useState(true);
 
@@ -16,29 +18,29 @@ export const useProfile = () => {
     async function loadProfile() {
         try {
             const res = await getProfile();
-
             const data = res.result;
             setProfile({
                 id: data.id,
                 name: data.name,
                 email: data.email,
-                role: data.role,
                 phoneNumber: data.phoneNumber,
+                role: data.role,
+                status: data.status,
                 profileImage: data.profileImage,
                 createdAt: data.createdAt,
             });
-        }
-        catch (err) {
+        } catch (err) {
             console.error(err);
-        }
-        finally {
+        } finally {
             setLoading(false);
         }
     }
 
     return {
         profile,
-        setProfile,
         loading,
+        setProfile,
+        updateProfile,
+        reloadProfile: loadProfile,
     };
 };

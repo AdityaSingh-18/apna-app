@@ -6,10 +6,10 @@ export const getProfile = async (adminId) => {
                 id,
                 user_name AS "name",
                 email,
-                role,
                 phone_number AS "phoneNumber",
-                profile_image AS "profileImage",
+                role,
                 status,
+                profile_image AS "profileImage",
                 created_at AS "createdAt"
             FROM admins
             WHERE id = $1
@@ -42,10 +42,10 @@ export const updateProfile = async (
                 id,
                 user_name AS "name",
                 email,
-                role,
                 phone_number AS "phoneNumber",
-                profile_image AS "profileImage",
+                role,
                 status,
+                profile_image AS "profileImage",
                 created_at AS "createdAt"
         `,
         [name, phoneNumber, adminId,]
