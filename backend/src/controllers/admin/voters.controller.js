@@ -7,7 +7,7 @@ import {
     deleteVoter,
 
     getVotersCharts,
-} from "../services/voters.service.js";
+} from "../../services/admin/voters.service.js";
 
 export const votersStatsController = async (req, res) => {
     try {

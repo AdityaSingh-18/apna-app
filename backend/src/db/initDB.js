@@ -36,32 +36,30 @@ export const initDB = async () => {
         );
     `);
 
-    /* // USERS
+    // USERS
     await pool.query(`
         CREATE TABLE IF NOT EXISTS users (
             id SERIAL PRIMARY KEY,
 
+            user_name VARCHAR(255) NOT NULL,
             email VARCHAR(255) UNIQUE NOT NULL,
             password VARCHAR(255) NOT NULL,
 
-            name VARCHAR(255) NOT NULL,
             title VARCHAR(255),
-
             age INTEGER,
+            phone_number VARCHAR(20) UNIQUE NOT NULL,
 
             experience_years INTEGER DEFAULT 0,
-
             party VARCHAR(100),
             location VARCHAR(255),
 
             profile_image TEXT,
-
             is_active BOOLEAN DEFAULT TRUE,
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()
         );
-    `); */
+    `);
 
     // VOTERS
     await pool.query(`
@@ -190,26 +188,6 @@ export const initDB = async () => {
             updated_at TIMESTAMP DEFAULT NOW()
         );
     `);
-
-    /* // SOCIAL
-    await pool.query(`
-        CREATE TABLE IF NOT EXISTS social (
-            user_id INTEGER PRIMARY KEY
-                REFERENCES users(id)
-                ON DELETE CASCADE,
-
-            reach INTEGER DEFAULT 0,
-
-            engagement INTEGER DEFAULT 0,
-
-            followers INTEGER DEFAULT 0,
-
-            sentiment_score INTEGER DEFAULT 0
-                CHECK (sentiment_score >= 0 AND sentiment_score <= 100),
-
-            updated_at TIMESTAMP DEFAULT NOW()
-        );
-    `); */
 
     // INDEXES
     await pool.query(`

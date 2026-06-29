@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import type { KeyStrategy } from '@/types';
+
 import {
     Bolt,
     ChevronDown,
@@ -24,51 +27,22 @@ const COLORS = {
     border: '#E2E8F0',
     white: '#FFFFFF',
 };
-
-type StrategyId = 'youth' | 'water' | 'booth';
-
-type Strategy = {
-    id: StrategyId;
-    title: string;
-    percentage: number;
-    description: string;
-    action: string;
-    icon: React.ComponentType<{
-        size?: number;
-        color?: string;
-        strokeWidth?: number;
-    }>;
+type KeyStrategiesProps = {
+    data: KeyStrategy[];
 };
 
-const STRATEGIES: Strategy[] = [
-    {
-        id: 'youth',
-        title: 'Focus on Youth Engagement',
-        percentage: 85,
-        description: 'Build stronger connection with first-time and young voters using local events, digital outreach, and volunteer networks.',
-        action: 'Digital Team • Youth Campaign',
-        icon: Target,
-    },
-    {
-        id: 'water',
-        title: 'Address Water Scarcity',
-        percentage: 92,
-        description: 'Prioritize water-related complaints and create booth-wise communication around drinking water and summer supply issues.',
-        action: 'Ground Team • Issue Response',
-        icon: Bolt,
-    },
-    {
-        id: 'booth',
-        title: 'Booth-Level Management',
-        percentage: 76,
-        description: 'Track weak booths, assign local volunteers, and improve voter follow-up for low-connectivity areas.',
-        action: 'Booth Team • Field Operations',
-        icon: UsersRound,
-    },
-];
+export const KeyStrategies = ({
+    data,
+}: KeyStrategiesProps) => {
+    const [activeStrategy, setActiveStrategy] = useState<number | null>(
+        data.length ? data[0].id : null
+    );
 
-export const KeyStrategies = () => {
-    const [activeStrategy, setActiveStrategy] = useState<StrategyId | null>('youth');
+    useEffect(() => {
+        if (data.length && activeStrategy === null) {
+            setActiveStrategy(data[0].id);
+        }
+    }, [data]);
 
     return (
         <View style={styles.section}>
@@ -87,16 +61,18 @@ export const KeyStrategies = () => {
             </View>
 
             <View style={styles.list}>
-                {STRATEGIES.map(strategy => (
+                {data.map(strategy => (
                     <StrategyItem
                         key={strategy.id}
                         strategy={strategy}
                         isActive={activeStrategy === strategy.id}
-                        onPress={() => {
-                            setActiveStrategy(currentStrategy =>
-                                currentStrategy === strategy.id ? null : strategy.id
-                            );
-                        }}
+                        onPress={() =>
+                            setActiveStrategy(current =>
+                                current === strategy.id
+                                    ? null
+                                    : strategy.id
+                            )
+                        }
                     />
                 ))}
             </View>
@@ -105,7 +81,7 @@ export const KeyStrategies = () => {
 };
 
 type StrategyItemProps = {
-    strategy: Strategy;
+    strategy: KeyStrategy;
     isActive: boolean;
     onPress: () => void;
 };
@@ -115,7 +91,7 @@ function StrategyItem({
     isActive,
     onPress,
 }: StrategyItemProps) {
-    const Icon = strategy.icon;
+    const Icon = getStrategyIcon(strategy.title);
     const progress = useSharedValue(isActive ? 1 : 0);
 
     useEffect(() => {
@@ -136,7 +112,7 @@ function StrategyItem({
     }));
 
     const progressFillStyle = useAnimatedStyle(() => ({
-        width: `${interpolate(progress.value, [0, 1], [0, strategy.percentage])}%`,
+        width: `${interpolate(progress.value, [0, 1], [0, strategy.progress])}%`,
     }));
 
     const chevronStyle = useAnimatedStyle(() => ({
@@ -178,7 +154,7 @@ function StrategyItem({
 
                 <View style={styles.strategyRight}>
                     <Text style={styles.percentage}>
-                        {strategy.percentage}%
+                        {strategy.progress}%
                     </Text>
 
                     <Animated.View style={chevronStyle}>
@@ -197,7 +173,7 @@ function StrategyItem({
                 </Text>
 
                 <Text style={styles.actionText}>
-                    {strategy.action}
+                    {strategy.priority ?? 'General'} • {strategy.status ?? 'Active'}
                 </Text>
 
                 <View style={styles.progressTrack}>
@@ -212,6 +188,35 @@ function StrategyItem({
         </Pressable>
     );
 }
+
+const getStrategyIcon = (title: string) => {
+    const value = title.toLowerCase();
+
+    if (
+        value.includes('youth') ||
+        value.includes('engagement')
+    ) {
+        return Target;
+    }
+
+    if (
+        value.includes('water') ||
+        value.includes('electricity') ||
+        value.includes('issue')
+    ) {
+        return Bolt;
+    }
+
+    if (
+        value.includes('booth') ||
+        value.includes('volunteer') ||
+        value.includes('team')
+    ) {
+        return UsersRound;
+    }
+
+    return Lightbulb;
+};
 
 const styles = StyleSheet.create({
     section: {

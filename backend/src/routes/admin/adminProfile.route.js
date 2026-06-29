@@ -3,7 +3,7 @@ import {
     removeProfileImageController,
     updateProfileController,
     updateProfileImageController,
-} from "../controllers/adminProfile.controller.js";
+} from "../../controllers/admin/adminProfile.controller.js";
 
 export const adminProfileRoute = async (fastify) => {
     fastify.get("/admins/profile", getProfileController);

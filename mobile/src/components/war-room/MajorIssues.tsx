@@ -24,50 +24,24 @@ const COLORS = {
     white: '#FFFFFF',
 };
 
-type IssueId = 'water' | 'employment' | 'healthcare';
+import type { MajorIssue } from '@/types';
 
-type Issue = {
-    id: IssueId;
-    title: string;
-    percentage: number;
-    mentions: string;
-    description: string;
-    icon: React.ComponentType<{
-        size?: number;
-        color?: string;
-        strokeWidth?: number;
-    }>;
+type MajorIssuesProps = {
+    data: MajorIssue[];
 };
 
-const ISSUES: Issue[] = [
-    {
-        id: 'water',
-        title: 'Water Scarcity',
-        percentage: 95,
-        mentions: '12.4K mentions',
-        description: 'Severe lack of drinking water in rural areas during summer months.',
-        icon: Droplets,
-    },
-    {
-        id: 'employment',
-        title: 'Youth Unemployment',
-        percentage: 82,
-        mentions: '8.9K mentions',
-        description: 'Lack of local industries driving youth migration to other districts.',
-        icon: BriefcaseBusiness,
-    },
-    {
-        id: 'healthcare',
-        title: 'Healthcare Infrastructure',
-        percentage: 78,
-        mentions: '5.2K mentions',
-        description: 'Insufficient medical facilities and shortage of doctors in primary healthcare centers.',
-        icon: HeartPulse,
-    },
-];
+export const MajorIssues = ({
+    data,
+}: MajorIssuesProps) => {
+    const [activeIssue, setActiveIssue] = useState<number | null>(
+        data.length ? data[0].id : null
+    );
 
-export const MajorIssues = () => {
-    const [activeIssue, setActiveIssue] = useState<IssueId | null>('water');
+    useEffect(() => {
+        if (data.length && activeIssue === null) {
+            setActiveIssue(data[0].id);
+        }
+    }, [data]);
 
     return (
         <View style={styles.section}>
@@ -86,16 +60,18 @@ export const MajorIssues = () => {
             </View>
 
             <View style={styles.list}>
-                {ISSUES.map(issue => (
+                {data.map(issue => (
                     <IssueItem
                         key={issue.id}
                         issue={issue}
                         isActive={activeIssue === issue.id}
-                        onPress={() => {
-                            setActiveIssue(currentIssue =>
-                                currentIssue === issue.id ? null : issue.id
-                            );
-                        }}
+                        onPress={() =>
+                            setActiveIssue(current =>
+                                current === issue.id
+                                    ? null
+                                    : issue.id
+                            )
+                        }
                     />
                 ))}
             </View>
@@ -104,7 +80,7 @@ export const MajorIssues = () => {
 };
 
 type IssueItemProps = {
-    issue: Issue;
+    issue: MajorIssue;
     isActive: boolean;
     onPress: () => void;
 };
@@ -114,7 +90,7 @@ function IssueItem({
     isActive,
     onPress,
 }: IssueItemProps) {
-    const Icon = issue.icon;
+    const Icon = getIssueIcon(issue.title);
     const progress = useSharedValue(isActive ? 1 : 0);
 
     useEffect(() => {
@@ -203,7 +179,7 @@ function IssueItem({
                     <View style={styles.metaDot} />
 
                     <Text style={styles.metaText}>
-                        {issue.mentions}
+                        {issue.mentions.toLocaleString()} mentions
                     </Text>
                 </View>
 
@@ -219,6 +195,29 @@ function IssueItem({
         </Pressable>
     );
 }
+
+const getIssueIcon = (title: string) => {
+    const value = title.toLowerCase();
+
+    if (value.includes('water')) {
+        return Droplets;
+    }
+
+    if (
+        value.includes('employment') ||
+        value.includes('job')
+    ) {
+        return BriefcaseBusiness;
+    }
+
+    if (
+        value.includes('health')
+    ) {
+        return HeartPulse;
+    }
+
+    return AlertTriangle;
+};
 
 const styles = StyleSheet.create({
     section: {

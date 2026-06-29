@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 import type {
     LoginResponse,
@@ -14,7 +14,7 @@ export const authApi = {
         password: string,
     ): Promise<LoginResponse> => {
         const { data } = await axios.post(
-            `${API_URL}/auth/login`, {
+            `${BACKEND_URL}/auth/login`, {
                 email,
                 password,
             }
@@ -27,7 +27,7 @@ export const authApi = {
         email: string
     ): Promise<CheckInvitationResponse> => {
         const { data } = await axios.post(
-            `${API_URL}/auth/check-invitation`, {
+            `${BACKEND_URL}/auth/check-invitation`, {
                 email,
             }
         );
@@ -39,7 +39,7 @@ export const authApi = {
         formData: FormData
     ): Promise<RegisterResponse> => {
         const { data } = await axios.post(
-            `${API_URL}/auth/register`,
+            `${BACKEND_URL}/auth/register`,
             formData
         );
 

@@ -3,7 +3,7 @@ import {
     removeProfileImage,
     updateProfile,
     updateProfileImage,
-} from "../services/adminProfile.service.js";
+} from "../../services/admin/adminProfile.service.js";
 
 import jwt from "jsonwebtoken";
 

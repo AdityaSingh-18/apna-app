@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 dotenv.config();
 
-import { pool } from "../db/pool.js";
+import { pool } from "../../db/pool.js";
 
 export const checkInvitation = async (email) => {
     const invitedResult = await pool.query(`

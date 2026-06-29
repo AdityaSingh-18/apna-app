@@ -73,16 +73,16 @@ export const Topbar = ({
                     <Settings size={22} strokeWidth={2} />
                 </button>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                     {profile?.profileImage ? (
                         <img
                             src={profile.profileImage}
                             alt={profile.name}
-                            className="h-9 w-9 rounded-full object-cover border border-slate-200"
+                            className="h-10 w-10 rounded-full object-cover border border-slate-200"
                         />
                     ) : (
                         <div
-                            className="flex h-9 w-9 items-center justify-center rounded-full
+                            className="flex h-10 w-10 items-center justify-center rounded-full
                                 bg-slate-900 text-xs font-bold text-white"
                         >
                             {profile?.name.charAt(0).toUpperCase()}
@@ -90,7 +90,7 @@ export const Topbar = ({
                     )}
 
                     <div className="hidden sm:block">
-                        <p className="max-w-40 text-sm font-semibold text-slate-900">
+                        <p className="max-w-40 font-semibold text-slate-900">
                             {nameLines.map((line, idx) => (
                                 <span key={idx} className="block">
                                     {line}

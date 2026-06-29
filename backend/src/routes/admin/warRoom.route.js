@@ -10,9 +10,9 @@ import {
     createStrategyController,
     updateStrategyController,
     deleteStrategyController,
-} from "../controllers/warRoom.controller.js";
+} from "../../controllers/admin/warRoom.controller.js";
 
-export const warRoomRoute = async (fastify) => {
+export const adminWarRoomRoute = async (fastify) => {
     fastify.get("/war-room/stats", warRoomStatsController);
 
     fastify.get("/war-room/issues", getIssuesController);

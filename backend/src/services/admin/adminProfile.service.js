@@ -1,4 +1,4 @@
-import { pool } from "../db/pool.js";
+import { pool } from "../../db/pool.js";
 
 export const getProfile = async (adminId) => {
     const result = await pool.query(`
@@ -80,6 +80,7 @@ export const updateProfileImage = async (
 
     return result.rows[0];
 };
+
 export const removeProfileImage = async (
     adminId
 ) => {

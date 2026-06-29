@@ -7,7 +7,7 @@ import {
     deleteBooth,
 
     getBoothsCharts,
-} from "../services/booths.service.js";
+} from "../../services/admin/booths.service.js";
 
 export const boothsStatsController = async (
     req,

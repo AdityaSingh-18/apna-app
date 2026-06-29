@@ -1,11 +1,11 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const adminsApi = {
     getAdminsStats: async () => {
         const { data } = await axios.get(
-            `${API_URL}/admins/stats`
+            `${BACKEND_URL}/admins/stats`
         );
 
         return data;
@@ -13,7 +13,7 @@ export const adminsApi = {
 
     getAdmins: async () => {
         const { data } = await axios.get(
-            `${API_URL}/admins`
+            `${BACKEND_URL}/admins`
         );
 
         return data;
@@ -24,7 +24,7 @@ export const adminsApi = {
         status: 'active' | 'inactive'
     ) => {
         const { data } = await axios.patch(
-            `${API_URL}/admins/${id}/status`,
+            `${BACKEND_URL}/admins/${id}/status`,
             { status }
         );
     
@@ -33,7 +33,7 @@ export const adminsApi = {
 
     deleteAdmin: async (id: number) => {
         const { data } = await axios.delete(
-            `${API_URL}/admins/${id}`
+            `${BACKEND_URL}/admins/${id}`
         );
 
         return data;
@@ -41,7 +41,7 @@ export const adminsApi = {
     
     addNewAdmin: async (email: string) => {
         const { data } = await axios.post(
-            `${API_URL}/admins/new-admin`,
+            `${BACKEND_URL}/admins/new-admin`,
             { email }
         );
 
@@ -50,7 +50,7 @@ export const adminsApi = {
 
     getPendingAdmin: async () => {
         const { data } = await axios.get(
-            `${API_URL}/admins/pending-admin`
+            `${BACKEND_URL}/admins/pending-admin`
         );
 
         return data;
@@ -61,7 +61,7 @@ export const adminsApi = {
         email: string
     ) => {
         const { data } = await axios.patch(
-            `${API_URL}/admins/pending-admin/${id}`,
+            `${BACKEND_URL}/admins/pending-admin/${id}`,
             { email }
         );
 
@@ -70,7 +70,7 @@ export const adminsApi = {
 
     deletePendingAdmin: async (id: number) => {
         const { data } = await axios.delete(
-            `${API_URL}/admins/pending-admin/${id}`
+            `${BACKEND_URL}/admins/pending-admin/${id}`
         );
 
         return data;

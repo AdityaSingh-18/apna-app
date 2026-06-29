@@ -2,7 +2,7 @@ import {
     checkInvitationController,
     registerController,
     loginController,
-} from '../controllers/auth.controller.js';
+} from '../../controllers/admin/auth.controller.js';
 
 export const authRoute = async (fastify) => {
     fastify.post('/check-invitation', checkInvitationController);

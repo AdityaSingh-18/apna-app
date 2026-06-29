@@ -7,12 +7,12 @@ import {
     deleteVoterController,
 
     getVotersChartsController,
-} from "../controllers/voters.controller.js";
+} from "../../controllers/admin/voters.controller.js";
 
 import {
     previewVotersUploadController,
     uploadVotersController,
-} from "../controllers/votersUpload.controller.js";
+} from "../../controllers/admin/votersUpload.controller.js";
 
 export const votersRoute = async (fastify) => {
     fastify.get("/voters/stats", votersStatsController);

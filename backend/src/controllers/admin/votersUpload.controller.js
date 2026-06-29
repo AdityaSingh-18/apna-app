@@ -1,12 +1,12 @@
 import {
     parseExcelBuffer,
     validateRows,
-} from "../services/votersUpload.service.js";
+} from "../../services/admin/votersUpload.service.js";
 
 import {
     getDuplicateVoters,
     uploadVoters,
-} from "../services/voters.service.js";
+} from "../../services/admin/voters.service.js";
 
 export const previewVotersUploadController = async (
     req,

@@ -11,10 +11,10 @@ import { motion } from "framer-motion";
 
 import { formatDate } from "@/utils";
 
-import type { AdminProfileSettings } from "@/types/settings";
+import type { Admin } from "@/types/settings";
 
 type SettingsProfileCardProps = {
-    profile: AdminProfileSettings;
+    profile: Admin;
     onEdit: () => void;
     onProfileImageChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
     onRemoveProfileImage: () => void;

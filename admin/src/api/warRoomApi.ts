@@ -1,11 +1,11 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const warRoomApi = {
     getWarRoomStats: async () => {
         const { data } = await axios.get(
-            `${API_URL}/war-room/stats`,
+            `${BACKEND_URL}/war-room/stats`,
         );
 
         return data;
@@ -13,14 +13,14 @@ export const warRoomApi = {
 
     getIssues: async () => {
         const { data } = await axios.get(
-            `${API_URL}/war-room/issues`,
+            `${BACKEND_URL}/war-room/issues`,
         );
         return data;
     },
 
     createIssue: async (payload: any) => {
         const { data } = await axios.post(
-            `${API_URL}/war-room/issues`,
+            `${BACKEND_URL}/war-room/issues`,
             payload,
         );
         return data;
@@ -28,7 +28,7 @@ export const warRoomApi = {
 
     updateIssue: async (id: number, payload: any) => {
         const { data } = await axios.put(
-            `${API_URL}/war-room/issues/${id}`,
+            `${BACKEND_URL}/war-room/issues/${id}`,
             payload,
         );
         return data;
@@ -36,7 +36,7 @@ export const warRoomApi = {
 
     deleteIssue: async (id: number) => {
         const { data } = await axios.delete(
-            `${API_URL}/war-room/issues/${id}`,
+            `${BACKEND_URL}/war-room/issues/${id}`,
         );
         return data;
     },
@@ -44,14 +44,14 @@ export const warRoomApi = {
 
     getStrategies: async () => {
         const { data } = await axios.get(
-            `${API_URL}/war-room/strategies`,
+            `${BACKEND_URL}/war-room/strategies`,
         );
         return data;
     },
 
     createStrategy: async (payload: any) => {
         const { data } = await axios.post(
-            `${API_URL}/war-room/strategies`,
+            `${BACKEND_URL}/war-room/strategies`,
             payload,
         );
         return data;
@@ -59,7 +59,7 @@ export const warRoomApi = {
 
     updateStrategy: async (id: number, payload: any) => {
         const { data } = await axios.put(
-            `${API_URL}/war-room/strategies/${id}`,
+            `${BACKEND_URL}/war-room/strategies/${id}`,
             payload,
         );
         return data;
@@ -67,7 +67,7 @@ export const warRoomApi = {
 
     deleteStrategy: async (id: number) => {
         const { data } = await axios.delete(
-            `${API_URL}/war-room/strategies/${id}`,
+            `${BACKEND_URL}/war-room/strategies/${id}`,
         );
         return data;
     },

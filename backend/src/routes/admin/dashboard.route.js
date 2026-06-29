@@ -13,7 +13,7 @@ import {
 
     sentimentBreakdownController,
     trendingTopicsController,
-} from "../controllers/dashboard.controller.js";
+} from "../../controllers/admin/dashboard.controller.js";
 
 export const dashboardRoute = async (fastify) => {
     fastify.get("/dashboard/stats", dashboardStatsController);

@@ -1,12 +1,12 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const getProfile = async () => {
     const token = JSON.parse(localStorage.getItem("admin_token"));
     
     const {data} = await axios.get(
-        `${API_URL}/admins/profile`,
+        `${BACKEND_URL}/admins/profile`,
         {
             headers: {
                 Authorization: `Bearer ${token}`,
@@ -26,7 +26,7 @@ export const updateProfile = async (
     const token = JSON.parse(localStorage.getItem("admin_token"));
     
     const {data} = await axios.put(
-        `${API_URL}/admins/profile`,
+        `${BACKEND_URL}/admins/profile`,
         payload,
         {
             headers: {
@@ -52,7 +52,7 @@ export const updateProfileImage = async (
     formData.append('profileImage', image);
 
     const { data } = await axios.patch(
-        `${API_URL}/admins/profile/image`,
+        `${BACKEND_URL}/admins/profile/image`,
         formData,
         {
             headers: {
@@ -68,7 +68,7 @@ export const removeProfileImage = async () => {
     const token = JSON.parse(localStorage.getItem("admin_token"));
 
     const { data } = await axios.delete(
-        `${API_URL}/admins/profile/image`,
+        `${BACKEND_URL}/admins/profile/image`,
         {
             headers: {
                 Authorization: `Bearer ${token}`,

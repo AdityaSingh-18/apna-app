@@ -1,22 +1,23 @@
 import {
-    getAdminsStats,
+    getWarRoomStats,
 
-    getAdmins,
-    updateAdminStatus,
-    deleteAdmin,
+    getMajorIssues,
+    createMajorIssue,
+    updateMajorIssue,
+    deleteMajorIssue,
 
-    addNewAdmin,
-    getPendingAdmins,
-    updatePendingAdmin,
-    deletePendingAdmin,
-} from "../services/admins.service.js";
+    getKeyStrategies,
+    createKeyStrategy,
+    updateKeyStrategy,
+    deleteKeyStrategy,
+} from "../../services/admin/warRoom.service.js";
 
-export const getAdminsStatsController = async (
+export const warRoomStatsController = async (
     req,
     res
 ) => {
     try {
-        const result = await getAdminsStats();
+        const result = await getWarRoomStats();
 
         return res.send({
             success: true,
@@ -33,12 +34,12 @@ export const getAdminsStatsController = async (
     }
 };
 
-export const getAdminsController = async (
+export const getIssuesController = async (
     req,
     res
 ) => {
     try {
-        const result = await getAdmins();
+        const result = await getMajorIssues();
 
         return res.send({
             success: true,
@@ -55,67 +56,12 @@ export const getAdminsController = async (
     }
 };
 
-export const updateAdminStatusController = async (
+export const createIssueController = async (
     req,
     res
 ) => {
     try {
-        const { id } = req.params;
-        const { status } = req.body;
-
-        const result = await updateAdminStatus(
-            id,
-            status
-        );
-
-        return res.send({
-            success: true,
-            result,
-        });
-    }
-    catch (err) {
-        console.error(err);
-
-        return res.code(404).send({
-            success: false,
-            message: err.message,
-        });
-    }
-};
-
-export const deleteAdminController = async (
-    req,
-    res
-) => {
-    try {
-        const { id } = req.params;
-
-        await deleteAdmin(id);
-
-        return res.send({
-            success: true,
-        });
-    }
-    catch (err) {
-        console.error(err);
-
-        return res.code(404).send({
-            success: false,
-            message: err.message,
-        });
-    }
-};
-
-export const addNewAdminController = async (
-    req,
-    res
-) => {
-    try {
-        console.log("BODY:", req.body);
-
-        const { email } = req.body;
-
-        const result = await addNewAdmin(email);
+        const result = await createMajorIssue(req.body);
 
         return res.code(201).send({
             success: true,
@@ -125,19 +71,69 @@ export const addNewAdminController = async (
     catch (err) {
         console.error(err);
 
-        return res.code(400).send({
+        return res.code(500).send({
             success: false,
             message: err.message,
         });
     }
 };
 
-export const getPendingAdminsController = async (
+export const updateIssueController = async (
     req,
     res
 ) => {
     try {
-        const result = await getPendingAdmins();
+        const { id } = req.params;
+
+        const result = await updateMajorIssue(
+            id,
+            req.body
+        );
+
+        return res.send({
+            success: true,
+            result,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(404).send({
+            success: false,
+            message: err.message,
+        });
+    }
+};
+
+export const deleteIssueController = async (
+    req,
+    res
+) => {
+    try {
+        const { id } = req.params;
+
+        await deleteMajorIssue(id);
+
+        return res.send({
+            success: true,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(404).send({
+            success: false,
+            message: err.message,
+        });
+    }
+};
+
+export const getStrategiesController = async (
+    req,
+    res
+) => {
+    try {
+        const result = await getKeyStrategies();
 
         return res.send({
             success: true,
@@ -154,17 +150,38 @@ export const getPendingAdminsController = async (
     }
 };
 
-export const updatePendingAdminController = async (
+export const createStrategyController = async (
+    req,
+    res
+) => {
+    try {
+        const result = await createKeyStrategy(req.body);
+
+        return res.code(201).send({
+            success: true,
+            result,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
+};
+
+export const updateStrategyController = async (
     req,
     res
 ) => {
     try {
         const { id } = req.params;
-        const { email } = req.body;
 
-        const result = await updatePendingAdmin(
+        const result = await updateKeyStrategy(
             id,
-            email
+            req.body
         );
 
         return res.send({
@@ -175,21 +192,21 @@ export const updatePendingAdminController = async (
     catch (err) {
         console.error(err);
 
-        return res.code(400).send({
+        return res.code(404).send({
             success: false,
             message: err.message,
         });
     }
 };
 
-export const deletePendingAdminController = async (
+export const deleteStrategyController = async (
     req,
     res
 ) => {
     try {
         const { id } = req.params;
 
-        await deletePendingAdmin(id);
+        await deleteKeyStrategy(id);
 
         return res.send({
             success: true,

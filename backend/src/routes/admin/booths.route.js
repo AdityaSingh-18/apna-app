@@ -7,7 +7,7 @@ import {
     deleteBoothController,
 
     getBoothsChartsController,
-} from "../controllers/booths.controller.js";
+} from "../../controllers/admin/booths.controller.js";
 
 export const boothsRoute = async (fastify) => {
     fastify.get("/booths/stats", boothsStatsController);

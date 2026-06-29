@@ -1,7 +1,5 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
-
 import type {
     Voter,
     GetVotersParams,
@@ -10,10 +8,12 @@ import type {
     UploadVoterPreview,
 } from '@/types/voters';
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
 export const votersApi = {
     getVotersStats: async (signal?: AbortSignal) => {
         const { data } = await axios.get(
-            `${API_URL}/voters/stats`,
+            `${BACKEND_URL}/voters/stats`,
             { signal }
         );
 
@@ -25,7 +25,7 @@ export const votersApi = {
         signal?: AbortSignal
     ) => {
         const { data } = await axios.get(
-            `${API_URL}/voters`, {
+            `${BACKEND_URL}/voters`, {
                 params,
                 signal,
             }
@@ -58,7 +58,7 @@ export const votersApi = {
         };
 
         const { data } = await axios.get(
-            `${API_URL}/voters/charts`, {
+            `${BACKEND_URL}/voters/charts`, {
                 params,
                 signal,
             }
@@ -69,7 +69,7 @@ export const votersApi = {
 
     createVoter: async (payload: Voter) => {
         const { data } = await axios.post(
-            `${API_URL}/voters`,
+            `${BACKEND_URL}/voters`,
             payload
         );
 
@@ -81,7 +81,7 @@ export const votersApi = {
         payload: Voter
     ) => {
         const { data } = await axios.put(
-            `${API_URL}/voters/${id}`,
+            `${BACKEND_URL}/voters/${id}`,
             payload
         );
 
@@ -90,7 +90,7 @@ export const votersApi = {
 
     deleteVoter: async (id: number) => {
         const { data } = await axios.delete(
-            `${API_URL}/voters/${id}`
+            `${BACKEND_URL}/voters/${id}`
         );
 
         return data;
@@ -110,7 +110,7 @@ export const votersApi = {
         const { data } = await axios.post<
             VoterUploadPreviewResponse
         >(
-            `${API_URL}/voters/upload-preview`,
+            `${BACKEND_URL}/voters/upload-preview`,
             formData,
             {
                 headers: {
@@ -141,7 +141,7 @@ export const votersApi = {
 
     uploadVoters: async (voters: UploadVoterPreview[]) => {
         const { data } = await axios.post(
-            `${API_URL}/voters/upload`,
+            `${BACKEND_URL}/voters/upload`,
             voters,
             {
                 headers: {

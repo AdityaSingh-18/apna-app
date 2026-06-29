@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 import type {
     Booth,
@@ -11,7 +11,7 @@ import type {
 export const boothsApi = {
     getBoothsStats: async (signal?: AbortSignal) => {
         const { data } = await axios.get(
-            `${API_URL}/booths/stats`,
+            `${BACKEND_URL}/booths/stats`,
             { signal }
         );
 
@@ -23,7 +23,7 @@ export const boothsApi = {
         signal?: AbortSignal
     ) => {
         const { data } = await axios.get(
-            `${API_URL}/booths`,
+            `${BACKEND_URL}/booths`,
             {
                 params,
                 signal,
@@ -55,7 +55,7 @@ export const boothsApi = {
         };
 
         const { data } = await axios.get(
-            `${API_URL}/booths/charts`,
+            `${BACKEND_URL}/booths/charts`,
             { params, signal }
         );
 
@@ -64,7 +64,7 @@ export const boothsApi = {
 
     createBooth: async (payload: Booth) => {
         const { data } = await axios.post(
-            `${API_URL}/booths`,
+            `${BACKEND_URL}/booths`,
             payload
         );
 
@@ -73,7 +73,7 @@ export const boothsApi = {
 
     updateBooth: async (id: number, payload: Booth) => {
         const { data } = await axios.put(
-            `${API_URL}/booths/${id}`,
+            `${BACKEND_URL}/booths/${id}`,
             payload
         );
 
@@ -82,7 +82,7 @@ export const boothsApi = {
 
     deleteBooth: async (id: number) => {
         const { data } = await axios.delete(
-            `${API_URL}/booths/${id}`
+            `${BACKEND_URL}/booths/${id}`
         );
 
         return data;

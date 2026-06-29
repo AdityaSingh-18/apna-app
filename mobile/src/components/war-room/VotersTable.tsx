@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { Voter } from '@/types';
 import Animated, {
     Easing,
     useAnimatedStyle,
@@ -7,6 +8,7 @@ import Animated, {
     withRepeat,
     withTiming,
 } from 'react-native-reanimated';
+import { BottomTabKey } from '../shared/BottomNav';
 
 const COLORS = {
     navy: '#0D1B2A',
@@ -22,80 +24,28 @@ const ROW_HEIGHT = 46;
 const VISIBLE_ROWS = 6;
 const TABLE_WIDTH = 720;
 
-let VOTERS = [
-    {
-        name: 'Karan Shah',
-        age: 38,
-        gender: 'M',
-        contact: '+91 94567 89012',
-        address: 'Whitefield',
-        category: 'Gen',
-    },
-    {
-        name: 'Neha Gupta',
-        age: 47,
-        gender: 'F',
-        contact: '+91 92345 67890',
-        address: 'BTM Layout',
-        category: 'General',
-    },
-    {
-        name: 'Ananya Kumar',
-        age: 28,
-        gender: 'F',
-        contact: '+91 98765 43210',
-        address: 'Jayanagar, Blr',
-        category: 'Gen',
-    },
-    {
-        name: 'Rahul Sharma',
-        age: 45,
-        gender: 'M',
-        contact: '+91 87654 32109',
-        address: 'Basavanagudi, Blr',
-        category: 'OBC',
-    },
-    {
-        name: 'Meera Desai',
-        age: 62,
-        gender: 'F',
-        contact: '+91 76543 21098',
-        address: 'JP Nagar, Blr',
-        category: 'Gen',
-    },
-    {
-        name: 'Vikram Naik',
-        age: 34,
-        gender: 'M',
-        contact: '+91 65432 10987',
-        address: 'Banashankari, Blr',
-        category: 'SC',
-    },
-    {
-        name: 'Priya Singh',
-        age: 29,
-        gender: 'F',
-        contact: '+91 98765 43210',
-        address: 'Koramangala',
-        category: 'OBC',
-    },
-    {
-        name: 'Arjun Rao',
-        age: 41,
-        gender: 'M',
-        contact: '+91 99887 76655',
-        address: 'Jayanagar',
-        category: 'SC',
-    },
-];
+type VotersTableProps = {
+    data: Voter[];
+    setActiveTab: (tab: BottomTabKey) => void;
+};
 
-export const VotersTable = () => {
+export const VotersTable = ({
+    data,
+    setActiveTab,
+}: VotersTableProps) => {
     const translateY = useSharedValue(0);
-    const scrollDistance = VOTERS.length * ROW_HEIGHT;
+    const voters =
+        data.length > 0
+            ? [...data, ...data, ...data]
+            : [];
 
-    VOTERS = [...VOTERS, ...VOTERS, ...VOTERS];
+    const scrollDistance = data.length * ROW_HEIGHT;
 
     useEffect(() => {
+        if (!data.length) {
+            return;
+        }
+
         translateY.value = withRepeat(
             withTiming(-scrollDistance, {
                 duration: 12000,
@@ -104,7 +54,7 @@ export const VotersTable = () => {
             -1,
             false
         );
-    }, [scrollDistance, translateY]);
+    }, [data.length]);
 
     const animatedRowsStyle = useAnimatedStyle(() => ({
         transform: [
@@ -159,7 +109,7 @@ export const VotersTable = () => {
 
                     <View style={styles.rowsWindow}>
                         <Animated.View style={animatedRowsStyle}>
-                            {[...VOTERS, ...VOTERS].map((voter, index) => (
+                            {voters.map((voter, index) => (
                                 <View
                                     key={`${voter.contact}-${index}`}
                                     style={styles.tableRow}
@@ -201,7 +151,7 @@ export const VotersTable = () => {
                 </View>
             </ScrollView>
 
-            <Pressable style={styles.viewAllButton}>
+            <Pressable style={styles.viewAllButton} onPress={() => setActiveTab('voters')}>
                 <Text style={styles.viewAllText}>
                     View All
                 </Text>

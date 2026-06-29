@@ -1,11 +1,11 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const dashboardApi = {
     getDashboardStats: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/stats`
+            `${BACKEND_URL}/dashboard/stats`
         );
 
         return data;
@@ -13,7 +13,7 @@ export const dashboardApi = {
     
     getVotersCategoryData: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/voters-category`,
+            `${BACKEND_URL}/dashboard/voters-category`,
         );
 
         return data;
@@ -21,7 +21,7 @@ export const dashboardApi = {
 
     getTurnoutByRegionData: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/turnout-region`,
+            `${BACKEND_URL}/dashboard/turnout-region`,
         );
 
         return data;
@@ -29,7 +29,7 @@ export const dashboardApi = {
 
     getTopIssues: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/top-issues`,
+            `${BACKEND_URL}/dashboard/top-issues`,
         );
 
         return data;
@@ -37,7 +37,7 @@ export const dashboardApi = {
 
     getTopStrategies: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/top-strategies`,
+            `${BACKEND_URL}/dashboard/top-strategies`,
         );
 
         return data;
@@ -45,7 +45,7 @@ export const dashboardApi = {
     
     getBoothStatusData: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/booths/booth-status`,
+            `${BACKEND_URL}/dashboard/booths/booth-status`,
         );
 
         return data;
@@ -53,7 +53,7 @@ export const dashboardApi = {
 
     getBoothPerformanceData: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/booths/booth-performance`,
+            `${BACKEND_URL}/dashboard/booths/booth-performance`,
         );
 
         return data;
@@ -61,7 +61,7 @@ export const dashboardApi = {
 
     getCriticalBoothsData: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/booths/critical-booths`,
+            `${BACKEND_URL}/dashboard/booths/critical-booths`,
         );
 
         return data;
@@ -69,14 +69,14 @@ export const dashboardApi = {
 
     getSentimentBreakdown: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/sentiments/sentiment-breakdown`,
+            `${BACKEND_URL}/dashboard/sentiments/sentiment-breakdown`,
         );
         return data;
     },
 
     getTrendingTopics: async () => {
         const { data } = await axios.get(
-            `${API_URL}/dashboard/sentiments/trending-topics`,
+            `${BACKEND_URL}/dashboard/sentiments/trending-topics`,
         );
         return data;
     },

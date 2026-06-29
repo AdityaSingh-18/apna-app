@@ -13,7 +13,7 @@ import {
 
     getSentimentBreakdown,
     getTrendingTopics,
-} from "../services/dashboard.service.js";
+} from "../../services/admin/dashboard.service.js";
 
 export const dashboardStatsController = async (req, res) => {
     const result = await getDashboardStats();

@@ -37,7 +37,7 @@ export default function App() {
     return (
         <SafeAreaProvider>
             <StatusBar style="auto" />
-            {activeTab === 'warRoom' && <WarRoom activeTab={activeTab} onTabPress={setActiveTab} />}
+            {activeTab === 'warRoom' && <WarRoom activeTab={activeTab} setActiveTab={setActiveTab} onTabPress={setActiveTab} />}
             {activeTab === 'voters' && <Voters activeTab={activeTab} onTabPress={setActiveTab} />}
             {activeTab === 'booths' && <Booths activeTab={activeTab} onTabPress={setActiveTab} />}
             {activeTab === 'sentiment' && <Sentiment activeTab={activeTab} onTabPress={setActiveTab} />}

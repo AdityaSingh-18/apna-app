@@ -9,7 +9,7 @@ import {
     getPendingAdminsController,
     updatePendingAdminController,
     deletePendingAdminController,
-} from "../controllers/admins.controller.js";
+} from "../../controllers/admin/admins.controller.js";
 
 export const adminsRoute = async (fastify) => {
     fastify.get("/admins/stats", getAdminsStatsController);

@@ -2,7 +2,7 @@ import {
     loginAdmin,
     checkInvitation,
     registerAdmin,
-} from '../services/auth.service.js';
+} from '../../services/admin/auth.service.js';
 
 export const checkInvitationController = async (req, res) => {
     try {
