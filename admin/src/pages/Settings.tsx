@@ -8,7 +8,7 @@ import { removeProfileImage, updateProfileImage } from '@/api/profileApi';
 import { SettingsFormModal } from '@/components/settings/SettingsFormModal';
 import { SettingsProfileCard } from '@/components/settings/SettingsProfileCard';
 
-import { fadeUpAnimation } from '@/lib/animation';
+import { fadeUpAnimation, staggerAnimation } from '@/lib/animation';
 
 import type { SettingsFormModalState } from '@/types/settings';
 
@@ -26,7 +26,7 @@ export const Settings = () => {
         event: React.ChangeEvent<HTMLInputElement>
     ) => {
         const image = event.target.files?.[0];
-        if (!image) return;
+        if (!image)     return;
 
         if (!image.type.startsWith('image/')) {
             showError('Please select a valid image');
@@ -41,15 +41,11 @@ export const Settings = () => {
         try {
             const res = await updateProfileImage(image);
 
-            updateProfile({
-                profileImage: res.result.profileImage ?? null,
-            });
-
+            updateProfile({profileImage: res.result.profileImage ?? null});
             showSuccess('Profile image updated');
-        } catch (err: any) {
-            showError(
-                err?.response?.data?.message ?? 'Failed to update profile image'
-            );
+        } 
+        catch (err: any) {
+            showError(err?.response?.data?.message ?? 'Failed to update profile image');
         }
     };
 
@@ -57,15 +53,11 @@ export const Settings = () => {
         try {
             await removeProfileImage();
 
-            updateProfile({
-                profileImage: null,
-            });
-
+            updateProfile({profileImage: null});
             showSuccess('Profile image removed');
-        } catch (err: any) {
-            showError(
-                err?.response?.data?.message ?? 'Failed to remove profile image'
-            );
+        } 
+        catch (err: any) {
+            showError(err?.response?.data?.message ?? 'Failed to remove profile image');
         }
     };
 
@@ -81,11 +73,13 @@ export const Settings = () => {
 
     return (
         <>
-            <div className="space-y-6">
-                <motion.div
-                    variants={fadeUpAnimation}
-                    className="flex flex-col gap-1"
-                >
+            <motion.div
+                variants={staggerAnimation}
+                initial="hidden"
+                animate="show"
+                className="space-y-12 mb-10"
+            >
+                <div className="flex flex-col gap-1">
                     <h1 className="text-2xl font-bold tracking-tight text-slate-900">
                         Settings
                     </h1>
@@ -93,7 +87,7 @@ export const Settings = () => {
                     <p className="text-sm text-slate-500">
                         Manage your profile information and account settings.
                     </p>
-                </motion.div>
+                </div>
 
                 <motion.section
                     variants={fadeUpAnimation}
@@ -110,7 +104,7 @@ export const Settings = () => {
                         onRemoveProfileImage={handleRemoveProfileImage}
                     />
                 </motion.section>
-            </div>
+            </motion.div>
 
             <SettingsFormModal
                 modal={modal}

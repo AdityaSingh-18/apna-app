@@ -4,16 +4,14 @@ import { Modal } from '@/components/ui/Modal';
 import { Input } from '../ui/Input';
 import { ModalActions } from '../ui/ModalActions';
 
-import type {
-    AdminProfileSettings,
-    SettingsFormModalState,
-} from '@/types/settings';
+import type { SettingsFormModalState } from '@/types/settings';
+import type { Admin } from '@/types/index';
 
 type SettingsFormModalProps = {
     modal: SettingsFormModalState;
-    profile: AdminProfileSettings;
+    profile: Admin;
     onClose: () => void;
-    onSaveProfile: (profile: AdminProfileSettings) => void;
+    onSaveProfile: (profile: Admin) => void;
 };
 
 export const SettingsFormModal = ({
@@ -45,15 +43,15 @@ function ProfileForm({
     onClose,
     onSave,
 }: {
-    profile: AdminProfileSettings;
+    profile: Admin;
     onClose: () => void;
-    onSave: (profile: AdminProfileSettings) => void;
+    onSave: (profile: Admin) => void;
 }) {
-    const [form, setForm] = useState<AdminProfileSettings>(profile);
+    const [form, setForm] = useState<Admin>(profile);
 
     const disabled =
         form.name.trim().length === 0 ||
-        !/^\d{10}$/.test(form.phoneNumber.trim());
+        !/^\d{10}$/.test(form.contact.trim());
     
     return (
         <form className="space-y-4 px-2">
@@ -64,9 +62,9 @@ function ProfileForm({
             />
 
             <Input
-                label="Phone"
-                value={form.phoneNumber}
-                onChange={value => setForm({ ...form, phoneNumber: value })}
+                label="Contact"
+                value={form.contact}
+                onChange={value => setForm({ ...form, contact: value })}
             />
 
             <ModalActions 

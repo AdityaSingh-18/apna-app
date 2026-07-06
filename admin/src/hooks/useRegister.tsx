@@ -13,7 +13,7 @@ export const useRegister = () => {
     const [form, setForm] = useState({
         email: '',
         name: '',
-        phoneNumber: '',
+        contact: '',
         password: '',
         confirmPassword: '',
     });
@@ -75,7 +75,7 @@ export const useRegister = () => {
     const register = async () => {
         setError('');
 
-        if(form.phoneNumber.length !== 10){
+        if(form.contact.length !== 10){
             setError('Invalid phone number');
             return;
         }
@@ -97,7 +97,7 @@ export const useRegister = () => {
 
             formData.append('name', form.name);
             formData.append('email', form.email);
-            formData.append('phoneNumber', form.phoneNumber);
+            formData.append('contact', form.contact);
             formData.append('password', form.password);
 
             if (profileImage) {
@@ -123,7 +123,7 @@ export const useRegister = () => {
 
     const canRegister =
         form.name.trim().length > 0 &&
-        form.phoneNumber.trim().length === 10 &&
+        form.contact.trim().length === 10 &&
         form.password.length >= 8 &&
         form.confirmPassword.length >= 8 &&
         form.password === form.confirmPassword;

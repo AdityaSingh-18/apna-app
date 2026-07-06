@@ -55,14 +55,14 @@ export const updateProfileController = async (
 
         const {
             name,
-            phoneNumber,
+            contact,
         } = req.body;
 
         const result = await updateProfile(
             adminId,
             {
                 name,
-                phoneNumber,
+                contact,
             }
         );
 

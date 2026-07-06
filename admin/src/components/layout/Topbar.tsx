@@ -1,15 +1,16 @@
 import { useNavigate } from 'react-router-dom';
 
 import {
+    ArrowLeft,
     Bell,
     Menu,
-    Search,
     Settings,
 } from 'lucide-react';
 
 import appLogo from "@/assets/apna-logo-icon.png";
 import { useProfile } from '@/hooks/useProfile';
 import { formatName } from '@/utils';
+import { useManageUserStore } from '@/store/useManageUserStore';
 
 type TopbarProps = {
     onMenuPress: () => void;
@@ -19,13 +20,17 @@ export const Topbar = ({
     onMenuPress,
 }: TopbarProps) => {
     const navigate = useNavigate();
-
+    
+    const { 
+        manageUser, 
+        clearManageUser 
+    } = useManageUserStore();
     const { profile } = useProfile();
 
     const nameLines = formatName(profile?.name);
 
     return (
-        <header className="flex items-center z-40 border-b border-slate-200 shadow-sm shadow-slate-200 bg-white px-4 py-3 sm:px-6 md:py-4">
+        <header className="flex items-start z-40 border-b border-slate-200 shadow-sm shadow-slate-200 bg-white px-4 py-3 sm:px-6 md:py-4">
             <div className="flex items-center lg:hidden">
                 <button
                     type="button"
@@ -40,19 +45,20 @@ export const Topbar = ({
                 />
             </div>
 
-            <div className="hidden w-full max-w-md items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 md:flex">
-                <Search
-                    size={17}
-                    className="text-slate-400"
-                    strokeWidth={2.4}
-                />
-
-                <input
-                    type="text"
-                    placeholder="Search voters, booths, issues..."
-                    className="h-10 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                />
-            </div>
+                {manageUser 
+                    ? 
+                        <button
+                            onClick={() => { 
+                                clearManageUser(); 
+                                navigate('/manage-users'); 
+                            }}
+                            className="flex items-center bg-slate-200 p-2 gap-1 rounded-full text-slate-700 cursor-pointer
+                                border border-slate-200"
+                        >
+                            <ArrowLeft size={18} />
+                        </button>
+                    : null
+                }
 
             <div className="ml-auto flex items-center gap-3">
                 <button
@@ -83,7 +89,7 @@ export const Topbar = ({
                     ) : (
                         <div
                             className="flex h-10 w-10 items-center justify-center rounded-full
-                                bg-slate-900 text-xs font-bold text-white"
+                                bg-slate-900 text-sm font-bold text-white"
                         >
                             {profile?.name.charAt(0).toUpperCase()}
                         </div>
@@ -99,9 +105,7 @@ export const Topbar = ({
                         </p>
 
                         <p className="text-[11px] font-semibold uppercase tracking-wide text-blue-600">
-                            {profile?.role === 'admin'
-                                ? 'ADMIN'
-                                : 'SUPER ADMIN'}
+                            {profile?.role}
                         </p>
                     </div>
                 </div>

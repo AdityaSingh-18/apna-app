@@ -11,7 +11,8 @@ import { motion } from "framer-motion";
 
 import { formatDate } from "@/utils";
 
-import type { Admin } from "@/types/settings";
+import type { Admin } from "@/types/index";
+import { InfoBox } from "../ui/InfoBox";
 
 type SettingsProfileCardProps = {
     profile: Admin;
@@ -91,8 +92,8 @@ export const SettingsProfileCard = ({
                             {profile.name}
                         </p>
 
-                        <p className="mt-1 text-sm font-semibold tracking-wide text-blue-600">
-                            {profile.role === "admin" ? "ADMIN" : "SUPER ADMIN"}
+                        <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-blue-600">
+                            {profile.role}
                         </p>
                     </div>
                 </div>
@@ -108,8 +109,8 @@ export const SettingsProfileCard = ({
                     <InfoBox
                         icon={Phone}
                         color="text-green-500"
-                        label="Phone Number"
-                        value={profile.phoneNumber}
+                        label="Contact"
+                        value={profile.contact}
                     />
 
                     <InfoBox
@@ -124,7 +125,15 @@ export const SettingsProfileCard = ({
     );
 };
 
-function CardHeader({ title, onEdit }: { title: string; onEdit: () => void }) {
+type CardHeaderProps = {
+    title: string; 
+    onEdit: () => void;
+}
+
+const CardHeader = ({ 
+    title, 
+    onEdit 
+}: CardHeaderProps) => {
     return (
         <div className="flex items-center justify-between gap-4">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -140,38 +149,6 @@ function CardHeader({ title, onEdit }: { title: string; onEdit: () => void }) {
                 <Edit size={16} />
                 Edit
             </button>
-        </div>
-    );
-}
-
-function InfoBox({
-    icon: Icon,
-    color,
-    label,
-    value,
-}: {
-    icon: React.ComponentType<{
-        size?: number;
-        className?: string;
-        strokeWidth?: number;
-    }>;
-    color: string;
-    label: string;
-    value: string;
-}) {
-    return (
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-            <div className="flex items-center gap-2">
-                <Icon size={16} strokeWidth={2.4} className={color} />
-
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                    {label}
-                </p>
-            </div>
-
-            <p className="mt-2 truncate text-sm font-semibold text-slate-900">
-                {value}
-            </p>
         </div>
     );
 }

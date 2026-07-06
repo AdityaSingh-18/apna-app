@@ -23,7 +23,7 @@ export const ActionButtons = ({
             <button
                 type="button"
                 onClick={onDelete}
-                className="rounded-lg p-1.5 text-red-500 hover:text-white hover:bg-red-600 cursor-pointer transition-colors"
+                className="rounded-lg p-1.5 text-red-500 hover:text-white hover:bg-red-500 cursor-pointer transition-colors"
             >
                 <Trash2 size={16} />
             </button>

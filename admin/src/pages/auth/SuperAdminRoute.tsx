@@ -5,7 +5,7 @@ export const SuperAdminRoute = () => {
         localStorage.getItem('admin') ?? '{}'
     );
 
-    if (admin.role !== 'super_admin') {
+    if (admin.role !== 'Super Admin') {
         return (
             <Navigate to="/dashboard" replace />
         );

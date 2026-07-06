@@ -40,7 +40,7 @@ export const registerAdmin = async ({
     name,
     email,
     password,
-    phoneNumber,
+    contact,
     profileImage,
 }) => {
     const invitedResult = await pool.query(`
@@ -72,18 +72,18 @@ export const registerAdmin = async ({
     const result = await pool.query(`
         INSERT INTO admins
         (
-            user_name,
+            name,
             email,
             password,
-            phone_number,
+            contact,
             profile_image
         )
         VALUES ($1,$2,$3,$4,$5)
         RETURNING
             id,
-            user_name,
+            name,
             email,
-            phone_number,
+            contact,
             role,
             status,
             profile_image
@@ -92,7 +92,7 @@ export const registerAdmin = async ({
             name,
             email,
             hashedPassword,
-            phoneNumber,
+            contact,
             profileImage ?? null,
         ]
     );
@@ -126,7 +126,7 @@ export const loginAdmin = async ({
         throw new Error("Invalid email or password");
     }
 
-    if (admin.status !== "active") {
+    if (admin.status !== "Active") {
         throw new Error("Your account has been deactivated");
     }
 
@@ -144,7 +144,7 @@ export const loginAdmin = async ({
         },
         process.env.JWT_SECRET,
         {
-            expiresIn: "30d",
+            expiresIn: "3d",
         }
     );
 
@@ -156,9 +156,9 @@ export const loginAdmin = async ({
 
 const mapAdmin = (row) => ({
     id: row.id,
-    userName: row.user_name,
+    userName: row.name,
     email: row.email,
-    phoneNumber: row.phone_number,
+    contact: row.contact,
     role: row.role,
     status: row.status,
     profileImage: row.profile_image,

@@ -13,7 +13,8 @@ export const NavigateButton = ({
     return (
         <button
             onClick={navigateTo}
-            className="inline-flex items-center gap-1.5 text-white px-4 py-2 bg-blue-600 group-hover:bg-blue-700 cursor-pointer rounded-lg transition-colors"
+            className="inline-flex items-center gap-1 text-white px-3 py-2 bg-blue-600 group-hover:bg-blue-700 
+                cursor-pointer rounded-lg transition-colors"
         >
             <span className="text-sm font-semibold">
                 {text}

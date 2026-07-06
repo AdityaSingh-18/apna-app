@@ -23,10 +23,10 @@ export const addSuperAdmin = async () => {
         await pool.query(
             `
             INSERT INTO admins(
-                user_name,
+                name,
                 email,
-                phone_number,
                 password,
+                contact,
                 role
             )
             VALUES ($1,$2,$3,$4,$5)
@@ -34,9 +34,9 @@ export const addSuperAdmin = async () => {
             [
                 "Aditya Singh",
                 "aditya12@gmail.com",
-                "9876543210",
                 hashedPassword,
-                "super_admin",
+                "9876543210",
+                "Super Admin",
             ]
         );
         console.log("Super admin added successfully");
@@ -73,5 +73,29 @@ export const renameTable = async () => {
             'Failed to rename table',
             err
         );
+    }
+};
+
+export const dropAllTables = async () => {
+    try {
+        await pool.query(`DROP TABLE IF EXISTS booth_turnout_history`);
+        await pool.query(`DROP TABLE IF EXISTS booths`);
+
+        await pool.query(`DROP TABLE IF EXISTS sentiment_topics`);
+        await pool.query(`DROP TABLE IF EXISTS sentiment_overview`);
+
+        await pool.query(`DROP TABLE IF EXISTS key_strategies`);
+        await pool.query(`DROP TABLE IF EXISTS major_issues`);
+
+        await pool.query(`DROP TABLE IF EXISTS voters`);
+        await pool.query(`DROP TABLE IF EXISTS users`);
+
+        await pool.query(`DROP TABLE IF EXISTS pending_admins`);
+        await pool.query(`DROP TABLE IF EXISTS admins`);
+
+        console.log('All tables dropped successfully');
+    }
+    catch (err) {
+        console.log('Failed to drop tables', err);
     }
 };

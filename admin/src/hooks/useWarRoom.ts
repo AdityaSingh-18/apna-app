@@ -10,7 +10,7 @@ const defaultWarRoomStats = [
         value: '0%',
         subtext: 'Highest issue score',
         icon: AlertTriangle,
-        textColor: 'text-red-600',
+        textColor: 'text-red-500',
         borderColor: 'border-red-500',
     },
     {
@@ -18,7 +18,7 @@ const defaultWarRoomStats = [
         value: '0%',
         subtext: 'Marked high priority',
         icon: CircleAlert,
-        textColor: 'text-purple-600',
+        textColor: 'text-purple-500',
         borderColor: 'border-purple-500',
     },
     {
@@ -26,15 +26,15 @@ const defaultWarRoomStats = [
         value: '0',
         subtext: 'Active strategies',
         icon: Target,
-        textColor: 'text-emerald-600',
-        borderColor: 'border-emerald-500',
+        textColor: 'text-green-500',
+        borderColor: 'border-green-500',
     },
     {
         title: 'Progress',
         value: '0%',
         subtext: 'Avg. strategy progress',
         icon: TrendingUp,
-        textColor: 'text-amber-600',
+        textColor: 'text-amber-500',
         borderColor: 'border-amber-500',
     },
 ];
@@ -74,7 +74,7 @@ export const useWarRoom = () => {
                     value: `${topIssue}%`,
                     subtext: 'Highest issue score',
                     icon: AlertTriangle,
-                    textColor: 'text-red-600',
+                    textColor: 'text-red-500',
                     borderColor: 'border-red-500',
                 },
                 {
@@ -82,7 +82,7 @@ export const useWarRoom = () => {
                     value: String(highPriorityIssues),
                     subtext: 'Marked high priority',
                     icon: AlertTriangle,
-                    textColor: 'text-purple-600',
+                    textColor: 'text-purple-500',
                     borderColor: 'border-purple-500',
                 },
                 {
@@ -90,15 +90,15 @@ export const useWarRoom = () => {
                     value: String(activeStrategies),
                     subtext: 'Active strategies',
                     icon: Target,
-                    textColor: 'text-emerald-600',
-                    borderColor: 'border-emerald-500',
+                    textColor: 'text-green-500',
+                    borderColor: 'border-green-500',
                 },
                 {
                     title: 'Progress',
                     value: `${avgStrategyProgress}%`,
                     subtext: 'Avg. strategy progress',
                     icon: TrendingUp,
-                    textColor: 'text-amber-600',
+                    textColor: 'text-amber-500',
                     borderColor: 'border-amber-500',
                 },
             ]);

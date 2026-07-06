@@ -6,7 +6,7 @@ export type Icon = ComponentType<{
     className: string;
 }>;
 
-export type Kpi = {
+export type StatsCardItem = {
     title: string;
     value: string;
     subtext: string;
@@ -28,3 +28,18 @@ export type DeleteModalState = {
     id: number;
     title: string;
 } | null;
+
+export type AdminRole = 'Super Admin' | 'Admin';
+
+export type AdminStatus = 'Active' | 'Inactive';
+
+export type Admin = {
+    id: number;
+    name: string;
+    email: string;
+    contact: string;
+    role: AdminRole;
+    status: AdminStatus;
+    profileImage: string | null;
+    createdAt: string;
+};

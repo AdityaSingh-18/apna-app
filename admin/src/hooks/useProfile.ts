@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { getProfile } from '@/api/profileApi';
 
-import { useProfileStore } from '@/store/profileStore';
+import { useProfileStore } from '@/store/useProfileStore';
 
 export const useProfile = () => {
     const profile = useProfileStore(state => state.profile);
@@ -23,7 +23,7 @@ export const useProfile = () => {
                 id: data.id,
                 name: data.name,
                 email: data.email,
-                phoneNumber: data.phoneNumber,
+                contact: data.contact,
                 role: data.role,
                 status: data.status,
                 profileImage: data.profileImage,

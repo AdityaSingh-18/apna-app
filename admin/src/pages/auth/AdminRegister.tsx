@@ -54,7 +54,7 @@ export const AdminRegister = () => {
         if (
             loading ||
             !form.name.trim() ||
-            (form.phoneNumber.trim().length !== 10) ||
+            (form.contact.trim().length !== 10) ||
             !(form.password.trim().length >= 8) ||
             !(form.confirmPassword.trim().length >= 8) || 
             (form.password.trim() !== form.confirmPassword.trim())
@@ -217,7 +217,7 @@ export const AdminRegister = () => {
                                         required
                                         value={form.name}
                                         onChange={(e) => updateField('name', e.target.value)}
-                                        placeholder="Enter you username"
+                                        placeholder="Enter your name"
                                         className="w-full rounded-xl border border-slate-300/80 bg-slate-50 
                                             placeholder-slate-400 py-2.5 pr-4 pl-10 focus:outline-slate-300"
                                     />
@@ -226,7 +226,7 @@ export const AdminRegister = () => {
 
                             <div>
                                 <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                                    Phone Number
+                                    Contact
                                 </label>
 
                                 <div className="relative">
@@ -238,8 +238,8 @@ export const AdminRegister = () => {
                                     <input
                                         type="text"
                                         required
-                                        value={form.phoneNumber}
-                                        onChange={(e) => updateField('phoneNumber', e.target.value)}
+                                        value={form.contact}
+                                        onChange={(e) => updateField('contact', e.target.value)}
                                         placeholder="Enter your phone number"
                                         className="w-full rounded-xl border border-slate-300/80 bg-slate-50 
                                             placeholder-slate-400 py-2.5 pr-4 pl-10 focus:outline-slate-300"
@@ -271,7 +271,7 @@ export const AdminRegister = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute top-3.5 right-3 text-slate-400"
+                                        className="absolute top-3.5 right-3 text-slate-400 cursor-pointer"
                                     >
                                         {showPassword ? (
                                             <EyeOff size={18} />
@@ -310,7 +310,7 @@ export const AdminRegister = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowConfirmPassword(!showConfirmPassword,)}
-                                        className="absolute top-3.5 right-3 text-slate-400"
+                                        className="absolute top-3.5 right-3 text-slate-400 cursor-pointer"
                                     >
                                         {showConfirmPassword ? (
                                             <EyeOff size={18} />

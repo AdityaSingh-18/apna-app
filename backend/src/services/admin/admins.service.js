@@ -10,21 +10,21 @@ export const getAdminsStats = async () => {
         pool.query(`
             SELECT COUNT(*)::INT AS total
             FROM admins
-            WHERE role = 'admin'
+            WHERE role = 'Admin'
         `),
 
         pool.query(`
             SELECT COUNT(*)::INT AS total
             FROM admins
-            WHERE role = 'admin'
-            AND status = 'active'
+            WHERE role = 'Admin'
+            AND status = 'Active'
         `),
 
         pool.query(`
             SELECT COUNT(*)::INT AS total
             FROM admins
-            WHERE role = 'admin'
-            AND status = 'inactive'
+            WHERE role = 'Admin'
+            AND status = 'Inactive'
         `),
 
         pool.query(`
@@ -45,15 +45,15 @@ export const getAdmins = async () => {
     const result = await pool.query(`
         SELECT
             id,
-            user_name AS "name",
+            name,
             email,
-            phone_number AS "phoneNumber",
+            contact,
             role,
             status,
             profile_image AS "profileImage",
             created_at AS "createdAt"
         FROM admins
-        WHERE role = 'admin'
+        WHERE role = 'Admin'
         ORDER BY id DESC
     `);
 
@@ -70,12 +70,12 @@ export const updateAdminStatus = async (
                 status = $1,
                 updated_at = NOW()
             WHERE id = $2
-            AND role = 'admin'
+            AND role = 'Admin'
             RETURNING
                 id,
-                user_name AS "name",
+                name,
                 email,
-                phone_number AS "phoneNumber",
+                contact,
                 role,
                 status,
                 profile_image AS "profileImage",
@@ -95,7 +95,7 @@ export const deleteAdmin = async (id) => {
     const result = await pool.query(`
             DELETE FROM admins
             WHERE id = $1
-            AND role = 'admin'
+            AND role = 'Admin'
             RETURNING *
         `,
         [id]

@@ -7,17 +7,17 @@ export const initDB = async () => {
         CREATE TABLE IF NOT EXISTS admins (
             id SERIAL PRIMARY KEY,
 
-            user_name VARCHAR(255) NOT NULL,
+            name VARCHAR(255) NOT NULL,
             email VARCHAR(255) UNIQUE NOT NULL,
             password VARCHAR(255) NOT NULL,
 
-            phone_number VARCHAR(20) UNIQUE NOT NULL,
+            contact VARCHAR(20) UNIQUE NOT NULL,
 
-            role VARCHAR(20) NOT NULL DEFAULT 'admin'
-                CHECK (role IN ('super_admin', 'admin')),
+            role VARCHAR(20) NOT NULL DEFAULT 'Admin'
+                CHECK (role IN ('Super Admin', 'Admin')),
 
-            status VARCHAR(20) NOT NULL DEFAULT 'active'
-                CHECK (status IN ('active', 'inactive')),
+            status VARCHAR(20) NOT NULL DEFAULT 'Active'
+                CHECK (status IN ('Active', 'Inactive')),
 
             profile_image TEXT,
 
@@ -41,20 +41,21 @@ export const initDB = async () => {
         CREATE TABLE IF NOT EXISTS users (
             id SERIAL PRIMARY KEY,
 
-            user_name VARCHAR(255) NOT NULL,
+            name VARCHAR(255) NOT NULL,
             email VARCHAR(255) UNIQUE NOT NULL,
             password VARCHAR(255) NOT NULL,
 
             title VARCHAR(255),
             age INTEGER,
-            phone_number VARCHAR(20) UNIQUE NOT NULL,
+            contact VARCHAR(20) UNIQUE NOT NULL,
 
             experience_years INTEGER DEFAULT 0,
             party VARCHAR(100),
             location VARCHAR(255),
 
             profile_image TEXT,
-            is_active BOOLEAN DEFAULT TRUE,
+            status VARCHAR(20) NOT NULL DEFAULT 'Active'
+                CHECK (status IN ('Active', 'Inactive')),
 
             created_at TIMESTAMP DEFAULT NOW(),
             updated_at TIMESTAMP DEFAULT NOW()

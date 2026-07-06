@@ -4,9 +4,9 @@ export const getProfile = async (adminId) => {
     const result = await pool.query(`
             SELECT
                 id,
-                user_name AS "name",
+                name,
                 email,
-                phone_number AS "phoneNumber",
+                contact,
                 role,
                 status,
                 profile_image AS "profileImage",
@@ -28,7 +28,7 @@ export const updateProfile = async (
     adminId,
     {
         name,
-        phoneNumber,
+        contact,
     }
 ) => {
     const result = await pool.query(`
@@ -40,15 +40,15 @@ export const updateProfile = async (
             WHERE id = $3
             RETURNING
                 id,
-                user_name AS "name",
+                name,
                 email,
-                phone_number AS "phoneNumber",
+                contact,
                 role,
                 status,
                 profile_image AS "profileImage",
                 created_at AS "createdAt"
         `,
-        [name, phoneNumber, adminId,]
+        [name, contact, adminId,]
     );
 
     if (result.rowCount === 0) {
