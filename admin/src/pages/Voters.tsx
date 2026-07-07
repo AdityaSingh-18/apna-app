@@ -15,7 +15,7 @@ import { fadeUpAnimation, staggerAnimation } from "@/lib/animation";
 import type { Voter, VoterFormModalState } from "@/types/voters";
 import type { DeleteModalState } from "@/types";
 
-import { useVoters } from "@/hooks/global/useVoters";
+import { useVoters } from "@/hooks/useVoters";
 
 export const Voters = () => {
     const {

@@ -7,7 +7,7 @@ import { StatsCard } from "@/components/ui/StatsCard";
 import { UsersManager } from "@/components/global/manage-users/UsersManager";
 import { ManageUsersModals } from "@/components/global/manage-users/UsersManagerModal";
 
-import { useManageUsers } from "@/hooks/global/useManageUsers";
+import { useManageUsers } from "@/hooks/useManageUsers";
 
 export const ManageUsers = () => {
     const navigate = useNavigate();

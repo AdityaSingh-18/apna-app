@@ -1,6 +1,6 @@
 import { pool } from "../../db/pool.js";
 
-export const getVotersStats = async () => {
+export const getVotersStats = async (userId) => {
     const [
         totalVoters,
         maleVoters,
@@ -10,27 +10,31 @@ export const getVotersStats = async () => {
         pool.query(`
             SELECT COUNT(*)::INT AS result
             FROM voters
-        `),
+            WHERE ($1::INT IS NULL OR user_id = $1)
+        `, [userId ?? null]),
 
         pool.query(`
             SELECT COUNT(*)::INT AS result
             FROM voters
             WHERE gender = 'M'
-        `),
+            AND ($1::INT IS NULL OR user_id = $1)
+        `, [userId ?? null]),
 
         pool.query(`
             SELECT COUNT(*)::INT AS result
             FROM voters
             WHERE gender = 'F'
-        `),
+            AND ($1::INT IS NULL OR user_id = $1)
+        `, [userId ?? null]),
 
         pool.query(`
             SELECT category
             FROM voters
+            WHERE ($1::INT IS NULL OR user_id = $1)
             GROUP BY category
             ORDER BY COUNT(*) DESC
             LIMIT 1
-        `),
+        `, [userId ?? null]),
     ]);
 
     return {
@@ -47,9 +51,13 @@ const buildVotersFilters = ({
     category,
     minAge,
     maxAge,
+    userId,
 }) => {
     const conditions = [];
     const values = [];
+
+    values.push(userId ?? null);
+    conditions.push(`($1::INT IS NULL OR user_id = $1)`);
 
     if (search.trim()) {
         values.push(`%${search.trim()}%`);
@@ -116,6 +124,8 @@ export const getVoters = async ({
 
     minAge,
     maxAge,
+
+    userId,
 }) => {
     const { values, whereClause } = buildVotersFilters({
         search,
@@ -123,6 +133,7 @@ export const getVoters = async ({
         category,
         minAge,
         maxAge,
+        userId,
     });
 
     const offset = (page - 1) * pageSize;
@@ -151,12 +162,13 @@ export const getVoters = async ({
     const totalQuery = `
         SELECT COUNT(*)::INT as total
         FROM voters
+        WHERE ($1::INT IS NULL OR user_id = $1)
     `;
         
     const [votersResult, countResult, totalResult] = await Promise.all([
         pool.query(votersQuery, values),
         pool.query(countQuery, values.slice(0, values.length - 2)),
-        pool.query(totalQuery),
+        pool.query(totalQuery, [userId ?? null]),
     ]);
     
     const voters = votersResult.rows;
@@ -247,6 +259,7 @@ export const getVotersCharts = async ({
     category,
     minAge,
     maxAge,
+    userId,
 }) => {
     const {
         values,
@@ -257,6 +270,7 @@ export const getVotersCharts = async ({
         category,
         minAge,
         maxAge,
+        userId,
     });
 
     const categoryQuery = `
@@ -350,8 +364,7 @@ export const uploadVoters = async (
 
     voters.forEach(
         (voter, index) => {
-            const offset =
-                index * 6;
+            const offset = index * 7;
 
             placeholders.push(`
                 (
@@ -360,7 +373,8 @@ export const uploadVoters = async (
                     $${offset + 3},
                     $${offset + 4},
                     $${offset + 5},
-                    $${offset + 6}
+                    $${offset + 6},
+                    $${offset + 7}
                 )
             `);
 
@@ -370,7 +384,8 @@ export const uploadVoters = async (
                 voter.gender,
                 voter.contact,
                 voter.address,
-                voter.category
+                voter.category,
+                userId,
             );
         }
     );
@@ -384,7 +399,8 @@ export const uploadVoters = async (
             gender,
             contact,
             address,
-            category
+            category,
+            user_id
         )
         VALUES
         ${placeholders.join(",")}
@@ -396,7 +412,8 @@ export const uploadVoters = async (
 };
 
 export const getDuplicateVoters = async (
-    voters
+    voters,
+    userId
 ) => {
     if (!voters.length) {
         return [];
@@ -409,14 +426,19 @@ export const getDuplicateVoters = async (
         (voter, index) => {
             values.push(
                 voter.name,
-                voter.contact
+                voter.contact,
+                userId ?? null
             );
 
-            const nameIndex = index * 2 + 1;
+            const nameIndex = index * 3 + 1;
+            const contactIndex = index * 3 + 2;
+            const userIdIndex = index * 3 + 3;
 
-            const contactIndex = index * 2 + 2;
-
-            conditions.push(`(name = $${nameIndex} AND contact = $${contactIndex})`);
+            conditions.push(`(
+                name = $${nameIndex} 
+                AND contact = $${contactIndex})
+                AND ($${userIdIndex}::INT IS NULL OR user_id = $${userIdIndex})
+            `);
         }
     );
 

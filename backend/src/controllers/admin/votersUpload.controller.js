@@ -13,6 +13,7 @@ export const previewVotersUploadController = async (
     res
 ) => {
     try {
+        const { userId } = req.query;
         const file = await req.file();
 
         if (!file) {
@@ -31,7 +32,10 @@ export const previewVotersUploadController = async (
             invalid,
         } = validateRows(rows);
 
-        const duplicatesInDb = await getDuplicateVoters(valid);
+        const duplicatesInDb = await getDuplicateVoters(
+            valid,
+            userId
+        );
 
         const duplicateKeys = new Set(
             duplicatesInDb.map(
@@ -78,10 +82,13 @@ export const previewVotersUploadController = async (
     }
 };
 
-export const uploadVotersController = async (req, res) => {
+export const uploadVotersController = async (
+    req,
+    res
+) => {
     try {
+        const { userId } = req.query;
         const voters = req.body;
-        console.log(voters);
 
         if (!Array.isArray(voters) || voters.length === 0) {
             return res.code(400).send({
@@ -90,8 +97,11 @@ export const uploadVotersController = async (req, res) => {
             });
         }
 
-        // 1. Find DB duplicates
-        const duplicatesInDb = await getDuplicateVoters(voters);
+        // Find DB duplicates
+        const duplicatesInDb = await getDuplicateVoters(
+            voters,
+            userId
+        );
 
         const duplicateKeys = new Set(
             duplicatesInDb.map(
@@ -99,7 +109,7 @@ export const uploadVotersController = async (req, res) => {
             )
         );
 
-        // 2. Split uploadable + duplicates
+        // Split uploadable + duplicates
         const uploadable = [];
         const duplicates = [];
 
@@ -108,12 +118,13 @@ export const uploadVotersController = async (req, res) => {
 
             if (duplicateKeys.has(key)) {
                 duplicates.push(voter);
-            } else {
+            } 
+            else {
                 uploadable.push(voter);
             }
         }
 
-        // 3. If nothing to insert
+        // If nothing to insert
         if (uploadable.length === 0) {
             return res.send({
                 success: true,
@@ -126,8 +137,11 @@ export const uploadVotersController = async (req, res) => {
             });
         }
 
-        // 4. Insert only clean data
-        const inserted = await uploadVoters(uploadable);
+        // Insert only clean data
+        const inserted = await uploadVoters(
+            uploadable,
+            userId
+        );
 
         return res.send({
             success: true,

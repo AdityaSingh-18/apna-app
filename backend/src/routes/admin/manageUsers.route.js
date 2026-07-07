@@ -5,7 +5,7 @@ import {
     createUserController,
     updateUserController,
     deleteUserController,
-} from "../../../controllers/admin/global/manageUsers.controller.js";
+} from "../../controllers/admin/manageUsers.controller.js";
 
 export const manageUsersRoute = async (fastify) => {
     fastify.get("/users/stats", userStatsController);

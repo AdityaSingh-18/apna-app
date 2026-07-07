@@ -8,9 +8,10 @@ import {
     Vote,
 } from 'lucide-react';
 
-import type { MetricItem, SentimentTopicItem } from '@/types/dashboard';
-
 import { dashboardApi } from '@/api/dashboardApi';
+import { useManageUserStore } from '@/store/useManageUserStore';
+
+import type { MetricItem, SentimentTopicItem } from '@/types/dashboard';
 import type { ChartData } from '@/types';
 
 const defaultDashboardStats = [
@@ -49,6 +50,10 @@ const defaultDashboardStats = [
 ];
 
 export const useDashboard = () => {
+    const userId = useManageUserStore(
+        state => state.manageUser?.id
+    );
+
     const [loading, setLoading] = useState(true);
 
     const [stats, setStats] = useState(defaultDashboardStats);
@@ -67,11 +72,7 @@ export const useDashboard = () => {
 
     const [trendingTopicsData, setTrendingTopicsData] = useState<SentimentTopicItem[]>([]);
 
-    useEffect(() => {
-        fetchDashboard();
-    }, []);
-
-    const safe = async <T>(promise: Promise<T>, fallback: T): Promise<T> => {
+    const safe = async <T,>(promise: Promise<T>, fallback: T): Promise<T> => {
         try {
             return await promise;
         }
@@ -100,7 +101,7 @@ export const useDashboard = () => {
                 trending,
             ] = await Promise.all([
                 safe(
-                    dashboardApi.getDashboardStats(), {
+                    dashboardApi.getDashboardStats(userId), {
                         result: {
                             totalVoters: 0,
                             totalBooths: 0,
@@ -110,34 +111,34 @@ export const useDashboard = () => {
                     }
                 ),
 
-                safe(dashboardApi.getVotersCategoryData(), []),
-                safe(dashboardApi.getTurnoutByRegionData(), []),
+                safe(dashboardApi.getVotersCategoryData(userId), []),
+                safe(dashboardApi.getTurnoutByRegionData(userId), []),
 
-                safe(dashboardApi.getTopIssues(), []),
-                safe(dashboardApi.getTopStrategies(), []),
+                safe(dashboardApi.getTopIssues(userId), []),
+                safe(dashboardApi.getTopStrategies(userId), []),
 
-                safe(dashboardApi.getBoothStatusData(), []),
-                safe(dashboardApi.getBoothPerformanceData(), []),
-                safe(dashboardApi.getCriticalBoothsData(), { 
+                safe(dashboardApi.getBoothStatusData(userId), []),
+                safe(dashboardApi.getBoothPerformanceData(userId), []),
+                safe(dashboardApi.getCriticalBoothsData(userId), { 
                     result: [] 
                 }),
 
                 safe(
-                    dashboardApi.getSentimentBreakdown(), {
+                    dashboardApi.getSentimentBreakdown(userId), {
                         positive: 0,
                         neutral: 0,
                         negative: 0,
                     }
                 ),
 
-                safe(dashboardApi.getTrendingTopics(), []),
+                safe(dashboardApi.getTrendingTopics(userId), []),
             ]);
 
             const {
                 totalVoters,
                 totalBooths,
                 criticalBooths,
-                publicMood,
+                publicMood
             } = statsRes.result;
 
             setStats([
@@ -368,6 +369,10 @@ export const useDashboard = () => {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        fetchDashboard();
+    }, [userId]);
 
     return {
         loading,

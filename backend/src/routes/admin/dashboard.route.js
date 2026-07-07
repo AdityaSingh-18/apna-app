@@ -24,10 +24,10 @@ export const dashboardRoute = async (fastify) => {
     fastify.get("/dashboard/top-issues", topIssuesController);
     fastify.get("/dashboard/top-strategies", topStrategiesController);
 
-    fastify.get("/dashboard/booths/booth-status", boothStatusController);
-    fastify.get("/dashboard/booths/booth-performance", boothPerformanceController);
-    fastify.get("/dashboard/booths/critical-booths", criticalBoothsController);
+    fastify.get("/dashboard/booth-status", boothStatusController);
+    fastify.get("/dashboard/booth-performance", boothPerformanceController);
+    fastify.get("/dashboard/critical-booths", criticalBoothsController);
     
-    fastify.get("/dashboard/sentiments/sentiment-breakdown", sentimentBreakdownController);
-    fastify.get("/dashboard/sentiments/trending-topics", trendingTopicsController);
+    fastify.get("/dashboard/sentiment-breakdown", sentimentBreakdownController);
+    fastify.get("/dashboard/trending-topics", trendingTopicsController);
 };

@@ -11,7 +11,8 @@ import {
 
 export const votersStatsController = async (req, res) => {
     try {
-        const result = await getVotersStats();
+        const { userId } = req.query;
+        const result = await getVotersStats(userId);
 
         return res.send({
             success: true,
@@ -43,6 +44,8 @@ export const getVotersController = async (
 
             minAge,
             maxAge,
+
+            userId,
         } = req.query;
 
         const result = await getVoters({
@@ -62,6 +65,7 @@ export const getVotersController = async (
                 maxAge !== undefined
                     ? Number(maxAge)
                     : undefined,
+            userId,
         });
 
         return res.send({
@@ -166,6 +170,7 @@ export const getVotersChartsController = async (
             category,
             minAge,
             maxAge,
+            userId,
         } = req.query;
 
         const result = await getVotersCharts({
@@ -182,6 +187,8 @@ export const getVotersChartsController = async (
                 maxAge !== undefined
                     ? Number(maxAge)
                     : undefined,
+            
+            userId,
         });
 
         return res.send({

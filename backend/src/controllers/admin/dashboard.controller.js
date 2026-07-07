@@ -1,12 +1,12 @@
 import {
     getDashboardStats,
-    
+
     getVotersCategoryDistribution,
     getTurnoutByRegion,
 
     getTopIssues,
     getTopStrategies,
-    
+
     getBoothStatusData,
     getBoothPerformanceData,
     getCriticalBoothsData,
@@ -16,64 +16,180 @@ import {
 } from "../../services/admin/dashboard.service.js";
 
 export const dashboardStatsController = async (req, res) => {
-    const result = await getDashboardStats();
+    try {
+        const { userId } = req.query;
+        const result = await getDashboardStats(userId);
 
-    return res.send({
-        success: true,
-        result,
-    });
+        return res.send({
+            success: true,
+            result,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const votersCategoryDistributionController = async (req, res) => {
-    const result = await getVotersCategoryDistribution();
-    return res.send(result);
+    try {
+        const { userId } = req.query;
+        const result = await getVotersCategoryDistribution(userId);
+
+        return res.send(result);
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const turnoutByRegionController = async (req, res) => {
-    const result = await getTurnoutByRegion();
-    return res.send(result);
+    try {
+        const { userId } = req.query;
+        const result = await getTurnoutByRegion(userId);
+
+        return res.send(result);
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const topIssuesController = async (req, res) => {
-    const result = await getTopIssues();
-    return res.send(result);
+    try {
+        const { userId } = req.query;
+        const result = await getTopIssues(userId);
+
+        return res.send(result);
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const topStrategiesController = async (req, res) => {
-    const result = await getTopStrategies();
-    return res.send(result);
+    try {
+        const { userId } = req.query;
+        const result = await getTopStrategies(userId);
+
+        return res.send(result);
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const boothStatusController = async (req, res) => {
-    const result = await getBoothStatusData();
+    try {
+        const { userId } = req.query;
+        const result = await getBoothStatusData(userId);
 
-    return res.send({
-        result,
-    });
+        return res.send({
+            result,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const boothPerformanceController = async (req, res) => {
-    const result = await getBoothPerformanceData();
-    
-    return res.send({
-        result,
-    });
+    try {
+        const { userId } = req.query;
+        const result = await getBoothPerformanceData(userId);
+
+        return res.send({
+            result,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const criticalBoothsController = async (req, res) => {
-    const result = await getCriticalBoothsData();
+    try {
+        const { userId } = req.query;
+        const result = await getCriticalBoothsData(userId);
 
-    return res.send({
-        result,
-    });
+        return res.send({
+            result,
+        });
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const sentimentBreakdownController = async (req, res) => {
-    const result = await getSentimentBreakdown();
-    return res.send(result);
+    try {
+        const { userId } = req.query;
+        const result = await getSentimentBreakdown(userId);
+
+        return res.send(result);
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };
 
 export const trendingTopicsController = async (req, res) => {
-    const result = await getTrendingTopics();
-    return res.send(result);
+    try {
+        const { userId } = req.query;
+        const result = await getTrendingTopics(userId);
+
+        return res.send(result);
+    }
+    catch (err) {
+        console.error(err);
+
+        return res.code(500).send({
+            success: false,
+            message: err.message,
+        });
+    }
 };

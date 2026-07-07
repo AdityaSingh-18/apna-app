@@ -1,6 +1,6 @@
 import { pool } from "../../db/pool.js";
 
-export const getDashboardStats = async () => {
+export const getDashboardStats = async (userId) => {
     const [
         totalVoters,
         totalBooths,
@@ -10,18 +10,21 @@ export const getDashboardStats = async () => {
         pool.query(`
             SELECT COUNT(*)::INT AS result
             FROM voters
-        `),
+            WHERE ($1::INT IS NULL OR user_id = $1)
+        `,[userId ?? null]),
 
         pool.query(`
             SELECT COUNT(*)::INT as result
             FROM booths
-        `),
+            WHERE ($1::INT IS NULL OR user_id = $1)
+        `,[userId ?? null]),
 
         pool.query(`
             SELECT COUNT(*)::INT as result
             FROM booths
-            WHERE status = 'Critical'
-        `),
+            WHERE status = 'Critical' 
+            AND ($1::INT IS NULL OR user_id = $1)
+        `,[userId ?? null]),
 
         pool.query(`
             SELECT COALESCE(
@@ -37,7 +40,8 @@ export const getDashboardStats = async () => {
                 0
             ) as result
             FROM sentiment_overview
-        `),
+            WHERE ($1::INT IS NULL OR user_id = $1)
+        `,[userId ?? null]),
     ]);
 
     return {
@@ -48,7 +52,7 @@ export const getDashboardStats = async () => {
     };
 };
 
-export const getVotersCategoryDistribution = async () => {
+export const getVotersCategoryDistribution = async (userId) => {
     const result = await pool.query(`
         WITH categories AS (
             SELECT 'GEN' AS label
@@ -68,6 +72,7 @@ export const getVotersCategoryDistribution = async () => {
                 category AS label,
                 COUNT(*) AS value
             FROM voters
+            WHERE ($1::INT IS NULL OR user_id = $1)
             GROUP BY category
         ) v ON c.label = v.label
         ORDER BY CASE c.label
@@ -76,12 +81,12 @@ export const getVotersCategoryDistribution = async () => {
             WHEN 'SC' THEN 3
             WHEN 'ST' THEN 4
         END
-    `);
+    `,[userId ?? null]);
 
     return result.rows;
 };
 
-export const getTurnoutByRegion = async () => {
+export const getTurnoutByRegion = async (userId) => {
     const result = await pool.query(`
         SELECT
             regions.label,
@@ -96,6 +101,7 @@ export const getTurnoutByRegion = async () => {
         ) AS regions(label)
         LEFT JOIN booths b
             ON b.region = regions.label
+            AND ($1::INT IS NULL OR b.user_id = $1)
         GROUP BY regions.label
         ORDER BY
             CASE regions.label
@@ -105,33 +111,35 @@ export const getTurnoutByRegion = async () => {
                 WHEN 'East' THEN 4
                 WHEN 'West' THEN 5
             END
-    `);
+    `,[userId ?? null]);
 
     return result.rows;
 };
 
-export const getTopIssues = async () => {
+export const getTopIssues = async (userId) => {
     const result = await pool.query(`
         SELECT
             title,
             percentage
         FROM major_issues
+        WHERE ($1::INT IS NULL OR user_id = $1)
         ORDER BY percentage DESC
         LIMIT 5
-    `);
+    `,[userId ?? null]);
 
     return result.rows;
 };
 
-export const getTopStrategies = async () => {
+export const getTopStrategies = async (userId) => {
     const result = await pool.query(`
         SELECT
             title,
             progress
         FROM key_strategies
+        WHERE ($1::INT IS NULL OR user_id = $1)
         ORDER BY progress DESC
         LIMIT 5
-    `);
+    `,[userId ?? null]);
 
     return result.rows;
 };
@@ -150,6 +158,7 @@ export const getBoothStatusData = async () => {
         ) AS statuses(label)
         LEFT JOIN booths b
             ON b.status = statuses.label
+            WHERE ($1::INT IS NULL OR user_id = $1)
         GROUP BY statuses.label
         ORDER BY
             CASE statuses.label
@@ -157,13 +166,13 @@ export const getBoothStatusData = async () => {
                 WHEN 'Critical' THEN 2
                 WHEN 'Watch' THEN 3
                 WHEN 'Pending' THEN 4
-            END;
-    `);
+            END
+    `,[userId ?? null]);
 
     return result.rows;
 };
 
-export const getBoothPerformanceData = async () => {
+export const getBoothPerformanceData = async (userId) => {
     const result = await pool.query(`
         SELECT
             performances.label,
@@ -176,7 +185,8 @@ export const getBoothPerformanceData = async () => {
                 ('Unknown')
         ) AS performances(label)
         LEFT JOIN booths b
-            ON b.performance = performances.label
+            ON b.performance = performances.label       
+            WHERE ($1::INT IS NULL OR user_id = $1)
         GROUP BY performances.label
         ORDER BY
             CASE performances.label
@@ -184,13 +194,13 @@ export const getBoothPerformanceData = async () => {
                 WHEN 'Moderate' THEN 2
                 WHEN 'Weak' THEN 3
                 WHEN 'Unknown' THEN 4
-            END;
-    `);
+            END
+    `,[userId ?? null]);
     
     return result.rows;
 };
     
-export const getCriticalBoothsData = async () => {
+export const getCriticalBoothsData = async (userId) => {
     const result = await pool.query(`
         SELECT
             booth_number AS booth,
@@ -198,35 +208,34 @@ export const getCriticalBoothsData = async () => {
             turnout,
             status
         FROM booths
-        WHERE status IN ('Critical', 'Pending')
+        WHERE status IN ('Critical', 'Pending') 
+        AND ($1::INT IS NULL OR user_id = $1)
         ORDER BY turnout ASC
-    `);
+    `,[userId ?? null]);
 
     return result.rows;
 };
     
-export const getSentimentBreakdown = async () => {
+export const getSentimentBreakdown = async (userId) => {
     const result = await pool.query(`
+        WITH sentiment AS (
+            SELECT *
+            FROM sentiment_overview
+            WHERE ($1::INT IS NULL OR user_id = $1)
+        )
         SELECT 'Positive' AS label, positive AS value
-        FROM sentiment_overview
-
         UNION ALL
-
         SELECT 'Neutral' AS label, neutral AS value
-        FROM sentiment_overview
-
         UNION ALL
-
         SELECT 'Negative' AS label, negative AS value
-        FROM sentiment_overview
 
         ORDER BY
             CASE label
                 WHEN 'Positive' THEN 1
                 WHEN 'Neutral' THEN 2
                 WHEN 'Negative' THEN 3
-            END;
-    `);
+            END
+    `,[userId ?? null]);
 
     return result.rows[0] ?? {
         positive: 0,
@@ -242,9 +251,10 @@ export const getTrendingTopics = async () => {
             type,
             percentage
         FROM sentiment_topics
+        WHERE ($1::INT IS NULL OR user_id = $1)
         ORDER BY percentage DESC
         LIMIT 5
-    `);
+    `,[userId ?? null]);
 
     return result.rows;
 };

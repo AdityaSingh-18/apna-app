@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { motion } from 'framer-motion';
 
-import { useBooths } from '@/hooks/global/useBooths';
+import { useBooths } from '@/hooks/useBooths';
 
 import { DeleteModal } from '@/components/ui/DeleteModal';
 import { BoothFormModal } from '@/components/global/booths/BoothFormModal';

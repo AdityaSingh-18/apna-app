@@ -5,7 +5,7 @@ import {
     createUser,
     updateUser,
     deleteUser,
-} from "../../../services/admin/global/manageUsers.service.js";
+} from "../../services/admin/manageUsers.service.js";
 
 export const userStatsController = async (
     req,

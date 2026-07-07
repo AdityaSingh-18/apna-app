@@ -67,6 +67,8 @@ export const initDB = async () => {
         CREATE TABLE IF NOT EXISTS voters (
             id SERIAL PRIMARY KEY,
 
+            user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+
             name VARCHAR(255) NOT NULL,
             age INTEGER NOT NULL,
             gender VARCHAR(20),
@@ -84,6 +86,8 @@ export const initDB = async () => {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS booths (
             id SERIAL PRIMARY KEY,
+
+            user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
 
             booth_number VARCHAR(255) NOT NULL,
             location TEXT NOT NULL,
@@ -120,6 +124,8 @@ export const initDB = async () => {
         CREATE TABLE IF NOT EXISTS sentiment_overview (
             id SERIAL PRIMARY KEY,
 
+            user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+
             positive INTEGER DEFAULT 0
                 CHECK (positive >= 0 AND positive <= 100),
             neutral INTEGER DEFAULT 0
@@ -139,6 +145,8 @@ export const initDB = async () => {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS sentiment_topics (
             id SERIAL PRIMARY KEY,
+            
+            user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
 
             title TEXT NOT NULL,
             description TEXT,
@@ -157,6 +165,8 @@ export const initDB = async () => {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS major_issues (
             id SERIAL PRIMARY KEY,
+            
+            user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
 
             title TEXT NOT NULL,
             description TEXT NOT NULL,
@@ -175,6 +185,8 @@ export const initDB = async () => {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS key_strategies (
             id SERIAL PRIMARY KEY,
+
+            user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
 
             title TEXT NOT NULL,
             description TEXT NOT NULL,
@@ -211,6 +223,11 @@ export const initDB = async () => {
         ON booths(id);
     `);
         
+    await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_sentiment_overview_user_id
+        ON sentiment_overview(user_id);
+    `);
+
     await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_sentiment_topics_user_id
         ON sentiment_topics(id);

@@ -11,7 +11,7 @@ import {
     UsersRound,
 } from 'lucide-react';
 
-import { adminsApi } from '@/api/global/adminsApi';
+import { adminsApi } from '@/api/adminsApi';
 
 import type { Admin } from '@/types/index';
 import type { PendingAdmin } from '@/types/admins';

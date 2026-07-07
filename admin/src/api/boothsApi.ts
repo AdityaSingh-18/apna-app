@@ -9,10 +9,16 @@ import type {
 } from '@/types/booths';
 
 export const boothsApi = {
-    getBoothsStats: async (signal?: AbortSignal) => {
+    getBoothsStats: async (
+        userId?: number,
+        signal?: AbortSignal
+    ) => {
         const { data } = await axios.get(
             `${BACKEND_URL}/booths/stats`,
-            { signal }
+            { 
+                params: { userId },
+                signal 
+            }
         );
 
         return data;
@@ -20,12 +26,16 @@ export const boothsApi = {
 
     getBooths: async (
         params: GetBoothsParams,
+        userId?: number,
         signal?: AbortSignal
     ) => {
         const { data } = await axios.get(
             `${BACKEND_URL}/booths`,
             {
-                params,
+                params: {
+                    ...params,
+                    userId,
+                },
                 signal,
             }
         );
@@ -35,6 +45,7 @@ export const boothsApi = {
 
     getBoothsCharts: async (
         filters: BoothFilters,
+        userId?: number,
         signal?: AbortSignal
     ) => {
         const params = {
@@ -52,11 +63,16 @@ export const boothsApi = {
 
             minTurnout: filters.minTurnout ? Number(filters.minTurnout) : undefined,
             maxTurnout: filters.maxTurnout ? Number(filters.maxTurnout) : undefined,
+
+            userId,
         };
 
         const { data } = await axios.get(
             `${BACKEND_URL}/booths/charts`,
-            { params, signal }
+            { 
+                params, 
+                signal 
+            }
         );
 
         return data;

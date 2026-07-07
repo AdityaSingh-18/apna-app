@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Users, UserCheck, UserX, CalendarPlus } from 'lucide-react';
 
-import { usersApi } from '@/api/global/manageUsersApi';
+import { usersApi } from '@/api/manageUsersApi';
 import type {
     User,
     ManageUsersModalState,

@@ -9,12 +9,10 @@ import {
     getBoothsCharts,
 } from "../../services/admin/booths.service.js";
 
-export const boothsStatsController = async (
-    req,
-    res
-) => {
+export const boothsStatsController = async (req,res) => {
     try {
-        const result = await getBoothsStats();
+        const { userId } = req.query;
+        const result = await getBoothsStats(userId);
 
         return res.send({
             success: true,
@@ -46,6 +44,8 @@ export const getBoothsController = async (
 
             minTurnout,
             maxTurnout,
+
+            userId,
         } = req.query;
 
         const result = await getBooths({
@@ -66,6 +66,7 @@ export const getBoothsController = async (
                 maxTurnout !== undefined
                     ? Number(maxTurnout)
                     : undefined,
+            userId,
         });
 
         return res.send({
@@ -168,6 +169,7 @@ export const getBoothsChartsController = async (
             performance,
             minTurnout,
             maxTurnout,
+            userId,
         } = req.query;
 
         const result = await getBoothsCharts({
@@ -185,6 +187,7 @@ export const getBoothsChartsController = async (
                 maxTurnout !== undefined
                     ? Number(maxTurnout)
                     : undefined,
+            userId,
         });
 
         return res.send({

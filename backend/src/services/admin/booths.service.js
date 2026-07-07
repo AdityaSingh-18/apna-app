@@ -1,6 +1,6 @@
 import { pool } from "../../db/pool.js";
 
-export const getBoothsStats = async () => {
+export const getBoothsStats = async (userId) => {
     const [
         totalBooths,
         activeBooths,
@@ -10,25 +10,29 @@ export const getBoothsStats = async () => {
         pool.query(`
             SELECT COUNT(*)::INT AS result
             FROM booths
-        `),
+            WHERE ($1::INT IS NULL OR user_id = $1)
+        `, [userId ?? null]),
 
         pool.query(`
             SELECT COUNT(*)::INT AS result
             FROM booths
             WHERE status = 'Active'
-        `),
+            AND ($1::INT IS NULL OR user_id = $1)
+        `, [userId ?? null]),
 
         pool.query(`
             SELECT COUNT(*)::INT AS result
             FROM booths
             WHERE status = 'Critical'
-        `),
+            AND ($1::INT IS NULL OR user_id = $1)
+        `, [userId ?? null]),
 
        pool.query(`
             SELECT 
                 COALESCE(ROUND(AVG(turnout)), 0)::INT AS result
             FROM booths
-        `),
+             WHERE ($1::INT IS NULL OR user_id = $1)
+        `, [userId ?? null]),
     ]);
 
     return {
@@ -45,10 +49,14 @@ const buildBoothsFilters = ({
     performance,
     minTurnout,
     maxTurnout,
+    userId,
 }) => {
     const conditions = [];
     const values = [];
 
+    values.push(userId ?? null);
+    conditions.push(`($1::INT IS NULL OR user_id = $1)`);
+    
     if (search.trim()) {
         values.push(`%${search.trim()}%`);
         const index = values.length;
@@ -107,6 +115,8 @@ export const getBooths = async ({
 
     minTurnout,
     maxTurnout,
+
+    userId,
 }) => {
     const { values, whereClause } = buildBoothsFilters({
         search,
@@ -114,6 +124,7 @@ export const getBooths = async ({
         performance,
         minTurnout,
         maxTurnout,
+        userId,
     });
 
     const offset = (page - 1) * pageSize;
@@ -142,12 +153,13 @@ export const getBooths = async ({
     const totalQuery = `
         SELECT COUNT(*)::INT AS total
         FROM booths
+        WHERE ($1::INT IS NULL OR user_id = $1)
     `;
 
     const [boothsResult, countResult, totalResult] = await Promise.all([
         pool.query(boothsQuery, values),
         pool.query(countQuery, values.slice(0, values.length - 2)),
-        pool.query(totalQuery),
+        pool.query(totalQuery, [userId ?? null]),
     ]);
 
     const booths = boothsResult.rows.map(mapBooth);
@@ -305,6 +317,7 @@ export const getBoothsCharts = async ({
     performance,
     minTurnout,
     maxTurnout,
+    userId,
 }) => {
     const { values, whereClause } = buildBoothsFilters({
         search,
@@ -312,6 +325,7 @@ export const getBoothsCharts = async ({
         performance,
         minTurnout,
         maxTurnout,
+        userId,
     });
 
     const statusQuery = `

@@ -12,7 +12,8 @@ import {
     TrendingUp 
 } from 'lucide-react';
 
-import { boothsApi } from '@/api/global/boothsApi';
+import { boothsApi } from '@/api/boothsApi';
+import { useManageUserStore } from '@/store/useManageUserStore';
 
 import type {
     Booth,
@@ -20,7 +21,6 @@ import type {
     PerformanceFilter,
     GetBoothsParams,
 } from '@/types/booths';
-
 import type { ChartData } from '@/types';
 
 const defaultBoothStats = [
@@ -61,6 +61,10 @@ const defaultBoothStats = [
 const pageSize = 6;
 
 export const useBooths = () => {
+    const userId = useManageUserStore(
+        state => state.manageUser?.id
+    );
+
     const [loading, setLoading] = useState(true);
     const abortRef = useRef<AbortController | null>(null);
 
@@ -135,9 +139,9 @@ export const useBooths = () => {
                 boothsRes,
                 chartsRes,
             ] = await Promise.all([
-                boothsApi.getBoothsStats(controller.signal),
-                boothsApi.getBooths(params, controller.signal),
-                boothsApi.getBoothsCharts(filters, controller.signal),
+                boothsApi.getBoothsStats(userId, controller.signal),
+                boothsApi.getBooths(params, userId, controller.signal),
+                boothsApi.getBoothsCharts(filters, userId, controller.signal),
             ]);
 
             const {
@@ -285,6 +289,7 @@ export const useBooths = () => {
             }
         }
     }, [
+        userId,
         page,
         search,
         status,

@@ -1,4 +1,4 @@
-import type { Admin } from './admins';
+import type { Admin } from './index';
 
 export type LoginResponse = {
     success: boolean;

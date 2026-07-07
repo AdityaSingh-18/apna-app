@@ -11,7 +11,7 @@ import { BoothMonitoring } from '@/components/global/dashboard/BoothMonitoring';
 import { IssuesAndStrategies } from '@/components/global/dashboard/IssuesAndStrategies';
 import { SentimentOverview } from '@/components/global/dashboard/SentimentOverview';
 
-import { useDashboard } from '@/hooks/global/useDashboard';
+import { useDashboard } from '@/hooks/useDashboard';
 
 export const Dashboard = () => {
     const {

@@ -9,7 +9,7 @@ import { authRoute } from "./routes/admin/auth.route.js";
 import { dashboardRoute } from "./routes/admin/dashboard.route.js";
 import { votersRoute } from "./routes/admin/voters.route.js";
 import { boothsRoute } from "./routes/admin/booths.route.js";
-import { manageUsersRoute } from "./routes/admin/global/manageUsers.route.js";
+import { manageUsersRoute } from "./routes/admin/manageUsers.route.js";
 import { adminWarRoomRoute } from "./routes/admin/warRoom.route.js";
 import { mobileWarRoomRoute } from "./routes/mobile/warRoom.route.js";
 import { adminsRoute } from "./routes/admin/admins.route.js";

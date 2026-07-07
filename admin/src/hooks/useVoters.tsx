@@ -12,7 +12,7 @@ import {
     Venus,
 } from 'lucide-react';
 
-import { votersApi } from '@/api/global/votersApi';
+import { votersApi } from '@/api/votersApi';
 
 import type {
     Voter,

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 import { Plus } from 'lucide-react';
 
-import { useAdmins } from '@/hooks/global/useAdmins';
+import { useAdmins } from '@/hooks/useAdmins';
 
 import { PageHeader } from '@/components/ui/PageHeader';
 import { StatsCard } from '@/components/ui/StatsCard';
