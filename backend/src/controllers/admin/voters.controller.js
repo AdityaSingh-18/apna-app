@@ -94,7 +94,12 @@ export const createVoterController = async (
     res
 ) => {
     try {
-        const voter = await createVoter(req.body);
+        const { userId } = req.query;
+
+        const voter = await createVoter({
+            ...req.body,
+            userId,
+        });
 
         return res.code(201).send({
             success: true,
@@ -116,9 +121,13 @@ export const updateVoterController = async (
     res
 ) => {
     try {
+        const { userId } = req.query;
         const voter = await updateVoter(
             req.params.id,
-            req.body
+            {
+                ...req.body,
+                userId,
+            }
         );
 
         return res.send({
@@ -142,8 +151,9 @@ export const deleteVoterController = async (
 ) => {
     try {
         const { id } = req.params;
+        const { userId } = req.query;
 
-        await deleteVoter(id);
+        await deleteVoter(id, userId);
 
         return res.send({
             success: true,

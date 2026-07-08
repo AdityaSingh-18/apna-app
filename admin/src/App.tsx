@@ -56,6 +56,7 @@ export default function App() {
                             <Route path=":userId">
                                 <Route index element={<Navigate to="dashboard" replace />} />
                                     <Route path="dashboard" element={<Dashboard />} />
+                                    <Route path="war-room" element={<WarRoom />} />
                                     <Route path="voters" element={<Voters />} />
                                     <Route path="booths" element={<Booths />} />
                                     <Route path="sentiments" element={<Sentiments />} />

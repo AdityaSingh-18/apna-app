@@ -184,6 +184,7 @@ export const createBooth = async (booth) => {
         `
         INSERT INTO booths
         (
+            user_id,
             booth_number,
             location,
             region,
@@ -193,10 +194,11 @@ export const createBooth = async (booth) => {
             status,
             performance
         )
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
         RETURNING *
         `,
         [
+            booth.userId,
             booth.boothNumber,
             booth.location,
             booth.region,
@@ -234,6 +236,7 @@ export const updateBooth = async (id, booth) => {
             performance = $8,
             updated_at = NOW()
         WHERE id = $9
+        AND ($10::INT IS NULL OR user_id = $10)
         RETURNING *
         `,
         [
@@ -246,6 +249,7 @@ export const updateBooth = async (id, booth) => {
             booth.status,
             booth.performance,
             id,
+            booth.userId ?? null,
         ]
     );
 
@@ -259,14 +263,15 @@ export const updateBooth = async (id, booth) => {
     return updated;
 };
 
-export const deleteBooth = async (id) => {
+export const deleteBooth = async (id, userId) => {
     const result = await pool.query(
         `
         DELETE FROM booths 
-        WHERE id = $1 
+        WHERE id = $1
+        AND ($2::INT IS NULL OR user_id = $2)
         RETURNING *
         `,
-        [id]
+        [id, userId ?? null]
     );
 
     if (result.rowCount === 0) {

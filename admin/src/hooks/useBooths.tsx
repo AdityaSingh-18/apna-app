@@ -97,6 +97,19 @@ export const useBooths = () => {
         regionTurnoutData: [],
     });
 
+    const safe = async <T,>(
+        promise: Promise<T>,
+        fallback: T
+    ): Promise<T> => {
+        try {
+            return await promise;
+        }
+        catch (error) {
+            console.error(error);
+            return fallback;
+        }
+    };
+
     const fetchBooths = useCallback(async () => {
         abortRef.current?.abort();
 
@@ -139,9 +152,51 @@ export const useBooths = () => {
                 boothsRes,
                 chartsRes,
             ] = await Promise.all([
-                boothsApi.getBoothsStats(userId, controller.signal),
-                boothsApi.getBooths(params, userId, controller.signal),
-                boothsApi.getBoothsCharts(filters, userId, controller.signal),
+                safe(
+                    boothsApi.getBoothsStats(
+                        userId,
+                        controller.signal
+                    ),
+                    {
+                        result: {
+                            totalBooths: 0,
+                            activeBooths: 0,
+                            criticalBooths: 0,
+                            averageTurnout: 0,
+                        },
+                    }
+                ),
+
+                safe(
+                    boothsApi.getBooths(
+                        params,
+                        userId,
+                        controller.signal
+                    ),
+                    {
+                        result: [],
+                        pagination: {
+                            found: 0,
+                            total: 0,
+                            totalPages: 1,
+                        },
+                    }
+                ),
+
+                safe(
+                    boothsApi.getBoothsCharts(
+                        filters,
+                        userId,
+                        controller.signal
+                    ),
+                    {
+                        result: {
+                            statusData: [],
+                            performanceData: [],
+                            regionTurnoutData: [],
+                        },
+                    }
+                ),
             ]);
 
             const {
@@ -319,7 +374,10 @@ export const useBooths = () => {
     const createBooth = async (
         payload: Booth
     ) => {
-        await boothsApi.createBooth(payload);
+        await boothsApi.createBooth(
+            payload,
+            userId,
+        );
         await fetchBooths();
     };
 
@@ -329,7 +387,8 @@ export const useBooths = () => {
     ) => {
         await boothsApi.updateBooth(
             id,
-            payload
+            payload,
+            userId
         );
 
         await fetchBooths();
@@ -338,7 +397,10 @@ export const useBooths = () => {
     const deleteBooth = async (
         id: number
     ) => {
-        await boothsApi.deleteBooth(id);
+        await boothsApi.deleteBooth(
+            id, 
+            userId
+        );
 
         if (booths.length === 1 && page > 1) {
             setPage(page - 1);

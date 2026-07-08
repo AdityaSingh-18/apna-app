@@ -12,6 +12,7 @@ import {
     Venus,
 } from 'lucide-react';
 
+import { useManageUserStore } from '@/store/useManageUserStore';
 import { votersApi } from '@/api/votersApi';
 
 import type {
@@ -21,7 +22,6 @@ import type {
     GetVotersParams,
     VoterUploadPreview,
 } from '@/types/voters';
-
 import type { ChartData } from '@/types';
 
 const defaultVotersStats = [
@@ -62,6 +62,10 @@ const defaultVotersStats = [
 const pageSize = 10;
 
 export const useVoters = () => {
+    const userId = useManageUserStore(
+        state => state.manageUser?.id
+    );
+
     const [loading, setLoading] = useState(true);
     const abortRef = useRef<AbortController | null>(null);
 
@@ -98,6 +102,19 @@ export const useVoters = () => {
         useState<VoterUploadPreview | null>(null);
 
     const [uploadProgress, setUploadProgress] = useState(0);
+
+    const safe = async <T,>(
+        promise: Promise<T>,
+        fallback: T
+    ): Promise<T> => {
+        try {
+            return await promise;
+        }
+        catch (error) {
+            console.error(error);
+            return fallback;
+        }
+    };
 
     const fetchVoters = useCallback(async () => {
         abortRef.current?.abort();
@@ -141,9 +158,54 @@ export const useVoters = () => {
                 votersRes,
                 chartsRes,
             ] = await Promise.all([
-                votersApi.getVotersStats(controller.signal),
-                votersApi.getVoters(params, controller.signal),
-                votersApi.getVotersCharts(filters, controller.signal),
+                safe(
+                    votersApi.getVotersStats(
+                        userId,
+                        controller.signal
+                    ),
+                    {
+                        result: {
+                            totalVoters: 0,
+                            maleVoters: 0,
+                            femaleVoters: 0,
+                            largestCategory: '-',
+                        },
+                    }
+                ),
+
+                safe(
+                    votersApi.getVoters(
+                        {
+                            ...params,
+                            userId,
+                        },
+                        controller.signal
+                    ),
+                    {
+                        result: [],
+                        pagination: {
+                            found: 0,
+                            total: 0,
+                            totalPages: 1,
+                        },
+                    }
+                ),
+
+                safe(
+                    votersApi.getVotersCharts(
+                        {
+                            ...filters,
+                            userId,
+                        },
+                        controller.signal
+                    ),
+                    {
+                        result: {
+                            categoryData: [],
+                            ageGroupData: [],
+                        },
+                    }
+                ),
             ]);
 
             const {
@@ -271,6 +333,7 @@ export const useVoters = () => {
         category,
         minAge,
         maxAge,
+        userId,
     ]);
 
     useEffect(() => {
@@ -281,7 +344,7 @@ export const useVoters = () => {
 
     useEffect(() => {
         fetchVoters();
-    }, [fetchVoters]);
+    }, [fetchVoters, userId]);
 
     useEffect(() => {
         const timeout = setTimeout(() => {
@@ -294,7 +357,11 @@ export const useVoters = () => {
     const createVoter = async (
         payload: Voter
     ) => {
-        await votersApi.createVoter(payload);
+        await votersApi.createVoter(
+            payload,
+            userId
+        );
+
         await fetchVoters();
     };
 
@@ -304,7 +371,8 @@ export const useVoters = () => {
     ) => {
         await votersApi.updateVoter(
             id,
-            payload
+            payload,
+            userId
         );
 
         await fetchVoters();
@@ -313,7 +381,10 @@ export const useVoters = () => {
     const deleteVoter = async (
         id: number
     ) => {
-        await votersApi.deleteVoter(id);
+        await votersApi.deleteVoter(
+            id,
+            userId
+        );
 
         if (voters.length === 1 && page > 1) {
             setPage(page - 1);
@@ -330,6 +401,7 @@ export const useVoters = () => {
 
         const res = await votersApi.previewUpload(
                 file,
+                userId,
                 setUploadProgress
             );
 
@@ -345,7 +417,7 @@ export const useVoters = () => {
             throw new Error("No uploadable voters found");
         }
 
-        await votersApi.uploadVoters(voters);
+        await votersApi.uploadVoters(voters, userId);
 
         setUploadPreview(null);
         setUploadProgress(0);

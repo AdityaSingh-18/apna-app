@@ -187,11 +187,12 @@ export const createVoter = async (voter) => {
     const result = await pool.query(
         `
         INSERT INTO voters
-        (name, age, gender, contact, address, category)
-        VALUES ($1, $2, $3, $4, $5, $6)
+        (user_id, name, age, gender, contact, address, category)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
         RETURNING *
         `,
         [
+            voter.userId,
             voter.name,
             voter.age,
             voter.gender,
@@ -217,6 +218,7 @@ export const updateVoter = async (id, voter) => {
             category = $6,
             updated_at = NOW()
         WHERE id = $7
+        AND ($8::INT IS NULL OR user_id = $8)
         RETURNING *
         `,
         [
@@ -227,6 +229,7 @@ export const updateVoter = async (id, voter) => {
             voter.address,
             voter.category,
             id,
+            voter.userId ?? null,
         ]
     );
 
@@ -237,13 +240,14 @@ export const updateVoter = async (id, voter) => {
     return result.rows[0];
 };
 
-export const deleteVoter = async (id) => {
+export const deleteVoter = async (id, userId) => {
     const result = await pool.query(`
-        DELETE FROM voters 
-        WHERE id = $1 
-        RETURNING *
+            DELETE FROM voters
+            WHERE id = $1
+            AND ($2::INT IS NULL OR user_id = $2)
+            RETURNING *
         `, 
-        [id]
+        [id, userId ?? null]
     );
 
     if (result.rowCount === 0) {
@@ -352,9 +356,7 @@ export const getVotersCharts = async ({
     };
 };
 
-export const uploadVoters = async (
-    voters
-) => {
+export const uploadVoters = async (voters, userId) => {
     if (!voters.length) {
         return 0;
     }

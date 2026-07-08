@@ -27,6 +27,8 @@ export type VoterFilters = {
 
     minAge?: number;
     maxAge?: number;
+
+    userId?: number;
 };
 
 export type GetVotersParams = VoterFilters & {

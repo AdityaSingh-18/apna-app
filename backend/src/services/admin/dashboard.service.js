@@ -48,7 +48,7 @@ export const getDashboardStats = async (userId) => {
         totalVoters: totalVoters.rows[0]?.result ?? 0,
         totalBooths: totalBooths.rows[0]?.result ?? 0,
         criticalBooths: criticalBooths.rows[0]?.result ?? 0,
-        publicMood: publicMood.rows[0]?.category ?? '-',
+        publicMood: publicMood.rows[0]?.result ?? '-',
     };
 };
 
@@ -144,7 +144,7 @@ export const getTopStrategies = async (userId) => {
     return result.rows;
 };
 
-export const getBoothStatusData = async () => {
+export const getBoothStatusData = async (userId) => {
     const result = await pool.query(`
        SELECT
             statuses.label,
@@ -158,7 +158,7 @@ export const getBoothStatusData = async () => {
         ) AS statuses(label)
         LEFT JOIN booths b
             ON b.status = statuses.label
-            WHERE ($1::INT IS NULL OR user_id = $1)
+            AND ($1::INT IS NULL OR user_id = $1)
         GROUP BY statuses.label
         ORDER BY
             CASE statuses.label
@@ -186,7 +186,7 @@ export const getBoothPerformanceData = async (userId) => {
         ) AS performances(label)
         LEFT JOIN booths b
             ON b.performance = performances.label       
-            WHERE ($1::INT IS NULL OR user_id = $1)
+            AND ($1::INT IS NULL OR user_id = $1)
         GROUP BY performances.label
         ORDER BY
             CASE performances.label
@@ -218,24 +218,14 @@ export const getCriticalBoothsData = async (userId) => {
     
 export const getSentimentBreakdown = async (userId) => {
     const result = await pool.query(`
-        WITH sentiment AS (
-            SELECT *
-            FROM sentiment_overview
-            WHERE ($1::INT IS NULL OR user_id = $1)
-        )
-        SELECT 'Positive' AS label, positive AS value
-        UNION ALL
-        SELECT 'Neutral' AS label, neutral AS value
-        UNION ALL
-        SELECT 'Negative' AS label, negative AS value
-
-        ORDER BY
-            CASE label
-                WHEN 'Positive' THEN 1
-                WHEN 'Neutral' THEN 2
-                WHEN 'Negative' THEN 3
-            END
-    `,[userId ?? null]);
+        SELECT
+            COALESCE(positive, 0) AS positive,
+            COALESCE(neutral, 0) AS neutral,
+            COALESCE(negative, 0) AS negative
+        FROM sentiment_overview
+        WHERE ($1::INT IS NULL OR user_id = $1)
+        LIMIT 1;
+    `, [userId ?? null]);
 
     return result.rows[0] ?? {
         positive: 0,
@@ -244,7 +234,7 @@ export const getSentimentBreakdown = async (userId) => {
     };
 };
 
-export const getTrendingTopics = async () => {
+export const getTrendingTopics = async (userId) => {
     const result = await pool.query(`
         SELECT
             title,

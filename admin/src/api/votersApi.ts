@@ -11,10 +11,16 @@ import type {
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const votersApi = {
-    getVotersStats: async (signal?: AbortSignal) => {
+    getVotersStats: async (
+        userId?: number,
+        signal?: AbortSignal
+    ) => {
         const { data } = await axios.get(
             `${BACKEND_URL}/voters/stats`,
-            { signal }
+            {
+                params: { userId },
+                signal,
+            }
         );
 
         return data;
@@ -25,7 +31,8 @@ export const votersApi = {
         signal?: AbortSignal
     ) => {
         const { data } = await axios.get(
-            `${BACKEND_URL}/voters`, {
+            `${BACKEND_URL}/voters`,
+            {
                 params,
                 signal,
             }
@@ -55,10 +62,12 @@ export const votersApi = {
 
             minAge: filters.minAge,
             maxAge: filters.maxAge,
+            userId: filters.userId,
         };
 
         const { data } = await axios.get(
-            `${BACKEND_URL}/voters/charts`, {
+            `${BACKEND_URL}/voters/charts`,
+            {
                 params,
                 signal,
             }
@@ -67,10 +76,16 @@ export const votersApi = {
         return data;
     },
 
-    createVoter: async (payload: Voter) => {
+    createVoter: async (
+        payload: Voter,
+        userId?: number
+    ) => {
         const { data } = await axios.post(
             `${BACKEND_URL}/voters`,
-            payload
+            payload,
+            {
+                params: { userId },
+            }
         );
 
         return data;
@@ -78,19 +93,29 @@ export const votersApi = {
 
     updateVoter: async (
         id: number,
-        payload: Voter
+        payload: Voter,
+        userId?: number
     ) => {
         const { data } = await axios.put(
             `${BACKEND_URL}/voters/${id}`,
-            payload
+            payload,
+            {
+                params: { userId },
+            }
         );
 
         return data;
     },
 
-    deleteVoter: async (id: number) => {
+    deleteVoter: async (
+        id: number,
+        userId?: number
+    ) => {
         const { data } = await axios.delete(
-            `${BACKEND_URL}/voters/${id}`
+            `${BACKEND_URL}/voters/${id}`,
+            {
+                params: { userId },
+            }
         );
 
         return data;
@@ -98,14 +123,12 @@ export const votersApi = {
 
     previewUpload: async (
         file: File,
+        userId?: number,
         onUploadProgress?: (progress: number) => void,
     ) => {
         const formData = new FormData();
 
-        formData.append(
-            'file',
-            file
-        );
+        formData.append('file', file);
 
         const { data } = await axios.post<
             VoterUploadPreviewResponse
@@ -113,6 +136,8 @@ export const votersApi = {
             `${BACKEND_URL}/voters/upload-preview`,
             formData,
             {
+                params: { userId },
+
                 headers: {
                     'Content-Type':
                         'multipart/form-data',
@@ -128,28 +153,34 @@ export const votersApi = {
 
                     onUploadProgress(
                         Math.round(
-                            (event.loaded * 100)
-                            / event.total
+                            (event.loaded * 100) /
+                                event.total
                         )
                     );
                 },
             }
         );
-        console.log(data);
+
         return data;
     },
 
-    uploadVoters: async (voters: UploadVoterPreview[]) => {
+    uploadVoters: async (
+        voters: UploadVoterPreview[],
+        userId?: number
+    ) => {
         const { data } = await axios.post(
             `${BACKEND_URL}/voters/upload`,
             voters,
             {
+                params: { userId },
+
                 headers: {
-                    "Content-Type": "application/json",
+                    'Content-Type':
+                        'application/json',
                 },
             }
         );
 
         return data;
-    }
+    },
 };

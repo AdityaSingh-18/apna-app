@@ -95,7 +95,8 @@ export const createBoothController = async (
     res
 ) => {
     try {
-        const booth = await createBooth(req.body);
+        const { userId } = req.query;
+        const booth = await createBooth({...req.body, userId});
 
         return res.code(201).send({
             success: true,
@@ -117,9 +118,14 @@ export const updateBoothController = async (
     res
 ) => {
     try {
+        const { userId } = req.query;
+
         const booth = await updateBooth(
             req.params.id,
-            req.body
+            {
+                ...req.body,
+                userId,
+            }
         );
 
         return res.send({
@@ -142,7 +148,8 @@ export const deleteBoothController = async (
     res
 ) => {
     try {
-        await deleteBooth(req.params.id);
+        const { userId } = req.query;
+        await deleteBooth(req.params.id, userId);
 
         return res.send({
             success: true,

@@ -78,27 +78,46 @@ export const boothsApi = {
         return data;
     },
 
-    createBooth: async (payload: Booth) => {
+    createBooth: async (
+        payload: Booth, 
+        userId?: number
+    ) => {
         const { data } = await axios.post(
             `${BACKEND_URL}/booths`,
-            payload
+            payload,
+            {
+                params: { userId },
+            }
         );
 
         return data;
     },
 
-    updateBooth: async (id: number, payload: Booth) => {
+    updateBooth: async (
+        id: number, 
+        payload: Booth, 
+        userId?: number
+    ) => {
         const { data } = await axios.put(
             `${BACKEND_URL}/booths/${id}`,
-            payload
+            payload,
+            {
+                params: { userId },
+            }
         );
 
         return data;
     },
 
-    deleteBooth: async (id: number) => {
+    deleteBooth: async (
+        id: number,
+        userId?: number
+    ) => {
         const { data } = await axios.delete(
-            `${BACKEND_URL}/booths/${id}`
+            `${BACKEND_URL}/booths/${id}`,
+            {
+                params: { userId },
+            }
         );
 
         return data;

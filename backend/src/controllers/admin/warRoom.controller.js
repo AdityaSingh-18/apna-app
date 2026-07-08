@@ -17,7 +17,8 @@ export const warRoomStatsController = async (
     res
 ) => {
     try {
-        const result = await getWarRoomStats();
+        const { userId } = req.query;
+        const result = await getWarRoomStats(userId);
 
         return res.send({
             success: true,
@@ -39,7 +40,8 @@ export const getIssuesController = async (
     res
 ) => {
     try {
-        const result = await getMajorIssues();
+        const { userId } = req.query;
+        const result = await getMajorIssues(userId);
 
         return res.send({
             success: true,
@@ -61,7 +63,11 @@ export const createIssueController = async (
     res
 ) => {
     try {
-        const result = await createMajorIssue(req.body);
+        const { userId } = req.query;
+        const result = await createMajorIssue({
+            ...req.body,
+            userId,
+        });
 
         return res.code(201).send({
             success: true,
@@ -84,9 +90,11 @@ export const updateIssueController = async (
 ) => {
     try {
         const { id } = req.params;
+        const { userId } = req.query;
 
         const result = await updateMajorIssue(
             id,
+            userId,
             req.body
         );
 
@@ -111,8 +119,9 @@ export const deleteIssueController = async (
 ) => {
     try {
         const { id } = req.params;
+        const { userId } = req.query;
 
-        await deleteMajorIssue(id);
+        await deleteMajorIssue(id, userId);
 
         return res.send({
             success: true,
@@ -133,7 +142,8 @@ export const getStrategiesController = async (
     res
 ) => {
     try {
-        const result = await getKeyStrategies();
+        const { userId } = req.query;
+        const result = await getKeyStrategies(userId);
 
         return res.send({
             success: true,
@@ -155,7 +165,11 @@ export const createStrategyController = async (
     res
 ) => {
     try {
-        const result = await createKeyStrategy(req.body);
+        const { userId } = req.query;
+        const result = await createKeyStrategy({
+            ...req.body,
+            userId,
+        });
 
         return res.code(201).send({
             success: true,
@@ -178,9 +192,11 @@ export const updateStrategyController = async (
 ) => {
     try {
         const { id } = req.params;
+        const { userId } = req.query;
 
         const result = await updateKeyStrategy(
             id,
+            userId,
             req.body
         );
 
@@ -205,8 +221,9 @@ export const deleteStrategyController = async (
 ) => {
     try {
         const { id } = req.params;
+        const { userId } = req.query;
 
-        await deleteKeyStrategy(id);
+        await deleteKeyStrategy(id, userId);
 
         return res.send({
             success: true,

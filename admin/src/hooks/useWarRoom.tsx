@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
 import { AlertTriangle, CircleAlert, Target, TrendingUp } from 'lucide-react';
 
+import { useManageUserStore } from '@/store/useManageUserStore';
 import { warRoomApi } from '@/api/warRoomApi';
+
 import type { MajorIssue, KeyStrategy } from '@/types/warRoom';
 
 const defaultWarRoomStats = [
@@ -40,12 +42,28 @@ const defaultWarRoomStats = [
 ];
 
 export const useWarRoom = () => {
+    const userId = useManageUserStore(
+        state => state.manageUser?.id
+    );
+
     const [loading, setLoading] = useState(true);
 
     const [stats, setStats] = useState(defaultWarRoomStats);
 
     const [issues, setIssues] = useState<MajorIssue[]>([]);
     const [strategies, setStrategies] = useState<KeyStrategy[]>([]);
+
+    const safe = async <T,>(
+        promise: Promise<T>,
+        fallback: T
+    ): Promise<T> => {
+        try {
+            return await promise;
+        } catch (error) {
+            console.error(error);
+            return fallback;
+        }
+    };
 
     const fetchWarRoom = useCallback(async () => {
         try {
@@ -56,9 +74,18 @@ export const useWarRoom = () => {
                 issuesRes,
                 strategiesRes,
             ] = await Promise.all([
-                warRoomApi.getWarRoomStats(),
-                warRoomApi.getIssues(),
-                warRoomApi.getStrategies(),
+                safe(warRoomApi.getWarRoomStats(userId),
+                    {
+                        result: {
+                            topIssue: 0,
+                            highPriorityIssues: 0,
+                            activeStrategies: 0,
+                            avgStrategyProgress: 0,
+                        },
+                    }
+                ),
+                safe(warRoomApi.getIssues(userId), { result: [] }),
+                safe(warRoomApi.getStrategies(userId), { result: [] }),
             ]);
 
             const {
@@ -114,37 +141,37 @@ export const useWarRoom = () => {
 
     useEffect(() => {
         fetchWarRoom();
-    }, [fetchWarRoom]);
+    }, [fetchWarRoom, userId]);
 
 
     const createIssue = async (payload: MajorIssue) => {
-        await warRoomApi.createIssue(payload);
+        await warRoomApi.createIssue(payload, userId);
         await fetchWarRoom();
     };
 
     const updateIssue = async (id: number, payload: MajorIssue) => {
-        await warRoomApi.updateIssue(id, payload);
+        await warRoomApi.updateIssue(id, payload, userId);
         await fetchWarRoom();
     };
 
     const deleteIssue = async (id: number) => {
-        await warRoomApi.deleteIssue(id);
+        await warRoomApi.deleteIssue(id, userId);
         await fetchWarRoom();
     };
 
 
     const createStrategy = async (payload: KeyStrategy) => {
-        await warRoomApi.createStrategy(payload);
+        await warRoomApi.createStrategy(payload, userId);
         await fetchWarRoom();
     };
 
     const updateStrategy = async (id: number, payload: KeyStrategy) => {
-        await warRoomApi.updateStrategy(id, payload);
+        await warRoomApi.updateStrategy(id, payload, userId);
         await fetchWarRoom();
     };
 
     const deleteStrategy = async (id: number) => {
-        await warRoomApi.deleteStrategy(id);
+        await warRoomApi.deleteStrategy(id, userId);
         await fetchWarRoom();
     };
 

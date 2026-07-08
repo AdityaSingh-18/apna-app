@@ -30,6 +30,8 @@ export type BoothFilters = {
 
     minTurnout?: number;
     maxTurnout?: number;
+
+    userId?: number;
 };
 
 export type GetBoothsParams = BoothFilters & {
