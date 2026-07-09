@@ -1,7 +1,6 @@
 import {
     useCallback,
     useEffect,
-    useRef,
     useState,
 } from 'react';
 
@@ -67,10 +66,8 @@ export const useVoters = () => {
     );
 
     const [loading, setLoading] = useState(true);
-    const abortRef = useRef<AbortController | null>(null);
 
     const [stats, setStats] = useState(defaultVotersStats);
-
     const [page, setPage] = useState(1);
 
     const [voters, setVoters] = useState<Voter[]>([]);
@@ -117,11 +114,6 @@ export const useVoters = () => {
     };
 
     const fetchVoters = useCallback(async () => {
-        abortRef.current?.abort();
-
-        const controller = new AbortController();
-        abortRef.current = controller;
-
         try {
             setLoading(true);
 
@@ -161,7 +153,6 @@ export const useVoters = () => {
                 safe(
                     votersApi.getVotersStats(
                         userId,
-                        controller.signal
                     ),
                     {
                         result: {
@@ -179,7 +170,6 @@ export const useVoters = () => {
                             ...params,
                             userId,
                         },
-                        controller.signal
                     ),
                     {
                         result: [],
@@ -197,7 +187,6 @@ export const useVoters = () => {
                             ...filters,
                             userId,
                         },
-                        controller.signal
                     ),
                     {
                         result: {
@@ -322,9 +311,7 @@ export const useVoters = () => {
             console.error(err);
         }
         finally {
-            if (!controller.signal.aborted) {
-                setLoading(false);
-            }
+            setLoading(false);
         }
     }, [
         page,
@@ -335,12 +322,6 @@ export const useVoters = () => {
         maxAge,
         userId,
     ]);
-
-    useEffect(() => {
-        return () => {
-            abortRef.current?.abort();
-        };
-    }, []);
 
     useEffect(() => {
         fetchVoters();

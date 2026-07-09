@@ -13,13 +13,11 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export const votersApi = {
     getVotersStats: async (
         userId?: number,
-        signal?: AbortSignal
     ) => {
         const { data } = await axios.get(
             `${BACKEND_URL}/voters/stats`,
             {
                 params: { userId },
-                signal,
             }
         );
 
@@ -28,13 +26,11 @@ export const votersApi = {
 
     getVoters: async (
         params: GetVotersParams,
-        signal?: AbortSignal
     ) => {
         const { data } = await axios.get(
             `${BACKEND_URL}/voters`,
             {
                 params,
-                signal,
             }
         );
 
@@ -43,7 +39,6 @@ export const votersApi = {
 
     getVotersCharts: async (
         filters: VoterFilters,
-        signal?: AbortSignal
     ) => {
         const params = {
             search: filters.search || undefined,
@@ -69,7 +64,6 @@ export const votersApi = {
             `${BACKEND_URL}/voters/charts`,
             {
                 params,
-                signal,
             }
         );
 

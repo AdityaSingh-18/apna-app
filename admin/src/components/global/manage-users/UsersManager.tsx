@@ -40,7 +40,6 @@ export const UsersManager = ({
     onAddUser,
     onEditUser,
     onDeleteUser,
-    onViewUser,
 }: UsersManagerProps) => {
     return (
         <div className="space-y-8">
@@ -87,7 +86,6 @@ export const UsersManager = ({
                                     user={user}
                                     onEdit={onEditUser}
                                     onDelete={onDeleteUser}
-                                    onView={onViewUser}
                                 />
                             ))}
                         </div>
@@ -115,7 +113,6 @@ export const UsersManager = ({
                                     user={user}
                                     onEdit={onEditUser}
                                     onDelete={onDeleteUser}
-                                    onView={onViewUser}
                                 />
                             ))}
                         </div>
@@ -130,7 +127,6 @@ type UserCardProps = {
     user: User;
     onEdit: (user: User) => void;
     onDelete: (user: User) => void;
-    onView: (user: User) => void;
 };
 
 const avatarColors = [
@@ -145,7 +141,7 @@ const avatarColors = [
 const getAvatarColor = (name: string) =>
     avatarColors[name.charCodeAt(0) % avatarColors.length];
 
-const UserCard = ({ 
+export const UserCard = ({ 
     user, 
     onEdit, 
     onDelete, 
@@ -233,12 +229,12 @@ const UserCard = ({
                 <button
                     type="button"
                     onClick={() => handleManage(user)}
-                    className="px-3 py-1 cursor-pointer shadow hover:shadow-lg rounded border-2 border-amber-200 hover:border-amber-500 text-amber-500 transition-colors hover:bg-amber-500 hover:text-white"
+                    className="px-3 py-1 cursor-pointer shadow hover:shadow-lg rounded border-1 border-amber-200 hover:border-amber-500 text-amber-500 transition-colors hover:bg-amber-500 hover:text-white"
                 >
                     <span className="text-sm font-semibold">
                         Manage
                     </span>    
-            </button>
+                </button>
             </div>
         </div>
     );
